@@ -396,6 +396,14 @@ function sendOrder(e){
   var city=document.getElementById('f-city').value;
   var pack=document.getElementById('f-pack').value;
   if(window.fbq){ fbq('track', 'Lead', {content_name: pack}); fbq('track', 'Purchase', {value: 449, currency: 'MAD'}); }
+
+  // CAPI - Server side
+  fetch('/api/capi', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event_name: 'Lead', value: 449 })
+  });
+
   var msg="سلام CALMIDA، بغيت نطلب:%0A- الاسم: "+encodeURIComponent(name)+"%0A- الهاتف: "+encodeURIComponent(phone)+"%0A- المدينة: "+encodeURIComponent(city)+"%0A- الباك: "+encodeURIComponent(pack);
   window.open("https://wa.me/212600000000?text="+msg,"_blank");
   alert("شكرا "+name+"! الطلب ديالك تسجل، غادي نعيطو ليك نأكدوه.");
