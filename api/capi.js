@@ -4,9 +4,17 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { event_name, value } = req.body || {};
-    const pixelId = '2144265349814751';
+    let body = req.body || {};
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body); } catch (e) { body = {}; }
+    }
+    const { event_name, value, fbp, fbc, test_event_code } = body;
+    const pixelId = process.env.PIXEL_ID || '2144265349814751';
     const token = process.env.CAPI_TOKEN;
+
+    if (!token) {
+      return res.status(500).json({ error: 'CAPI_TOKEN missing' });
+    }
 
     const eventData = {
       data: [
@@ -16,8 +24,10 @@ export default async function handler(req, res) {
           action_source: 'website',
           event_source_url: req.headers.referer || 'https://shop.calmida.store',
           user_data: {
-            client_ip_address: req.headers['x-forwarded-for']?.split(',')[0] || req.socket?.remoteAddress || '',
+            client_ip_address: (req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket?.remoteAddress || '',
             client_user_agent: req.headers['user-agent'] || '',
+            ...(fbp ? { fbp } : {}),
+            ...(fbc ? { fbc } : {}),
           },
           custom_data: {
             value: value || 449,
@@ -27,8 +37,13 @@ export default async function handler(req, res) {
       ],
     };
 
+    // باش يبان فـ Test Events
+    if (test_event_code) {
+      eventData.test_event_code = test_event_code;
+    }
+
     const fbRes = await fetch(
-      `https://graph.facebook.com/v18.0/${pixelId}/events?access_token=${token}`,
+      `https://graph.facebook.com/v21.0/${pixelId}/events?access_token=${token}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
