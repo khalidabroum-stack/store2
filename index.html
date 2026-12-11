@@ -74,6 +74,14 @@ form{background:#fff;max-width:600px;margin:40px auto;padding:35px;border-top:4p
 input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
 footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 footer .footer-peach{color:var(--peach)}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:18px 0 8px;font-size:14px}
+.footer-links button{background:none;border:0;color:#E6F2F3;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.footer-links button:hover{color:var(--peach)}
+.footer-links span{color:rgba(255,255,255,0.35)}
+.policy-box{display:none;max-width:620px;margin:18px auto 0;background:#fff;color:#123B42;text-align:right;border-radius:12px;padding:20px;line-height:1.9;font-size:14.5px}
+.policy-box.active{display:block}
+.policy-box h3{font-size:18px;margin-bottom:8px}
+.policy-box p{color:#444}
 .gift-grid{display:flex;flex-direction:row;justify-content:center;gap:10px;max-width:720px;margin:auto;scrollbar-width:none;-ms-overflow-style:none}
 .gift-grid::-webkit-scrollbar{display:none}
 .gift-box{position:relative;width:30%;max-width:220px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.2);background:#000;flex-shrink:0}
@@ -237,7 +245,36 @@ footer .footer-peach{color:var(--peach)}
 </form>
 </div>
 </section>
-<footer><div style="color:#E8B48F;letter-spacing:3px;font-weight:800">CALMIDA</div><h2 style="font-family:'Cairo',sans-serif;font-size:38px;margin:10px 0">راحة المفاصل</h2><p>توصيل مجاني داخل المغرب • الدفع عند الاستلام</p><br><button class="guarantee-btn" style="max-width:400px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button><p style="margin-top:20px;font-size:13px;color:#aaa">CALMIDA • الخصوصية • شروط الخدمة<br>© 2026 كالميدا - جميع الحقوق محفوظة</p></footer>
+<footer>
+<div style="color:#E8B48F;letter-spacing:3px;font-weight:800">CALMIDA</div>
+<h2 style="font-family:'Cairo',sans-serif;font-size:38px;margin:10px 0">راحة المفاصل</h2>
+<p>توصيل مجاني داخل المغرب • الدفع عند الاستلام</p>
+<br>
+<button class="guarantee-btn" style="max-width:400px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button>
+<div class="footer-links">
+<button onclick="showPolicy('privacy')">الخصوصية</button><span>|</span>
+<button onclick="showPolicy('terms')">شروط الخدمة</button><span>|</span>
+<button onclick="showPolicy('shipping')">التوصيل</button><span>|</span>
+<button onclick="showPolicy('returns')">الاسترجاع</button>
+</div>
+<div id="policy-privacy" class="policy-box">
+<h3>سياسة الخصوصية</h3>
+<p>المعلومات اللي كتعطينا (الاسم، الهاتف، العنوان) كنستعملوها غير باش نوصلو ليك الطلب ديالك و نأكدوه معاك بالتليفون.<br>ما كنبيعوش و ما كنبارطاجيوش المعلومات ديالك مع أي طرف آخر.<br>إلا بغيتي تمسح المعلومات ديالك، تواصل معانا و غادي نمسحوها.</p>
+</div>
+<div id="policy-terms" class="policy-box">
+<h3>شروط الخدمة</h3>
+<p>باش تطلب من CALMIDA خاصك تكون كتستعمل الموقع بطريقة قانونية.<br>الأسعار بالدرهم و كتشمل التوصيل المجاني داخل المغرب.<br>الدفع كيكون عند الاستلام، يعني كتخلص ملي يوصلك الطلب.<br>كنحتافظو بالحق نبدلو الأسعار و العروض فأي وقت.</p>
+</div>
+<div id="policy-shipping" class="policy-box">
+<h3>سياسة التوصيل</h3>
+<p>التوصيل مجاني داخل المغرب كامل.<br>مدة التوصيل التقديرية: 2 - 3 أيام.<br>ملي كدير الطلب، كنعيطو ليك نأكدوه، و من بعد كنصيفطوه ليك.<br>إلا ما جاوبتيش على التأكيد، الطلب كيتلغى تلقائيا.</p>
+</div>
+<div id="policy-returns" class="policy-box">
+<h3>سياسة الاسترجاع و الضمان</h3>
+<p>عندك ضمان 30 يوم.<br>إلا وصلاتك السلعة مهرسة ولا غالطة، تواصل معانا فأقل من 30 يوم و غادي نعوضوك ولا نرجعو ليك فلوسك.<br>المنتج خاصو يبقى فالحالة ديالو الأصلية باش نقبلو الاسترجاع.<br>مصاريف الاسترجاع إلا كان الغلط منا، حنا كنتحملوها.</p>
+</div>
+<p style="margin-top:20px;font-size:13px;color:#aaa">© 2026 كالميدا - جميع الحقوق محفوظة</p>
+</footer>
 <div class="sticky-cta">
   <div><b>راحة المفاصل</b><span>الدفع عند الاستلام</span></div>
   <button class="btn" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button>
@@ -269,34 +306,31 @@ function clearError(){
   e.textContent = ''; e.style.display = 'none';
   ['f-name','f-phone','f-pack'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.borderColor='#ccc'; });
 }
+function showPolicy(id){
+  var all = document.querySelectorAll('.policy-box');
+  all.forEach(function(b){ b.classList.remove('active'); });
+  var box = document.getElementById('policy-'+id);
+  if(box){ box.classList.add('active'); box.scrollIntoView({behavior:'smooth', block:'center'}); }
+}
 function isFakeName(name){
   var n = name.trim().toLowerCase();
   var clean = n.replace(/[\s\-_]+/g,'');
-  // كلمات ممنوعة
   var bad = ['test','tests','testing','tst','تبست','تيست','تست','xxx','xxxx','zzz','aaa','qqq','asdf','azerty','123','000','111','testtest'];
   for(var i=0;i<bad.length;i++){ if(n.indexOf(bad[i])!==-1) return true; }
-  // غير حروف
   if(!/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(name.trim())) return true;
-  // قصير بزاف
   if(clean.length < 3) return true;
-  // نفس الحرف معاود بحال aaaa / 1111 / خخخخ
   if(/^(\S)\1+$/.test(clean)) return true;
-  // نفس الحرف كيتعاود بزاف بحال khaaaalid
   if(/(.)\1{3,}/.test(clean)) return true;
   return false;
 }
 function isValidMoroccanPhone(raw){
   var p = raw.replace(/[\s\-\.\(\)]/g,'');
-  // +212 / 212 -> 0
   if(p.indexOf('+212')===0) p = '0' + p.slice(4);
   else if(p.indexOf('212')===0 && p.length===12) p = '0' + p.slice(3);
-  // خاص يكون 10 ديال الارقام و يبدا بـ 05 / 06 / 07
   if(!/^0[567]\d{8}$/.test(p)) return false;
   var rest = p.slice(1);
-  // كامل نفس الرقم بحال 0000000000 / 0666666666
   if(/^(\d)\1+$/.test(rest)) return false;
   if(/^(\d)\1+$/.test(p)) return false;
-  // ارقام متتابعة بحال 12345678 / 01234567
   var tail = p.slice(2);
   if(tail==='12345678' || tail==='23456789' || tail==='01234567' || tail==='87654321' || tail==='00000000' || tail==='11111111') return false;
   return true;
