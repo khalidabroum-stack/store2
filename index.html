@@ -227,10 +227,11 @@ footer .footer-peach{color:var(--peach)}
 <div style="color:#E8B48F;font-size:15px">الدفع عند الاستلام</div>
 <div style="font-size:26px;font-weight:800">اطلب راحة المفاصل</div>
 </div>
-<form id="commande" onsubmit="sendOrder(event)" style="padding:20px;border:0;margin:0">
-<input id="f-name" placeholder="الاسم الكامل *" required>
-<input id="f-phone" placeholder="الهاتف *" required>
-<select id="f-pack" required><option value="" disabled selected>اختر الباك لي ناسبك</option><option>باك شهر واحد - 249 درهم</option><option>باك شهرين - 449 درهم ⭐ الأكثر طلباً</option><option>باك 3 شهور - 599 درهم - التوصيل فابور</option></select>
+<form id="commande" onsubmit="sendOrder(event)" novalidate style="padding:20px;border:0;margin:0">
+<input id="f-name" placeholder="الاسم الكامل *" >
+<input id="f-phone" placeholder="الهاتف *" >
+<select id="f-pack"><option value="" disabled selected>اختر الباك لي ناسبك</option><option>باك شهر واحد - 249 درهم</option><option>باك شهرين - 449 درهم ⭐ الأكثر طلباً</option><option>باك 3 شهور - 599 درهم - التوصيل فابور</option></select>
+<p id="formError" style="display:none;color:#D32F2F;font-size:14px;font-weight:700;text-align:center;margin:8px 0 0;"></p>
 <button class="btn" style="width:100%;background:#123B42" type="submit">اطلب الآن - الدفع عند الاستلام</button>
 <p style="text-align:center;font-size:14px;margin-top:10px">الاسم الكامل، الهاتف و اختر الباك لإكمال الطلب.</p>
 </form>
@@ -257,12 +258,26 @@ function getPrice(pack){
   if(pack.indexOf('149')>-1) return 149;
   return 449;
 }
+function showError(msg, el){
+  var e = document.getElementById('formError');
+  e.textContent = msg;
+  e.style.display = 'block';
+  if(el){ el.style.borderColor = '#D32F2F'; el.focus(); }
+}
+function clearError(){
+  var e = document.getElementById('formError');
+  e.textContent = ''; e.style.display = 'none';
+  ['f-name','f-phone','f-pack'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.borderColor='#ccc'; });
+}
 function sendOrder(e){
   e.preventDefault();
+  clearError();
   var name=document.getElementById('f-name').value.trim();
   var phone=document.getElementById('f-phone').value.trim();
   var pack=document.getElementById('f-pack').value;
-  if(!pack){ alert("عافاك اختر الباك لي ناسبك"); return; }
+  if(!name){ showError('عافاك كتب الاسم الكامل ديالك', document.getElementById('f-name')); return; }
+  if(!phone){ showError('عافاك كتب رقم الهاتف ديالك', document.getElementById('f-phone')); return; }
+  if(!pack){ showError('عافاك اختر الباك لي ناسبك باش نكملو الطلب ديالك', document.getElementById('f-pack')); return; }
   var price=getPrice(pack);
   if(window.fbq){ fbq('track', 'Lead', {content_name: pack}); fbq('track', 'Purchase', {value: price, currency: 'MAD'}); }
   var fbp = (document.cookie.match(/_fbp=([^;]+)/) || [])[1] || '';
@@ -272,6 +287,7 @@ function sendOrder(e){
   var orderData={full_name:name,phone:phone,main_qty:pack,price:price};
   fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).then(function(){ alert("شكرا "+name+"! الطلب ديالك تسجل في calmida sheet، غادي نعيطو ليك نأكدوه."); document.getElementById('commande').reset(); }).catch(function(){ alert("شكرا "+name+"! الطلب ديالك تسجل، غادي نعيطو ليك."); });
 }
+document.getElementById('f-pack').addEventListener('change', function(){ clearError(); this.style.borderColor='#ccc'; });
 function toggleFaq(btn){
   var item = btn.parentElement;
   var wasOpen = item.classList.contains('open');
