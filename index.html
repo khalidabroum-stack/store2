@@ -37,7 +37,7 @@ nav{display:flex;gap:25px;font-size:15px;font-weight:600}
 .trust-card{min-width:100px;width:100px;background:#fff;border-radius:10px;padding:8px 5px 7px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.05);flex-shrink:0}
 .trust-card img{width:34px;height:34px;object-fit:contain;margin:0 auto 4px;display:block}
 .trust-card p{font-size:11px;font-weight:800;color:#222;line-height:1.25}
-/* TIKTOK SECTION */
+/* TIKTOK SECTION - CLEAN */
 .tiktok-section{background:#fff;padding:28px 0 18px;overflow:hidden}
 .tiktok-head{text-align:center;padding:0 16px}
 .tiktok-head h2{font-size:28px;font-weight:800;color:#123B42;line-height:1.3}
@@ -45,22 +45,8 @@ nav{display:flex;gap:25px;font-size:15px;font-weight:600}
 .tiktok-head p{color:#777;font-size:14px;margin-top:6px}
 .tiktok-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 8px;scrollbar-width:none;-ms-overflow-style:none;direction:ltr}
 .tiktok-scroll::-webkit-scrollbar{display:none}
-.tiktok-card{position:relative;min-width:260px;width:260px;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;scroll-snap-align:center;flex-shrink:0;box-shadow:0 10px 25px rgba(0,0,0,0.18)}
+.tiktok-card{position:relative;min-width:260px;width:260px;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;scroll-snap-align:center;flex-shrink:0;box-shadow:0 10px 25px rgba(0,0,0,0.18);cursor:pointer}
 .tiktok-card video{width:100%;height:100%;object-fit:cover;display:block}
-.tiktok-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 45%, rgba(0,0,0,0.15) 100%);pointer-events:none}
-.tiktok-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
-.tiktok-user{display:flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:700;direction:rtl}
-.tiktok-user .avatar{width:32px;height:32px;border-radius:50%;background:#E8B48F;color:#123B42;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;border:2px solid #fff}
-.tiktok-actions{position:absolute;bottom:16px;left:10px;display:flex;flex-direction:column;gap:12px;z-index:3;align-items:center}
-.tiktok-action{width:42px;height:42px;background:rgba(255,255,255,0.95);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;border:0;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.25)}
-.tiktok-action span{display:block;text-align:center;color:#fff;font-size:11px;font-weight:700;margin-top:2px;text-shadow:0 1px 4px rgba(0,0,0,0.6)}
-.tiktok-action-wrap{display:flex;flex-direction:column;align-items:center}
-.tiktok-action-wrap.liked .tiktok-action{color:#FE2C55}
-.tiktok-caption{position:absolute;bottom:16px;right:10px;left:62px;z-index:3;color:#fff;text-align:right;direction:rtl}
-.tiktok-caption b{font-size:15px;line-height:1.4;display:block}
-.tiktok-caption p{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,0.9);margin:5px 0 10px}
-.tiktok-cta{background:#E8B48F;color:#123B42;border:0;padding:9px 16px;border-radius:20px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;cursor:pointer}
-.tiktok-hint{text-align:center;font-size:12px;color:#999;margin-top:4px}
 .marquee-white{background:#FFFFFF;overflow:hidden;padding:12px 0;direction:ltr;position:relative;border-top:1px solid #EDEDED;border-bottom:1px solid #EDEDED}
 .marquee-white .marquee-track{display:flex;gap:0;width:max-content;animation:marqueeMove 28s linear infinite;will-change:transform;align-items:center}
 .marquee-white:hover .marquee-track{animation-play-state:paused}
@@ -258,7 +244,7 @@ footer .footer-peach{color:var(--peach)}
 </div>
 </section>
 
-<!-- TIKTOK VIDEOS -->
+<!-- TIKTOK VIDEOS - CLEAN -->
 <section class="tiktok-section">
 <div class="tiktok-head">
 <h2>شوف بعينيك <span>كيفاش كيستعملوه</span></h2>
@@ -267,26 +253,11 @@ footer .footer-peach{color:var(--peach)}
 <div class="tiktok-scroll" id="tiktokScroll">
 <div class="tiktok-card" onclick="toggleVideo(this)">
 <video src="video1.mp4" autoplay muted loop playsinline preload="auto"></video>
-<div class="tiktok-overlay"></div>
-<div class="tiktok-top"><div class="tiktok-user"><div class="avatar">C</div>@calmida.ma</div><div style="background:rgba(0,0,0,0.45);color:#fff;font-size:11px;padding:5px 9px;border-radius:20px">▶ تشغيل تلقائي</div></div>
-<div class="tiktok-actions">
-<div class="tiktok-action-wrap" onclick="event.stopPropagation(); likeBtn(this)"><button class="tiktok-action">❤️</button><span>1.2k</span></div>
-<div class="tiktok-action-wrap"><button class="tiktok-action" onclick="event.stopPropagation(); scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">🛒</button><span>اطلب</span></div>
-</div>
-<div class="tiktok-caption"><b>راحة الكتف ف 2 دقايق 💆‍♀️</b><p>دهن الزيت + مساج خفيف... و حس بالفرق. #كالميدا #المفاصل</p><button class="tiktok-cta" onclick="event.stopPropagation(); scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن - 249 درهم</button></div>
 </div>
 <div class="tiktok-card" onclick="toggleVideo(this)">
 <video src="video2.mp4" autoplay muted loop playsinline preload="auto"></video>
-<div class="tiktok-overlay"></div>
-<div class="tiktok-top"><div class="tiktok-user"><div class="avatar">C</div>@calmida.ma</div><div style="background:rgba(0,0,0,0.45);color:#fff;font-size:11px;padding:5px 9px;border-radius:20px">▶ تشغيل تلقائي</div></div>
-<div class="tiktok-actions">
-<div class="tiktok-action-wrap" onclick="event.stopPropagation(); likeBtn(this)"><button class="tiktok-action">❤️</button><span>856</span></div>
-<div class="tiktok-action-wrap"><button class="tiktok-action" onclick="event.stopPropagation(); scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">🛒</button><span>اطلب</span></div>
-</div>
-<div class="tiktok-caption"><b>جربتو و عجبني بزاف ✨</b><p>زيت + كبسولات، باك كامل لراحة المفاصل. الدفع عند الاستلام</p><button class="tiktok-cta" onclick="event.stopPropagation(); scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن - 249 درهم</button></div>
 </div>
 </div>
-<p class="tiktok-hint">اضغط على الفيديو باش توقفو / تشغلو • سحب يمين و يسار</p>
 </section>
 <!-- END TIKTOK -->
 
@@ -333,7 +304,7 @@ footer .footer-peach{color:var(--peach)}
 </div>
 <div id="policy-terms" class="policy-box">
 <h3>شروط الخدمة</h3>
-<p>باش تطلب من CALMIDA خاصك تكون كتستعمل الموقع بطريقة قانونية.<br>الأسعار بالدرهم و كتشمل التوصيل المجاني داخل المغرب.<br>الدفع كيكون عند الاستلام، يعني كتخلص ملي يوصلك الطلب.<br>مصاريف الاسترجاع إلا كان الغلط منا، حنا كنتحملوها.</p>
+<p>باش تطلب من CALMIDA خاصك تكون كتستعمل الموقع بطريقة قانونية.<br>الأسعار بالدرهم و كتشمل التوصيل المجاني داخل المغرب.<br>الدفع كيكون عند الاستلام، يعني كتخلص ملي يوصلك الطلب.<br>كنحتافظو بالحق نبدلو الأسعار و العروض فأي وقت.</p>
 </div>
 <div id="policy-shipping" class="policy-box">
 <h3>سياسة التوصيل</h3>
@@ -436,19 +407,12 @@ function toggleVideo(card){
   var v = card.querySelector('video');
   if(v.paused){ v.play(); } else { v.pause(); }
 }
-function likeBtn(wrap){
-  wrap.classList.toggle('liked');
-  var btn = wrap.querySelector('.tiktok-action');
-  btn.textContent = wrap.classList.contains('liked') ? '♥' : '❤️';
-}
 document.addEventListener("DOMContentLoaded", function() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el => observer.observe(el));
-  // TikTok: غير اللي باين هو اللي خدام، لاخرين كيوقفو باش ما يثقلش الصفحة
   var scrollBox = document.getElementById('tiktokScroll');
-  var videos = scrollBox.querySelectorAll('video');
   var cards = scrollBox.querySelectorAll('.tiktok-card');
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
