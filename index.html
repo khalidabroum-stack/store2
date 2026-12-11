@@ -228,8 +228,8 @@ footer .footer-peach{color:var(--peach)}
 <div style="font-size:26px;font-weight:800">اطلب راحة المفاصل</div>
 </div>
 <form id="commande" onsubmit="sendOrder(event)" novalidate style="padding:20px;border:0;margin:0">
-<input id="f-name" placeholder="الاسم الكامل *" >
-<input id="f-phone" placeholder="الهاتف *" >
+<input id="f-name" placeholder="الاسم الكامل *" autocomplete="name">
+<input id="f-phone" placeholder="الهاتف *" inputmode="tel" autocomplete="tel">
 <select id="f-pack"><option value="" disabled selected>اختر الباك لي ناسبك</option><option>باك شهر واحد - 249 درهم</option><option>باك شهرين - 449 درهم ⭐ الأكثر طلباً</option><option>باك 3 شهور - 599 درهم - التوصيل فابور</option></select>
 <p id="formError" style="display:none;color:#D32F2F;font-size:14px;font-weight:700;text-align:center;margin:8px 0 0;"></p>
 <button class="btn" style="width:100%;background:#123B42" type="submit">اطلب الآن - الدفع عند الاستلام</button>
@@ -269,14 +269,48 @@ function clearError(){
   e.textContent = ''; e.style.display = 'none';
   ['f-name','f-phone','f-pack'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.borderColor='#ccc'; });
 }
+function isFakeName(name){
+  var n = name.trim().toLowerCase();
+  var clean = n.replace(/[\s\-_]+/g,'');
+  // كلمات ممنوعة
+  var bad = ['test','tests','testing','tst','تبست','تيست','تست','xxx','xxxx','zzz','aaa','qqq','asdf','azerty','123','000','111','testtest'];
+  for(var i=0;i<bad.length;i++){ if(n.indexOf(bad[i])!==-1) return true; }
+  // غير حروف
+  if(!/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(name.trim())) return true;
+  // قصير بزاف
+  if(clean.length < 3) return true;
+  // نفس الحرف معاود بحال aaaa / 1111 / خخخخ
+  if(/^(\S)\1+$/.test(clean)) return true;
+  // نفس الحرف كيتعاود بزاف بحال khaaaalid
+  if(/(.)\1{3,}/.test(clean)) return true;
+  return false;
+}
+function isValidMoroccanPhone(raw){
+  var p = raw.replace(/[\s\-\.\(\)]/g,'');
+  // +212 / 212 -> 0
+  if(p.indexOf('+212')===0) p = '0' + p.slice(4);
+  else if(p.indexOf('212')===0 && p.length===12) p = '0' + p.slice(3);
+  // خاص يكون 10 ديال الارقام و يبدا بـ 05 / 06 / 07
+  if(!/^0[567]\d{8}$/.test(p)) return false;
+  var rest = p.slice(1);
+  // كامل نفس الرقم بحال 0000000000 / 0666666666
+  if(/^(\d)\1+$/.test(rest)) return false;
+  if(/^(\d)\1+$/.test(p)) return false;
+  // ارقام متتابعة بحال 12345678 / 01234567
+  var tail = p.slice(2);
+  if(tail==='12345678' || tail==='23456789' || tail==='01234567' || tail==='87654321' || tail==='00000000' || tail==='11111111') return false;
+  return true;
+}
 function sendOrder(e){
   e.preventDefault();
   clearError();
   var name=document.getElementById('f-name').value.trim();
   var phone=document.getElementById('f-phone').value.trim();
   var pack=document.getElementById('f-pack').value;
-  if(!name){ showError('عافاك كتب الاسم الكامل ديالك', document.getElementById('f-name')); return; }
+  if(!name){ showError('عافاك كتب الاسم ديالك', document.getElementById('f-name')); return; }
+  if(isFakeName(name)){ showError('عافاك كتب الاسم الحقيقي ديالك - مثال: خالد', document.getElementById('f-name')); return; }
   if(!phone){ showError('عافاك كتب رقم الهاتف ديالك', document.getElementById('f-phone')); return; }
+  if(!isValidMoroccanPhone(phone)){ showError('عافاك كتب رقم هاتف مغربي صحيح - مثال: 0612345678', document.getElementById('f-phone')); return; }
   if(!pack){ showError('عافاك اختر الباك لي ناسبك باش نكملو الطلب ديالك', document.getElementById('f-pack')); return; }
   var price=getPrice(pack);
   if(window.fbq){ fbq('track', 'Lead', {content_name: pack}); fbq('track', 'Purchase', {value: price, currency: 'MAD'}); }
