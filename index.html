@@ -306,6 +306,16 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
   </div>
 </div>
 <!-- ===== نهاية Upsell Popup ===== -->
+<!-- ===== صفحة شكر - photos.webp - كتطلع مورا Upsell ===== -->
+<div id="thankYouPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10000;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:18px;max-width:480px;width:100%;overflow:hidden;text-align:center;max-height:90vh;overflow-y:auto">
+    <img src="photos.webp" style="width:100%;display:block" alt="شكرا لثقتكم في متجرنا - تم استلام طلبكم">
+    <div style="padding:16px">
+      <button onclick="closeThankYou()" style="width:100%;background:#123B42;color:#fff;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">رجوع للموقع</button>
+    </div>
+  </div>
+</div>
+<!-- ===== نهاية صفحة شكر ===== -->
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwJwcZfwwhkoZJes1Hsvl5BlSr509LpPWyarLG_W-1I0s199scNOEo7AwTcA5DuXBXtuQ/exec";
 function scrollToOrder(pack){var sel=document.getElementById('f-pack');if(pack){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===pack){sel.selectedIndex=i;break;}}}document.getElementById('commande').scrollIntoView({behavior:'smooth'});}
@@ -318,7 +328,9 @@ function isValidMoroccanPhone(raw){var p=raw.replace(/[\s\-\.\(\)]/g,'');if(p.in
 function sendOrder(e){e.preventDefault();clearError();var name=document.getElementById('f-name').value.trim();var phone=document.getElementById('f-phone').value.trim();var pack=document.getElementById('f-pack').value;if(!name){showError('عافاك كتب الاسم ديالك',document.getElementById('f-name'));return;}if(isFakeName(name)){showError('عافاك كتب الاسم الحقيقي ديالك - مثال: خالد',document.getElementById('f-name'));return;}if(!phone){showError('عافاك كتب رقم الهاتف ديالك',document.getElementById('f-phone'));return;}if(!isValidMoroccanPhone(phone)){showError('عافاك كتب رقم هاتف مغربي صحيح - مثال: 0612345678',document.getElementById('f-phone'));return;}if(!pack){showError('عافاك اختر الباك لي ناسبك باش نكملو الطلب ديالك',document.getElementById('f-pack'));return;}var price=getPrice(pack);window.pendingOrder={full_name:name,phone:phone,main_qty:pack,price:price};document.getElementById('upsellPopup').style.display='flex';}
 function acceptUpsell(){var o=window.pendingOrder;o.main_qty=o.main_qty+' + علبة عرق النسا الثانية - 99 درهم';o.price=o.price+99;sendToSheet(o);}
 function declineUpsell(){sendToSheet(window.pendingOrder);}
-function sendToSheet(orderData){document.getElementById('upsellPopup').style.display='none';var fbp=(document.cookie.match(/_fbp=([^;]+)/)||[])[1]||'';var fbc=(document.cookie.match(/_fbc=([^;]+)/)||[])[1]||'';var testCode=new URLSearchParams(window.location.search).get('test_event_code')||'';if(window.fbq){fbq('track','Lead',{content_name:orderData.main_qty});fbq('track','Purchase',{value:orderData.price,currency:'MAD'});}fetch('/api/capi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'Lead',value:orderData.price,fbp:fbp,fbc:fbc,test_event_code:testCode})}).catch(()=>{});fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).then(function(){alert("شكرا "+orderData.full_name+"! الطلب ديالك تسجل في calmida sheet، غادي نعيطو ليك نأكدوه.");document.getElementById('commande').reset();}).catch(function(){alert("شكرا "+orderData.full_name+"! الطلب ديالك تسجل، غادي نعيطو ليك.");});}
+function sendToSheet(orderData){document.getElementById('upsellPopup').style.display='none';var fbp=(document.cookie.match(/_fbp=([^;]+)/)||[])[1]||'';var fbc=(document.cookie.match(/_fbc=([^;]+)/)||[])[1]||'';var testCode=new URLSearchParams(window.location.search).get('test_event_code')||'';if(window.fbq){fbq('track','Lead',{content_name:orderData.main_qty});fbq('track','Purchase',{value:orderData.price,currency:'MAD'});}fetch('/api/capi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'Lead',value:orderData.price,fbp:fbp,fbc:fbc,test_event_code:testCode})}).catch(()=>{});fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).then(function(){showThankYou();document.getElementById('commande').reset();}).catch(function(){showThankYou();});}
+function showThankYou(){document.getElementById('thankYouPopup').style.display='flex';}
+function closeThankYou(){document.getElementById('thankYouPopup').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('f-pack').addEventListener('change',function(){clearError();this.style.borderColor='#ccc';});
 function toggleFaq(btn){var item=btn.parentElement;var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(el){el.classList.remove('open');});if(!wasOpen)item.classList.add('open');}
 function toggleVideo(card){var v=card.querySelector('video');if(v.paused){v.play();}else{v.pause();}}
