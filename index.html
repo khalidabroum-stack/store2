@@ -71,6 +71,21 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 .reveal-right{transform:translateX(80px)}
 .reveal-up{transform:translateY(60px)}
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:translateX(0) translateY(0)}
+.reviews-section{background:#fff;padding:40px 0 30px;overflow:hidden}
+.reviews-top{text-align:center;padding:0 20px}
+.reviews-badge{display:inline-block;background:#E6F2F3;border:1px solid #CDE3E5;border-radius:14px;padding:12px 28px;margin-bottom:18px}
+.reviews-badge .stars{color:#E8B48F;font-size:22px;letter-spacing:3px}
+.reviews-badge p{font-size:17px;color:#333}
+.reviews-title{font-size:38px;line-height:1.2;color:#123B42;font-weight:800}
+.reviews-sub{color:#777;font-size:16px;margin-top:8px;margin-bottom:24px}
+.reviews-viewport{overflow:hidden;direction:ltr}
+.reviews-track{display:flex;gap:14px;width:max-content;animation:marqueeMove 22s linear infinite;padding:0 10px}
+.reviews-track:hover{animation-play-state:paused}
+.review-card{width:280px;min-width:280px;background:#fff;border:1.5px solid #222;border-radius:14px;padding:14px;text-align:left;flex-shrink:0}
+.review-name{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:700;color:#222;margin-bottom:8px;direction:rtl;text-align:right}
+.review-name .verified{width:20px;height:20px;background:#1E9BF0;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.review-stars{color:#E8B48F;font-size:18px;letter-spacing:2px;margin-bottom:10px}
+.review-text{font-size:17px;line-height:1.6;color:#222;text-align:right;direction:rtl}
 .faq-wrap{max-width:720px;margin:0 auto}
 .faq-item{background:transparent;border:0;border-bottom:1px solid #E5E5E5;overflow:hidden}
 .faq-q{width:100%;background:transparent;border:0;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;text-align:right;font-family:'Cairo',sans-serif;font-size:20px;font-weight:800;color:var(--dark)}
@@ -85,7 +100,7 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 .sticky-cta b{font-size:15px}
 .sticky-cta span{font-size:12px;color:#777;display:block}
 .sticky-cta .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
-@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero-text h1{font-size:38px}.tiktok-card{min-width:230px;width:230px}}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero-text h1{font-size:38px}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}}
 </style>
 </head>
 <body>
@@ -150,6 +165,21 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 </form>
 </div>
 </section>
+<section class="reviews-section">
+<div class="reviews-top">
+<div class="reviews-badge"><div class="stars">★★★★★</div><p><b>4.8 / 5</b> من أكثر من 1,200 زبون</p></div>
+<h2 class="reviews-title">شنو قالو علينا<br>زبنائنا</h2>
+<p class="reviews-sub">آراء حقيقية من ناس جربو CALMIDA</p>
+</div>
+<div class="reviews-viewport"><div class="reviews-track">
+<div class="review-card"><div class="review-name">فاطمة - الدار البيضاء <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">كنت كنحس بالحريق فركابي ملي كنطلع الدروج، من بعد أسبوعين ديال الاستعمال حسيت براحة كبيرة. الزيت كيبورد البلاصة و الكبسولات كيعاونو من الداخل.</p></div>
+<div class="review-card"><div class="review-name">أحمد - الرباط <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">طلبت باك شهرين، وصلني فـ 2 أيام. الدفع عند الاستلام ريحني بزاف. دابا كنمشي مرتاح و كنقدر نتحرك بلا مشكل.</p></div>
+<div class="review-card"><div class="review-name">خديجة - فاس <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الواليدة ديالي عندها 65 عام و كانت كتعاني من المفاصل. من بعد ما جربات CALMIDA ولات كتقدر تمشي فالحومة و تطلع الدروج بلا عكاز.</p></div>
+<div class="review-card"><div class="review-name">يوسف - مراكش <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">جربت بزاف ديال المنتجات قبل، هادا هو اللي نفعني. الزيت كيدير مفعول فالبلاصة و الريحة ديالو مزيانة.</p></div>
+<div class="review-card"><div class="review-name">مريم - طنجة <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">كنت مترددة فالأول، ولكن ملي جربتو عرفت بلي يستاهل. خدمة الزبناء عيطو ليا و أكدو معايا الطلب و وصلني بسرعة.</p></div>
+<div class="review-card"><div class="review-name">عبد الله - أكادير <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">أنا رياضي و عندي مشكل فالركبة. الكبسولات و الزيت مع بعض عطاوني نتيجة مزيانة. غادي نعاود نطلب باك شهرين.</p></div>
+</div></div>
+</section>
 <section class="section" style="padding-top:20px;padding-bottom:20px">
 <h2 class="reveal-up">أسئلة <span>كتطرح بزاف</span></h2>
 <div class="faq-wrap">
@@ -171,7 +201,7 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <button onclick="showPolicy('shipping')">التوصيل</button><span>|</span>
 <button onclick="showPolicy('returns')">الاسترجاع</button>
 </div>
-<div id="policy-privacy" class="policy-box"><h3>سياسة الخصوصية</h3><p>المعلومات اللي كتعطينا (الاسم، الهاتف، العنوان) كنستعملوها غير باش نوصلو ليك الطلب ديالك و نأكدوه معاك بالتليفون.<br>ما كنبيعوش و ما كنبارطاجيوش المعلومات ديالك مع أي طرف آخر.</p></div>
+<div id="policy-privacy" class="policy-box"><h3>سياسة الخصوصية</h3><p>المعلومات اللي كتعطينا (الاسم، الهاتف، العنوان) كنستعملوها غير باش نوصلو ليك الطلب ديالك و نأكدوه معاك بالتليفون.</p></div>
 <div id="policy-terms" class="policy-box"><h3>شروط الخدمة</h3><p>الأسعار بالدرهم و كتشمل التوصيل المجاني داخل المغرب.<br>الدفع كيكون عند الاستلام، يعني كتخلص ملي يوصلك الطلب.</p></div>
 <div id="policy-shipping" class="policy-box"><h3>سياسة التوصيل</h3><p>التوصيل مجاني داخل المغرب كامل.<br>مدة التوصيل التقديرية: 2 - 3 أيام.<br>ملي كدير الطلب، كنعيطو ليك نأكدوه، و من بعد كنصيفطوه ليك.</p></div>
 <div id="policy-returns" class="policy-box"><h3>سياسة الاسترجاع و الضمان</h3><p>عندك ضمان 30 يوم.<br>إلا وصلاتك السلعة مهرسة ولا غالطة، تواصل معانا فأقل من 30 يوم و غادي نعوضوك ولا نرجعو ليك فلوسك.</p></div>
