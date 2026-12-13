@@ -13,28 +13,29 @@ fbq('init','2144265349814751');fbq('track','PageView');
 <style>
 :root{--cream:#F2F7F7;--dark:#1E7A86;--teal:#1E7A86;--peach:#E8B48F}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:70px;overflow-x:hidden}
-/* ===== أنيماسيون بحال NEROLYS - دخلة من ليمن / ليسر / لتحت ===== */
-@keyframes slideRight{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:translateX(0)}}
-@keyframes slideLeft{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:translateX(0)}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
-@keyframes zoomIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
-@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.anim-right{opacity:0;animation:slideRight 0.9s ease forwards}
-.anim-left{opacity:0;animation:slideLeft 0.9s ease forwards}
-.anim-up{opacity:0;animation:fadeUp 0.9s ease forwards}
-.anim-zoom{opacity:0;animation:zoomIn 1s ease forwards}
-.delay-1{animation-delay:0.15s}
-.delay-2{animation-delay:0.35s}
-.delay-3{animation-delay:0.55s}
-.delay-4{animation-delay:0.75s}
-.delay-5{animation-delay:0.95s}
-.reveal-left,.reveal-right,.reveal-up{opacity:0;transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
-.reveal-left{transform:translateX(-70px)}
-.reveal-right{transform:translateX(70px)}
-.reveal-up{transform:translateY(50px)}
+html,body{overflow-x:hidden;width:100%;max-width:100%}
+body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:70px}
+/* ===== أنيماسيون مصلحة - بلا ما تدفع الكتبة برا ===== */
+@keyframes slideRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.anim-right{opacity:0;animation:slideRight 0.8s ease forwards}
+.anim-left{opacity:0;animation:slideLeft 0.8s ease forwards}
+.anim-up{opacity:0;animation:fadeUp 0.8s ease forwards}
+.anim-zoom{opacity:0;animation:zoomIn 0.8s ease forwards}
+.delay-1{animation-delay:0.1s}
+.delay-2{animation-delay:0.25s}
+.delay-3{animation-delay:0.4s}
+.delay-4{animation-delay:0.55s}
+.delay-5{animation-delay:0.7s}
+.reveal-left,.reveal-right,.reveal-up{opacity:0;transition:all 0.7s ease}
+.reveal-left{transform:translateX(-30px)}
+.reveal-right{transform:translateX(30px)}
+.reveal-up{transform:translateY(25px)}
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:translateX(0) translateY(0)}
-header{display:flex;justify-content:center;padding:10px 5%;background:#1E7A86;position:sticky;top:0;z-index:99;color:#fff}
+header{display:flex;justify-content:center;padding:10px 5%;background:#1E7A86;position:sticky;top:0;z-index:99;color:#fff;overflow:hidden}
 header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#fff;font-weight:800}
 .trust-section{background:#F8F3E9;padding:10px 0 12px;text-align:center;overflow:hidden}
 .trust-title{font-size:12px;font-weight:700;color:#444;margin-bottom:8px}
@@ -54,7 +55,7 @@ header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#f
 @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .btn{background:#E8B48F;color:#1E7A86;padding:16px 32px;border:0;cursor:pointer;font-size:18px;font-weight:800;width:fit-content;border-radius:10px;display:inline-block;text-decoration:none;text-align:center}
 .btn:hover{background:#DC9E72;color:#1E7A86}
-.form-section{background:#F2F7F7;padding:0 16px 20px}
+.form-section{background:#F2F7F7;padding:0 16px 20px;overflow:hidden}
 .form-wrap{background:#fff;border-radius:16px;overflow:hidden;max-width:600px;margin:0 auto;box-shadow:0 8px 25px rgba(30,122,134,0.10);text-align:center}
 .form-head{background:#1E7A86;color:#fff;padding:20px;text-align:center}
 .form-head .small{color:#E8B48F;font-size:15px;font-weight:700}
@@ -62,16 +63,17 @@ header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .form-body{background:#fff;padding:18px;border:0;margin:0}
 .form-body input,.form-body select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
 .form-body .btn{width:100%;margin-top:6px}
-.advex-section{background:#1E7A86;padding:28px 0 0;color:#fff;text-align:center;overflow:hidden}
-.advex-title{font-size:48px;line-height:1.15;font-weight:800;color:#fff}
-.advex-desc{font-size:17px;line-height:1.9;color:#fff;margin:14px auto 0;max-width:560px;padding:0 16px}
+.advex-section{background:#1E7A86;padding:28px 0 0;color:#fff;text-align:center;overflow:hidden;width:100%}
+.advex-title{font-size:48px;line-height:1.15;font-weight:800;color:#fff;overflow-wrap:break-word}
+.advex-desc{font-size:17px;line-height:1.9;color:#fff;margin:14px auto 0;max-width:560px;padding:0 16px;overflow-wrap:break-word;word-break:break-word}
 .advex-desc b{color:#fff}
-.advex-price{font-size:19px;font-weight:800;color:#fff;margin-top:14px;padding:0 16px}
-.advex-pack{max-width:520px;margin:16px auto 4px;padding:0 16px}
+.advex-price{font-size:19px;font-weight:800;color:#fff;margin-top:14px;padding:0 16px;overflow-wrap:break-word}
+.advex-pack{max-width:520px;margin:16px auto 4px;padding:0 16px;width:100%}
 .advex-pack img{width:100%;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,0.25);animation:floatSoft 4s ease-in-out infinite}
 .advex-pack p{font-size:14px;color:#fff;font-weight:700;margin-top:10px}
-.one-line{white-space:nowrap;display:block;font-size:15px;font-weight:800;color:#fff;line-height:1.6}
-.cinta-strip{background:#F2F7F7;padding:8px 0;margin-top:16px;overflow:hidden;direction:ltr;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5}
+/* ===== هادي هي اللي كانت كتعوج - حيدت nowrap ===== */
+.one-line{display:block;font-size:15px;font-weight:800;color:#fff;line-height:1.6;white-space:normal;overflow-wrap:break-word}
+.cinta-strip{background:#F2F7F7;padding:8px 0;margin-top:16px;overflow:hidden;direction:ltr;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5;width:100%}
 .cinta-track{display:flex;gap:0;width:max-content;animation:marqueeMove 18s linear infinite;align-items:center}
 .cinta-item{display:flex;align-items:center;gap:14px;padding:0 14px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:1px;color:#1E7A86}
 .cinta-item .tri{color:#E8B48F;font-size:9px}
@@ -95,7 +97,7 @@ header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .week-body p{font-size:16px;line-height:1.8;color:#333}
 .week-link{margin-top:14px;padding-top:12px;border-top:1px solid #eee;color:#1E7A86;font-weight:800;font-size:15px}
 .week-card.week-2{transform:translateY(14px) translateX(-10px);border:2px solid #1E7A86}
-.section{padding:60px 5%;max-width:1300px;margin:auto;background:var(--cream)}
+.section{padding:60px 5%;max-width:1300px;margin:auto;background:var(--cream);overflow:hidden}
 .section h2{font-size:38px;text-align:center;margin-bottom:10px;color:var(--dark);font-weight:800}
 .section h2 span{color:var(--teal)}
 .section .sub{text-align:center;color:#666;margin-bottom:35px;font-size:16px}
@@ -111,7 +113,7 @@ header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .badge{background:var(--peach);color:var(--dark);font-size:13px;padding:6px 12px;display:inline-block;margin-bottom:10px;font-weight:800;border-radius:20px}
 form{background:#fff;max-width:600px;margin:40px auto;padding:35px;border-top:4px solid var(--dark);border-radius:12px}
 input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
-footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
+footer{background:#1E7A86;color:#fff;text-align:center;padding:40px;overflow:hidden}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:18px 0 8px;font-size:14px}
 .footer-links button{background:none;border:0;color:#E6F2F3;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline}
 .footer-links span{color:rgba(255,255,255,0.35)}
@@ -204,7 +206,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <div class="tiktok-card" onclick="toggleVideo(this)"><video src="video2.mp4" autoplay muted loop playsinline preload="auto"></video></div>
 </div>
 </section>
-<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
+<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center;overflow:hidden">
   <h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:10px">هل تزعجك هذه المشاكل<br>في حياتك اليومية؟</h2>
   <p class="reveal-left" style="color:#1E7A86;font-size:16px;font-weight:700;margin-bottom:22px">آلام المفاصل تعيق حركتك ومصدر رزقك. من ماذا تعاني؟</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto;text-align:center">
@@ -273,7 +275,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 </div>
 <div style="text-align:center;padding:0 16px 10px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div>
 </section>
-<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
+<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center;overflow:hidden">
   <h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:8px">مكونات طبيعية 100%</h2>
   <p class="reveal-left" style="color:#777;font-size:16px;margin-bottom:22px">مكمل وزيت طبيعي لتخفيف آلام المفاصل ودعم الحركة</p>
   <img class="reveal-right" src="jomaji2.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto 16px" alt="زيت المفاصل - 9 مكونات">
