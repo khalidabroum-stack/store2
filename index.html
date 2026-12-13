@@ -33,7 +33,7 @@ header .logo{font-size:22px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .tiktok-card{position:relative;min-width:260px;width:260px;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;scroll-snap-align:center;flex-shrink:0;cursor:pointer}
 .tiktok-card video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:600px;background:var(--cream)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:420px;background:var(--cream)}
 .hero-text{background:var(--cream);padding:40px 8% 30px;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .hero-text .eyebrow{letter-spacing:4px;font-size:13px;color:#1E7A86;font-weight:800;margin-bottom:12px}
 .hero-text h1{font-size:58px;line-height:1.15;color:var(--dark);font-weight:800}
@@ -43,14 +43,15 @@ header .logo{font-size:22px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .hero-img{background:var(--cream);display:flex;align-items:center;justify-content:center;min-height:400px;overflow:hidden;position:relative}
 .hero-img::before{content:'';position:absolute;width:380px;height:380px;background:#E6F2F3;border-radius:50%;z-index:0}
 .hero-img img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
-/* فورم الفوق - رجعنا ليه اللون الخضر الغامق اللي كان فوقو */
-.hero-form-wrap{background:#fff;border-radius:16px;overflow:hidden;margin-top:10px;box-shadow:0 8px 25px rgba(18,59,66,0.10);text-align:center}
-.hero-form-head{background:#123B42;color:#fff;padding:20px;text-align:center}
-.hero-form-head .small{color:#E8B48F;font-size:15px;font-weight:700}
-.hero-form-head .big{font-size:26px;font-weight:800}
-.hero-form{background:#fff;padding:18px;border:0;margin:0}
-.hero-form input,.hero-form select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
-.hero-form .btn{width:100%;margin-top:6px}
+/* الفورم - بوحدو لتحت، ماشي جنب التصويرة - عريض و فالوسط */
+.form-section{background:#F2F7F7;padding:0 16px 20px}
+.form-wrap{background:#fff;border-radius:16px;overflow:hidden;max-width:600px;margin:0 auto;box-shadow:0 8px 25px rgba(18,59,66,0.10);text-align:center}
+.form-head{background:#123B42;color:#fff;padding:20px;text-align:center}
+.form-head .small{color:#E8B48F;font-size:15px;font-weight:700}
+.form-head .big{font-size:26px;font-weight:800}
+.form-body{background:#fff;padding:18px;border:0;margin:0}
+.form-body input,.form-body select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
+.form-body .btn{width:100%;margin-top:6px}
 .section{padding:60px 5%;max-width:1300px;margin:auto;background:var(--cream)}
 .section h2{font-size:38px;text-align:center;margin-bottom:10px;color:var(--dark);font-weight:800}
 .section h2 span{color:var(--teal)}
@@ -129,20 +130,25 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <body>
 <div class="announce">توصيل فابور - الدفع حتى يوصلك حتى باب الدار - وضمان 30 يوم</div>
 <header><div class="logo">CALMIDA</div></header>
-<!-- ===== الهيرو - الفورم هنا تحت الكتبة + رجعنا اللون اللي فوقو ===== -->
+<!-- ===== الهيرو - كتبة + تصويرة - بلا فورم جنبهم ===== -->
 <section class="hero">
 <div class="hero-text reveal-right">
 <p class="eyebrow">JOINT COMFORT</p>
 <h1>راحة المفاصل</h1>
 <p>طلوع الدروج، تمشية فالحومة... الحركة جزء من نهارك.<br><b>زيت Arthroflex + 30 كبسولة لدعم راحة المفاصل.</b> جوج في واحد: الزيت كيساعدك على الراحة فالبلاصة من برا، والكبسولات كيساعدو من الداخل.</p>
 <p style="margin:10px 0 0"><b style="font-size:18px;color:var(--dark)">ابتداءً من 249 د.م. - الدفع عند الاستلام</b></p>
-<!-- الفورم هنا - مع اللون الخضر الغامق اللي كان فوقو -->
-<div class="hero-form-wrap">
-<div class="hero-form-head">
+</div>
+<div class="hero-img reveal-left"><img src="calmida-pack.png" alt="باك كالميدا زيت + كبسولات"></div>
+</section>
+<!-- ===== نهاية الهيرو ===== -->
+<!-- ===== الفورم - بوحدو لتحت، ماشي جنب التصويرة ===== -->
+<section class="form-section">
+<div class="form-wrap">
+<div class="form-head">
 <div class="small">الدفع عند الاستلام</div>
 <div class="big">اطلب Joint Comfort</div>
 </div>
-<form id="commande" class="hero-form" onsubmit="sendOrder(event)" novalidate style="margin:0;box-shadow:none;border:0;border-radius:0">
+<form id="commande" class="form-body" onsubmit="sendOrder(event)" novalidate style="margin:0;box-shadow:none;border:0;border-radius:0">
 <input id="f-name" placeholder="الاسم الكامل *" autocomplete="name">
 <input id="f-phone" placeholder="الهاتف *" inputmode="tel" autocomplete="tel">
 <select id="f-pack"><option value="" disabled selected>اختر الباك لي ناسبك</option><option>باك شهر واحد - 249 درهم</option><option>باك شهرين - 449 درهم ⭐ الأكثر طلباً</option><option>زيت المفاصل - 149 درهم</option><option>مكمل الام مفاصل - 149 درهم</option></select>
@@ -151,11 +157,8 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <p style="text-align:center;font-size:14px;margin:10px 0 0;color:#777">الاسم الكامل، الهاتف و اختر الباك لإكمال الطلب.</p>
 </form>
 </div>
-<!-- نهاية الفورم -->
-</div>
-<div class="hero-img reveal-left"><img src="calmida-pack.png" alt="باك كالميدا زيت + كبسولات"></div>
 </section>
-<!-- ===== نهاية الهيرو ===== -->
+<!-- ===== نهاية الفورم ===== -->
 <div style="background:#fff;padding:16px 5%;display:flex;justify-content:space-between;text-align:center;border-top:1px solid #eee;border-bottom:1px solid #eee;font-size:14px;font-weight:700;color:#123B42">
 <div>توصيل مجاني<br><span style="font-weight:400;color:#777">داخل المغرب</span></div>
 <div>مدة التوصيل<br><span style="font-weight:400;color:#777">2-3 أيام</span></div>
