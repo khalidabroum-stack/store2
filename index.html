@@ -51,7 +51,21 @@ header .logo{font-size:22px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .form-body{background:#fff;padding:18px;border:0;margin:0}
 .form-body input,.form-body select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
 .form-body .btn{width:100%;margin-top:6px}
-/* ===== سكسيون السيمانات - ديزاين جديد بحال ADVEX - 01 02 03 04 ===== */
+/* ===== سكسيون جديد بحال ADVEX - خلفية غامقة + دوائر خاويين للتصاور ===== */
+.advex-section{background:#17142E;padding:40px 16px 20px;color:#fff;text-align:right;overflow:hidden}
+.advex-eyebrow{font-size:12px;letter-spacing:3px;color:#aaa;font-weight:700;margin-bottom:16px}
+.advex-title{font-size:38px;line-height:1.25;font-weight:800;color:#fff}
+.advex-sub{font-size:12px;letter-spacing:2px;color:#888;margin-top:12px}
+.advex-logo{font-size:52px;font-weight:800;letter-spacing:2px;margin:26px 0 10px;color:#fff;text-align:center}
+.advex-logo span{color:#E8B48F}
+.circles-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 18px;scrollbar-width:none;direction:ltr}
+.circles-scroll::-webkit-scrollbar{display:none}
+.circle-item{min-width:170px;width:170px;height:170px;border-radius:50%;overflow:hidden;scroll-snap-align:center;flex-shrink:0;position:relative;background:#2A2650;border:2px dashed rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center;text-align:center}
+.circle-item img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.circle-item .circle-placeholder{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.6);padding:16px;font-weight:700}
+.circle-item:nth-child(2){background:#3B3BFF}
+.circle-item:nth-child(3){background:#6A3BFF}
+.circle-item:nth-child(4){background:#E8B48F}
 .weeks-section{background:#fff;padding:40px 0 20px;overflow:hidden}
 .weeks-head{text-align:center;padding:0 16px}
 .weeks-head h2{font-size:32px;font-weight:800;color:#123B42;line-height:1.3}
@@ -71,7 +85,6 @@ header .logo{font-size:22px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .week-body h3{font-size:24px;font-weight:800;color:#123B42;margin:8px 0 10px;line-height:1.3}
 .week-body p{font-size:16px;line-height:1.8;color:#333}
 .week-link{margin-top:14px;padding-top:12px;border-top:1px solid #eee;color:#1E7A86;font-weight:800;font-size:15px}
-/* السيمانة 2 - مجرورة على ليمن */
 .week-card.week-2{transform:translateY(14px) translateX(-10px);border:2px solid #1E7A86}
 .section{padding:60px 5%;max-width:1300px;margin:auto;background:var(--cream)}
 .section h2{font-size:38px;text-align:center;margin-bottom:10px;color:var(--dark);font-weight:800}
@@ -176,6 +189,21 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 </form>
 </div>
 </section>
+<!-- ===== سكسيون جديد بحال ADVEX - الدوائر خاويين للتصاور ===== -->
+<section class="advex-section">
+<div class="advex-eyebrow">CALMIDA • راحة المفاصل • زيت + كبسولات</div>
+<h2 class="advex-title">الحركة ديالك<br>كترجع ليك<br>من جديد.</h2>
+<p class="advex-sub">راحة المفاصل • المغرب • الدفع عند الاستلام</p>
+<div class="advex-logo">CALMIDA<span>•</span></div>
+<div class="circles-scroll">
+<div class="circle-item"><img src="circle1.jpg" onerror="this.style.display='none'" alt=""><div class="circle-placeholder">دائرة 1<br>خاوية<br>+ حط تصويرة هنا</div></div>
+<div class="circle-item"><img src="circle2.jpg" onerror="this.style.display='none'" alt=""><div class="circle-placeholder">دائرة 2<br>خاوية<br>+ حط تصويرة هنا</div></div>
+<div class="circle-item"><img src="circle3.jpg" onerror="this.style.display='none'" alt=""><div class="circle-placeholder">دائرة 3<br>خاوية<br>+ حط تصويرة هنا</div></div>
+<div class="circle-item"><img src="circle4.jpg" onerror="this.style.display='none'" alt=""><div class="circle-placeholder">دائرة 4<br>خاوية<br>+ حط تصويرة هنا</div></div>
+</div>
+<div style="text-align:center"><button class="btn" style="background:#E8B48F;color:#123B42;width:100%;max-width:400px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن ↗</button></div>
+</section>
+<!-- ===== نهاية سكسيون ADVEX ===== -->
 <section class="tiktok-section">
 <div class="tiktok-head"><h2>شوف بعينيك <span>كيفاش كيستعملوه</span></h2></div>
 <div class="tiktok-scroll" id="tiktokScroll">
@@ -227,7 +255,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <div class="trust-card"><img src="halal.webp" alt="100% حلال"><p>100%<br>حلال</p></div>
 </div></div>
 </section>
-<!-- ===== شنو غادي تحس - ديزاين جديد بحال ADVEX - السيمانة 2 مجرورة على ليمن ===== -->
 <section class="weeks-section">
 <div class="weeks-head">
 <h2>شنو غادي تحس<br>من السيمانة الأولى؟</h2>
@@ -253,7 +280,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 </div>
 <div style="text-align:center;padding:0 16px 10px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div>
 </section>
-<!-- ===== نهاية شنو غادي تحس ===== -->
 <section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
   <h2 style="font-size:32px;font-weight:800;color:#123B42;line-height:1.3;margin-bottom:8px">مكونات طبيعية 100%</h2>
   <p style="color:#777;font-size:16px;margin-bottom:22px">مكمل وزيت طبيعي لتخفيف آلام المفاصل ودعم الحركة</p>
