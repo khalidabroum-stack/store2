@@ -51,6 +51,28 @@ header .logo{font-size:22px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .form-body{background:#fff;padding:18px;border:0;margin:0}
 .form-body input,.form-body select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
 .form-body .btn{width:100%;margin-top:6px}
+/* ===== سكسيون السيمانات - ديزاين جديد بحال ADVEX - 01 02 03 04 ===== */
+.weeks-section{background:#fff;padding:40px 0 20px;overflow:hidden}
+.weeks-head{text-align:center;padding:0 16px}
+.weeks-head h2{font-size:32px;font-weight:800;color:#123B42;line-height:1.3}
+.weeks-head p{color:#777;font-size:16px;margin-top:8px;margin-bottom:18px}
+.weeks-scroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;scrollbar-width:none;direction:ltr}
+.weeks-scroll::-webkit-scrollbar{display:none}
+.week-card{min-width:280px;width:280px;background:#fff;border-radius:16px;overflow:hidden;scroll-snap-align:center;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,0.08);text-align:right;direction:rtl}
+.week-card .week-top{height:170px;position:relative;display:flex;align-items:flex-end;padding:14px;overflow:hidden}
+.week-card:nth-child(1) .week-top{background:linear-gradient(135deg,#E8B48F,#F2C9A0)}
+.week-card:nth-child(2) .week-top{background:linear-gradient(135deg,#1E7A86,#123B42)}
+.week-card:nth-child(3) .week-top{background:linear-gradient(135deg,#F2C9A0,#E8B48F)}
+.week-card:nth-child(4) .week-top{background:linear-gradient(135deg,#123B42,#1E7A86)}
+.week-num{font-size:72px;font-weight:800;color:#fff;line-height:1;letter-spacing:-2px;text-shadow:0 2px 10px rgba(0,0,0,0.15)}
+.week-emoji{position:absolute;top:14px;left:14px;font-size:38px}
+.week-body{padding:18px 16px 16px}
+.week-label{font-size:12px;letter-spacing:2px;font-weight:800;color:#888}
+.week-body h3{font-size:24px;font-weight:800;color:#123B42;margin:8px 0 10px;line-height:1.3}
+.week-body p{font-size:16px;line-height:1.8;color:#333}
+.week-link{margin-top:14px;padding-top:12px;border-top:1px solid #eee;color:#1E7A86;font-weight:800;font-size:15px}
+/* السيمانة 2 - مجرورة على ليمن */
+.week-card.week-2{transform:translateY(14px) translateX(-10px);border:2px solid #1E7A86}
 .section{padding:60px 5%;max-width:1300px;margin:auto;background:var(--cream)}
 .section h2{font-size:38px;text-align:center;margin-bottom:10px;color:var(--dark);font-weight:800}
 .section h2 span{color:var(--teal)}
@@ -123,13 +145,12 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 .popup-box{background:#fff;border-radius:18px;max-width:520px;width:96%;overflow:hidden;text-align:center;margin:auto;display:flex;flex-direction:column;max-height:98vh}
 .popup-box img{width:100%;max-height:74vh;object-fit:contain;display:block;background:#fff;flex-shrink:0}
 .popup-actions{padding:14px;background:#fff;flex-shrink:0}
-@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero-text{padding:25px 16px 20px}.hero-text h1{font-size:38px}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:94vw;width:94vw}.popup-box img{max-height:72vh}.hero-img{min-height:280px}}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero-text{padding:25px 16px 20px}.hero-text h1{font-size:38px}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:94vw;width:94vw}.popup-box img{max-height:72vh}.hero-img{min-height:280px}.week-card{min-width:260px;width:260px}}
 </style>
 </head>
 <body>
 <div class="announce">توصيل فابور - الدفع حتى يوصلك حتى باب الدار - وضمان 30 يوم</div>
 <header><div class="logo">CALMIDA</div></header>
-<!-- ===== الهيرو - كتبة + تصويرة ===== -->
 <section class="hero">
 <div class="hero-text reveal-right">
 <p class="eyebrow">JOINT COMFORT</p>
@@ -139,8 +160,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 </div>
 <div class="hero-img reveal-left"><img src="calmida-pack.png" alt="باك كالميدا زيت + كبسولات"></div>
 </section>
-<!-- ===== نهاية الهيرو ===== -->
-<!-- ===== الفورم - بوحدو لتحت ===== -->
 <section class="form-section">
 <div class="form-wrap">
 <div class="form-head">
@@ -157,8 +176,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 </form>
 </div>
 </section>
-<!-- ===== نهاية الفورم ===== -->
-<!-- ===== شوف بعينيك - تحت الفورم نيشان ===== -->
 <section class="tiktok-section">
 <div class="tiktok-head"><h2>شوف بعينيك <span>كيفاش كيستعملوه</span></h2></div>
 <div class="tiktok-scroll" id="tiktokScroll">
@@ -166,8 +183,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <div class="tiktok-card" onclick="toggleVideo(this)"><video src="video2.mp4" autoplay muted loop playsinline preload="auto"></video></div>
 </div>
 </section>
-<!-- ===== نهاية شوف بعينيك ===== -->
-<!-- ===== سكسيون المشاكل 4 - m1.jpg m2.jpg m3.jpg m4.jpg ===== -->
 <section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
   <h2 style="font-size:32px;font-weight:800;color:#123B42;line-height:1.3;margin-bottom:10px">هل تزعجك هذه المشاكل<br>في حياتك اليومية؟</h2>
   <p style="color:#123B42;font-size:16px;font-weight:700;margin-bottom:22px">آلام المفاصل تعيق حركتك ومصدر رزقك. من ماذا تعاني؟</p>
@@ -196,8 +211,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
     <button class="btn" style="margin-top:16px;width:100%" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">شوف الحل - اطلب الآن</button>
   </div>
 </section>
-<!-- ===== نهاية سكسيون المشاكل 4 ===== -->
-<!-- ===== هاد العيبة - توصيل + موثوق - تحت المشاكل 4 نيشان ===== -->
 <div style="background:#fff;padding:16px 5%;display:flex;justify-content:space-between;text-align:center;border-top:1px solid #eee;border-bottom:1px solid #eee;font-size:14px;font-weight:700;color:#123B42">
 <div>توصيل مجاني<br><span style="font-weight:400;color:#777">داخل المغرب</span></div>
 <div>مدة التوصيل<br><span style="font-weight:400;color:#777">2-3 أيام</span></div>
@@ -214,44 +227,39 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <div class="trust-card"><img src="halal.webp" alt="100% حلال"><p>100%<br>حلال</p></div>
 </div></div>
 </section>
-<!-- ===== نهاية العيبة ===== -->
-<!-- ===== شنو غادي تحس - من السيمانة 1 حتى 4 ===== -->
-<section style="background:#fff;padding:40px 16px 20px;text-align:center">
-  <h2 style="font-size:32px;font-weight:800;color:#123B42;line-height:1.3;margin-bottom:8px">شنو غادي تحس<br>من السيمانة الأولى؟</h2>
-  <p style="color:#777;font-size:16px;margin-bottom:22px">رحلتك مع كالميدا، سيمانة بسيمانة</p>
-  <div style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px;text-align:center">
-    <div style="background:#FFFBF5;border:1.5px solid #E8E5E5;border-radius:16px;padding:22px 16px">
-      <span style="display:inline-block;background:#FFF3E8;border:1px solid #F0E0D0;color:#C96A1A;font-weight:800;font-size:16px;padding:6px 18px;border-radius:10px;margin-bottom:12px">الأسبوع 1</span>
-      <h3 style="font-size:24px;font-weight:800;color:#123B42;margin-bottom:10px">أول راحة</h3>
-      <p style="font-size:17px;line-height:1.8;color:#333">غادي تحس بواحد الراحة خفيفة فالبلاصة اللي كتضرك، ملي كدهن الزيت. الحريق كيخفاف، و الحركة كتولي ساهلة شوية بلا ديك التشنج.</p>
-    </div>
-    <div style="background:#fff;border:1.5px solid #DCE8E9;border-radius:16px;padding:22px 16px">
-      <span style="display:inline-block;background:#FFF3E8;border:1px solid #F0E0D0;color:#C96A1A;font-weight:800;font-size:16px;padding:6px 18px;border-radius:10px;margin-bottom:12px">الأسبوع 2</span>
-      <h3 style="font-size:24px;font-weight:800;color:#123B42;margin-bottom:10px">كتولي تمشى مرتاح</h3>
-      <p style="font-size:17px;line-height:1.8;color:#333;border:1.5px solid #CDE3E5;border-radius:10px;padding:12px">الصباح ما بقاش صعيب بحال شحال هادي. كتفيق و كتوقف بلا داك التصلب، و كتقدر تمشى و تطلع الدروج بثقة كتر.</p>
-    </div>
-    <div style="background:#FFFBF5;border:1.5px solid #E8E5E5;border-radius:16px;padding:22px 16px">
-      <span style="display:inline-block;background:#FFF3E8;border:1px solid #F0E0D0;color:#C96A1A;font-weight:800;font-size:16px;padding:6px 18px;border-radius:10px;margin-bottom:12px">الأسبوع 3</span>
-      <h3 style="font-size:24px;font-weight:800;color:#123B42;margin-bottom:10px">إيقاع يومي ثابت</h3>
-      <p style="font-size:17px;line-height:1.8;color:#333">التعب ديال العشية كيخفاف. ولات عندك ثقة باش تقضي شغالاتك، تمشي فالحومة، و تصلي مرتاح بلا ما تجلس.</p>
-    </div>
-    <div style="background:#fff;border:1.5px solid #DCE8E9;border-radius:16px;padding:22px 16px">
-      <span style="display:inline-block;background:#FFF3E8;border:1px solid #F0E0D0;color:#C96A1A;font-weight:800;font-size:16px;padding:6px 18px;border-radius:10px;margin-bottom:12px">الأسبوع 4</span>
-      <h3 style="font-size:24px;font-weight:800;color:#123B42;margin-bottom:10px">رجعات ليك حركتك الطبيعية</h3>
-      <p style="font-size:17px;line-height:1.8;color:#333">المفاصل ولات خفيفة، الطقطقة نقصات، و رجعتي كتحرك بحال شحال هادي. هادي هي النتيجة ديال الاستمرارية مع باك كالميدا.</p>
-    </div>
-    <button class="btn" style="width:100%;margin-top:8px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button>
-  </div>
+<!-- ===== شنو غادي تحس - ديزاين جديد بحال ADVEX - السيمانة 2 مجرورة على ليمن ===== -->
+<section class="weeks-section">
+<div class="weeks-head">
+<h2>شنو غادي تحس<br>من السيمانة الأولى؟</h2>
+<p>رحلتك مع كالميدا، سيمانة بسيمانة - جر لليمين باش تشوف كاملين 👉</p>
+</div>
+<div class="weeks-scroll" id="weeksScroll">
+<div class="week-card">
+<div class="week-top"><span class="week-num">01</span><span class="week-emoji">🌿</span></div>
+<div class="week-body"><div class="week-label">01 - الأسبوع 1</div><h3>أول راحة</h3><p>غادي تحس بواحد الراحة خفيفة فالبلاصة اللي كتضرك، ملي كدهن الزيت. الحريق كيخفاف، و الحركة كتولي ساهلة شوية بلا ديك التشنج.</p><div class="week-link">▶ بدا الرحلة ديالك</div></div>
+</div>
+<div class="week-card week-2">
+<div class="week-top"><span class="week-num">02</span><span class="week-emoji">🚶</span></div>
+<div class="week-body"><div class="week-label">02 - الأسبوع 2</div><h3>كتولي تمشى مرتاح</h3><p>الصباح ما بقاش صعيب بحال شحال هادي. كتفيق و كتوقف بلا داك التصلب، و كتقدر تمشى و تطلع الدروج بثقة كتر.</p><div class="week-link">▶ كمل الرحلة</div></div>
+</div>
+<div class="week-card">
+<div class="week-top"><span class="week-num">03</span><span class="week-emoji">💪</span></div>
+<div class="week-body"><div class="week-label">03 - الأسبوع 3</div><h3>إيقاع يومي ثابت</h3><p>التعب ديال العشية كيخفاف. ولات عندك ثقة باش تقضي شغالاتك، تمشي فالحومة، و تصلي مرتاح بلا ما تجلس.</p><div class="week-link">▶ قربتي توصل</div></div>
+</div>
+<div class="week-card">
+<div class="week-top"><span class="week-num">04</span><span class="week-emoji">✨</span></div>
+<div class="week-body"><div class="week-label">04 - الأسبوع 4</div><h3>رجعات ليك حركتك الطبيعية</h3><p>المفاصل ولات خفيفة، الطقطقة نقصات، و رجعتي كتحرك بحال شحال هادي. هادي هي النتيجة ديال الاستمرارية مع باك كالميدا.</p><div class="week-link">▶ اطلب الآن</div></div>
+</div>
+</div>
+<div style="text-align:center;padding:0 16px 10px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div>
 </section>
 <!-- ===== نهاية شنو غادي تحس ===== -->
-<!-- ===== سكسيون المكونات - jomaji.webp ===== -->
 <section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
   <h2 style="font-size:32px;font-weight:800;color:#123B42;line-height:1.3;margin-bottom:8px">مكونات طبيعية 100%</h2>
   <p style="color:#777;font-size:16px;margin-bottom:22px">مكمل وزيت طبيعي لتخفيف آلام المفاصل ودعم الحركة</p>
   <img src="jomaji.webp" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto" alt="مكونات كالميدا - مكمل 4 مكونات و زيت 9 مكونات">
   <button class="btn" style="width:100%;max-width:600px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">جرب التركيبة ديالنا - اطلب الآن</button>
 </section>
-<!-- ===== نهاية المكونات ===== -->
 <section class="section">
 <h2 class="reveal-up">الأكثر <span>مبيعاً</span></h2><p class="sub reveal-up">ختار الباك اللي مناسب ليك - زيت + كبسولات</p>
 <div class="grid">
@@ -314,7 +322,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <p style="margin-top:20px;font-size:13px;color:#aaa">© 2026 كالميدا - جميع الحقوق محفوظة</p>
 </footer>
 <div class="sticky-cta"><div><b>راحة المفاصل</b><span>الدفع عند الاستلام</span></div><button class="btn" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button></div>
-<!-- ===== Upsell Popup - apciel1 - كبير شوية ===== -->
 <div id="upsellPopup" class="popup-overlay">
   <div class="popup-box">
     <img src="apciel1.webp" alt="عرض حصري لك فقط - عرق النسا - 99 درهم">
@@ -324,8 +331,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
     </div>
   </div>
 </div>
-<!-- ===== نهاية Upsell Popup ===== -->
-<!-- ===== صفحة شكر - photos.webp - كبيرة شوية و كتبان فالبلاصة ===== -->
 <div id="thankYouPopup" class="popup-overlay" style="z-index:10000">
   <div class="popup-box">
     <img src="photos.webp" alt="شكرا لثقتكم في متجرنا - تم استلام طلبكم">
@@ -334,7 +339,6 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
     </div>
   </div>
 </div>
-<!-- ===== نهاية صفحة شكر ===== -->
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwJwcZfwwhkoZJes1Hsvl5BlSr509LpPWyarLG_W-1I0s199scNOEo7AwTcA5DuXBXtuQ/exec";
 function scrollToOrder(pack){var sel=document.getElementById('f-pack');if(pack){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===pack){sel.selectedIndex=i;break;}}}document.getElementById('commande').scrollIntoView({behavior:'smooth'});}
