@@ -13,7 +13,27 @@ fbq('init','2144265349814751');fbq('track','PageView');
 <style>
 :root{--cream:#F2F7F7;--dark:#1E7A86;--teal:#1E7A86;--peach:#E8B48F}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:70px}
+body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:70px;overflow-x:hidden}
+/* ===== أنيماسيون بحال NEROLYS - دخلة من ليمن / ليسر / لتحت ===== */
+@keyframes slideRight{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.anim-right{opacity:0;animation:slideRight 0.9s ease forwards}
+.anim-left{opacity:0;animation:slideLeft 0.9s ease forwards}
+.anim-up{opacity:0;animation:fadeUp 0.9s ease forwards}
+.anim-zoom{opacity:0;animation:zoomIn 1s ease forwards}
+.delay-1{animation-delay:0.15s}
+.delay-2{animation-delay:0.35s}
+.delay-3{animation-delay:0.55s}
+.delay-4{animation-delay:0.75s}
+.delay-5{animation-delay:0.95s}
+.reveal-left,.reveal-right,.reveal-up{opacity:0;transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.reveal-left{transform:translateX(-70px)}
+.reveal-right{transform:translateX(70px)}
+.reveal-up{transform:translateY(50px)}
+.reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:translateX(0) translateY(0)}
 header{display:flex;justify-content:center;padding:10px 5%;background:#1E7A86;position:sticky;top:0;z-index:99;color:#fff}
 header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#fff;font-weight:800}
 .trust-section{background:#F8F3E9;padding:10px 0 12px;text-align:center;overflow:hidden}
@@ -48,7 +68,7 @@ header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .advex-desc b{color:#fff}
 .advex-price{font-size:19px;font-weight:800;color:#fff;margin-top:14px;padding:0 16px}
 .advex-pack{max-width:520px;margin:16px auto 4px;padding:0 16px}
-.advex-pack img{width:100%;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,0.25)}
+.advex-pack img{width:100%;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(0,0,0,0.25);animation:floatSoft 4s ease-in-out infinite}
 .advex-pack p{font-size:14px;color:#fff;font-weight:700;margin-top:10px}
 .one-line{white-space:nowrap;display:block;font-size:15px;font-weight:800;color:#fff;line-height:1.6}
 .cinta-strip{background:#F2F7F7;padding:8px 0;margin-top:16px;overflow:hidden;direction:ltr;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5}
@@ -99,11 +119,6 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 .policy-box.active{display:block}
 .policy-box h3{font-size:18px;margin-bottom:8px}
 .policy-box p{color:#444}
-.reveal-left,.reveal-right,.reveal-up{opacity:0;transition:all 0.8s ease}
-.reveal-left{transform:translateX(-80px)}
-.reveal-right{transform:translateX(80px)}
-.reveal-up{transform:translateY(60px)}
-.reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:translateX(0) translateY(0)}
 .reviews-section{background:#fff;padding:40px 0 30px;overflow:hidden}
 .reviews-top{text-align:center;padding:0 20px}
 .reviews-badge{display:inline-block;background:#E6F2F3;border:1px solid #CDE3E5;border-radius:14px;padding:12px 28px;margin-bottom:18px}
@@ -154,10 +169,10 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <body>
 <header><div class="logo">CALMIDA</div></header>
 <section class="advex-section">
-<h2 class="advex-title">راحة المفاصل</h2>
-<p class="advex-desc">طلوع الدروج، تمشية فالحومة... الحركة جزء من نهارك.<br><span class="one-line">زيت 30 Arthroflex + كبسولة لدعم راحة مفاصل</span>جوج في واحد: الزيت كيساعدك على الراحة فالبلاصة من برا، والكبسولات كيساعدو من الداخل.</p>
-<p class="advex-price">ابتداءً من 249 د.م. - الدفع عند الاستلام</p>
-<div class="advex-pack">
+<h2 class="advex-title anim-right delay-1">راحة المفاصل</h2>
+<p class="advex-desc anim-left delay-2">طلوع الدروج، تمشية فالحومة... الحركة جزء من نهارك.<br><span class="one-line">زيت 30 Arthroflex + كبسولة لدعم راحة مفاصل</span>جوج في واحد: الزيت كيساعدك على الراحة فالبلاصة من برا، والكبسولات كيساعدو من الداخل.</p>
+<p class="advex-price anim-up delay-3">ابتداءً من 249 د.م. - الدفع عند الاستلام</p>
+<div class="advex-pack anim-zoom delay-4">
 <img src="calmida-pack.png" alt="باك كالميدا - مكمل الام مفاصل + زيت المفاصل">
 <p>باك واحد - مكمل الام مفاصل + زيت المفاصل</p>
 </div>
@@ -167,7 +182,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 </div></div>
 </section>
 <section class="form-section" style="padding-top:20px">
-<div class="form-wrap">
+<div class="form-wrap reveal-up">
 <div class="form-head">
 <div class="small">الدفع عند الاستلام</div>
 <div class="big">اطلب Joint Comfort</div>
@@ -183,34 +198,34 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 </div>
 </section>
 <section class="tiktok-section">
-<div class="tiktok-head"><h2>شوف بعينيك <span>كيفاش كيستعملوه</span></h2></div>
+<div class="tiktok-head reveal-right"><h2>شوف بعينيك <span>كيفاش كيستعملوه</span></h2></div>
 <div class="tiktok-scroll" id="tiktokScroll">
 <div class="tiktok-card" onclick="toggleVideo(this)"><video src="video1.mp4" autoplay muted loop playsinline preload="auto"></video></div>
 <div class="tiktok-card" onclick="toggleVideo(this)"><video src="video2.mp4" autoplay muted loop playsinline preload="auto"></video></div>
 </div>
 </section>
 <section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
-  <h2 style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:10px">هل تزعجك هذه المشاكل<br>في حياتك اليومية؟</h2>
-  <p style="color:#1E7A86;font-size:16px;font-weight:700;margin-bottom:22px">آلام المفاصل تعيق حركتك ومصدر رزقك. من ماذا تعاني؟</p>
+  <h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:10px">هل تزعجك هذه المشاكل<br>في حياتك اليومية؟</h2>
+  <p class="reveal-left" style="color:#1E7A86;font-size:16px;font-weight:700;margin-bottom:22px">آلام المفاصل تعيق حركتك ومصدر رزقك. من ماذا تعاني؟</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto;text-align:center">
-    <div style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
+    <div class="reveal-right" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
       <img src="m1.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="ألم السلالم">
       <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">ألم وحرقان عند صعود<br>ونزول السلالم</p>
     </div>
-    <div style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
+    <div class="reveal-left" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
       <img src="m2.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="تصلب الصباح">
       <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">تصلب الصباح وصعوبة<br>الوقوف فور الاستيقاظ</p>
     </div>
-    <div style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
+    <div class="reveal-right" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
       <img src="m3.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="صعوبة الصلاة">
       <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">صعوبة السجود والصلاة<br>أو الصلاة جالساً</p>
     </div>
-    <div style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
+    <div class="reveal-left" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
       <img src="m4.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="طقطقة المفاصل">
       <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">طقطقة واحتكاك في<br>المفاصل مع كل حركة</p>
     </div>
   </div>
-  <div style="max-width:600px;margin:28px auto 0">
+  <div class="reveal-up" style="max-width:600px;margin:28px auto 0">
     <h3 style="font-size:22px;font-weight:800;color:#1E7A86;line-height:1.4">مجموعة كالميدا المتكاملة لراحة المفاصل</h3>
     <p style="font-size:15px;font-weight:700;color:#1E7A86;margin:6px 0 14px">مكمل غذائي يومي + زيت موضعي لراحة سريعة واسترجاع الحركة الطبيعية</p>
     <img src="calmida-pack.png" style="width:100%;max-width:480px;border-radius:14px;display:block;margin:0 auto" alt="باك كالميدا زيت + كبسولات">
@@ -234,7 +249,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 </div></div>
 </section>
 <section class="weeks-section">
-<div class="weeks-head">
+<div class="weeks-head reveal-right">
 <h2>شنو غادي تحس<br>من السيمانة الأولى؟</h2>
 <p>رحلتك مع كالميدا، سيمانة بسيمانة - جر لليمين باش تشوف كاملين 👉</p>
 </div>
@@ -259,23 +274,23 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <div style="text-align:center;padding:0 16px 10px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div>
 </section>
 <section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
-  <h2 style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:8px">مكونات طبيعية 100%</h2>
-  <p style="color:#777;font-size:16px;margin-bottom:22px">مكمل وزيت طبيعي لتخفيف آلام المفاصل ودعم الحركة</p>
-  <img src="jomaji2.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto 16px" alt="زيت المفاصل - 9 مكونات">
-  <img src="jomaji1.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto" alt="مكمل الام مفاصل - 4 مكونات">
-  <button class="btn" style="width:100%;max-width:600px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">جرب التركيبة ديالنا - اطلب الآن</button>
+  <h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:8px">مكونات طبيعية 100%</h2>
+  <p class="reveal-left" style="color:#777;font-size:16px;margin-bottom:22px">مكمل وزيت طبيعي لتخفيف آلام المفاصل ودعم الحركة</p>
+  <img class="reveal-right" src="jomaji2.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto 16px" alt="زيت المفاصل - 9 مكونات">
+  <img class="reveal-left" src="jomaji1.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto" alt="مكمل الام مفاصل - 4 مكونات">
+  <button class="btn reveal-up" style="width:100%;max-width:600px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">جرب التركيبة ديالنا - اطلب الآن</button>
 </section>
 <section class="section">
 <h2 class="reveal-up">الأكثر <span>مبيعاً</span></h2><p class="sub reveal-up">ختار الباك اللي مناسب ليك - زيت + كبسولات</p>
 <div class="grid">
-<div class="card reveal-up" onclick="scrollToOrder('باك شهر واحد - 249 درهم')"><div class="img"><img src="pack-1mois.webp" alt="باك 1 شهر"></div><h3>باك كالميدا - شهر واحد</h3><p style="font-size:14px;color:#777;padding:0 10px">1 زيت + 1 علبة كبسولات</p><div class="price">249 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
-<div class="card best reveal-up" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')"><div class="img"><img src="pack-2mois.webp" alt="باك 2 شهور"></div><span class="badge">الأكثر طلباً ⭐</span><h3>باك كالميدا - شهرين</h3><p style="font-size:14px;color:#777;padding:0 10px">2 زيوت + 2 علب كبسولات</p><div class="price">449 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
-<div class="card reveal-up" onclick="scrollToOrder('زيت المفاصل - 149 درهم')"><div class="img"><video src="video4.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>زيت المفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">زيت Arthroflex - راحة موضعية</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
-<div class="card reveal-up" onclick="scrollToOrder('مكمل الام مفاصل - 149 درهم')"><div class="img"><video class="crop-black" src="video3.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>مكمل الام مفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">كبسولات - دعم راحة المفاصل من الداخل</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
+<div class="card reveal-right" onclick="scrollToOrder('باك شهر واحد - 249 درهم')"><div class="img"><img src="pack-1mois.webp" alt="باك 1 شهر"></div><h3>باك كالميدا - شهر واحد</h3><p style="font-size:14px;color:#777;padding:0 10px">1 زيت + 1 علبة كبسولات</p><div class="price">249 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
+<div class="card reveal-left" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')"><div class="img"><img src="pack-2mois.webp" alt="باك 2 شهور"></div><span class="badge">الأكثر طلباً ⭐</span><h3>باك كالميدا - شهرين</h3><p style="font-size:14px;color:#777;padding:0 10px">2 زيوت + 2 علب كبسولات</p><div class="price">449 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
+<div class="card reveal-right" onclick="scrollToOrder('زيت المفاصل - 149 درهم')"><div class="img"><video src="video4.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>زيت المفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">زيت Arthroflex - راحة موضعية</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
+<div class="card reveal-left" onclick="scrollToOrder('مكمل الام مفاصل - 149 درهم')"><div class="img"><video class="crop-black" src="video3.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>مكمل الام مفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">كبسولات - دعم راحة المفاصل من الداخل</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
 </div>
 </section>
 <section class="reviews-section">
-<div class="reviews-top">
+<div class="reviews-top reveal-up">
 <div class="reviews-badge"><div class="stars">★★★★★</div><p><b>4.8 / 5</b> من أكثر من 1,200 زبون</p></div>
 <h2 class="reviews-title">شنو قالو علينا<br>زبنائنا</h2>
 <p class="reviews-sub">آراء حقيقية من ناس جربو CALMIDA</p>
@@ -292,15 +307,15 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <section class="section" style="padding-top:20px;padding-bottom:20px">
 <h2 class="reveal-up">أسئلة <span>كتطرح بزاف</span></h2>
 <div class="faq-wrap">
-<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">واش خاصني نخلّص مسبقاً؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>لا، الخلّاص كيكون عند استلام الطلب.</p></div></div>
-<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">فين ووقتاش كيوصل طلبي؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>التوصيل داخل المغرب مجاني. المدة التقديرية هي 2 حتى 3 أيام.</p></div></div>
-<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شحال من كبسولة فالعبوة؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>كل عبوة ديال CALMIDA Joint Comfort فيها 30 كبسولة.</p></div></div>
-<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">كيفاش نستعمل الزيت والكبسولات؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الكبسولات: كبسولة وحدة فالنهار مع الماء. الزيت: دهن شوية ديال الزيت على البلاصة اللي كتضرك و دلكها بشوية حتى يتشرب.</p></div></div>
-<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شنو خاصني نعطي باش نطلب؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الاسم الكامل، رقم الهاتف، المدينة وعنوان التوصيل.</p></div></div>
+<div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">واش خاصني نخلّص مسبقاً؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>لا، الخلّاص كيكون عند استلام الطلب.</p></div></div>
+<div class="faq-item reveal-left"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">فين ووقتاش كيوصل طلبي؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>التوصيل داخل المغرب مجاني. المدة التقديرية هي 2 حتى 3 أيام.</p></div></div>
+<div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شحال من كبسولة فالعبوة؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>كل عبوة ديال CALMIDA Joint Comfort فيها 30 كبسولة.</p></div></div>
+<div class="faq-item reveal-left"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">كيفاش نستعمل الزيت والكبسولات؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الكبسولات: كبسولة وحدة فالنهار مع الماء. الزيت: دهن شوية ديال الزيت على البلاصة اللي كتضرك و دلكها بشوية حتى يتشرب.</p></div></div>
+<div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شنو خاصني نعطي باش نطلب؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الاسم الكامل، رقم الهاتف، المدينة وعنوان التوصيل.</p></div></div>
 </div>
 </section>
 <section class="guarantee-new">
-<div class="guarantee-new-inner">
+<div class="guarantee-new-inner reveal-up">
 <div class="guarantee-heart">♡</div>
 <h2>جرّبو بلا <span>مخاطرة</span><br>ضمان 30 يوم</h2>
 <p>حنا واثقين فـ CALMIDA. إلا ما عجبكش المنتج ولا ما حسيتيش بالفرق، تواصل معانا فـ 30 يوم و غادي نعوضوك ولا نرجعو ليك فلوسك.</p>
