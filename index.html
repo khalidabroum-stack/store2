@@ -111,11 +111,12 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 .sticky-cta b{font-size:15px}
 .sticky-cta span{font-size:12px;color:#777;display:block}
 .sticky-cta .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
-.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:flex-start;justify-content:center;padding:10px;overflow-y:auto}
-.popup-box{background:#fff;border-radius:18px;max-width:440px;width:100%;overflow:hidden;text-align:center;margin:auto;display:flex;flex-direction:column;max-height:96vh}
-.popup-box img{width:100%;max-height:62vh;object-fit:contain;display:block;background:#fff;flex-shrink:0}
-.popup-actions{padding:12px;background:#fff;flex-shrink:0}
-@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero-text h1{font-size:38px}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}}
+/* Popup Upsell + ThankYou - كبار شوية - 520px */
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;padding:8px;overflow-y:auto}
+.popup-box{background:#fff;border-radius:18px;max-width:520px;width:96%;overflow:hidden;text-align:center;margin:auto;display:flex;flex-direction:column;max-height:98vh}
+.popup-box img{width:100%;max-height:74vh;object-fit:contain;display:block;background:#fff;flex-shrink:0}
+.popup-actions{padding:14px;background:#fff;flex-shrink:0}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero-text h1{font-size:38px}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:94vw;width:94vw}.popup-box img{max-height:72vh}}
 </style>
 </head>
 <body>
@@ -300,23 +301,23 @@ footer{background:var(--dark);color:#fff;text-align:center;padding:40px}
 <p style="margin-top:20px;font-size:13px;color:#aaa">© 2026 كالميدا - جميع الحقوق محفوظة</p>
 </footer>
 <div class="sticky-cta"><div><b>راحة المفاصل</b><span>الدفع عند الاستلام</span></div><button class="btn" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button></div>
-<!-- ===== Upsell Popup - apciel1 - مصاوب باش التصويرة تبان كاملة ===== -->
+<!-- ===== Upsell Popup - apciel1 - كبير شوية ===== -->
 <div id="upsellPopup" class="popup-overlay">
   <div class="popup-box">
     <img src="apciel1.webp" alt="عرض حصري لك فقط - عرق النسا - 99 درهم">
     <div class="popup-actions">
-      <button onclick="acceptUpsell()" style="width:100%;background:#E8B48F;color:#123B42;border:0;padding:14px;font-size:17px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">نعم، زيد العلبة الثانية بـ 99 درهم فقط ✅</button>
-      <button onclick="declineUpsell()" style="width:100%;background:transparent;color:#777;border:0;padding:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;margin-top:4px">لا شكراً، كمل الطلب ديالي بلا إضافة</button>
+      <button onclick="acceptUpsell()" style="width:100%;background:#E8B48F;color:#123B42;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">نعم، زيد العلبة الثانية بـ 99 درهم فقط ✅</button>
+      <button onclick="declineUpsell()" style="width:100%;background:transparent;color:#777;border:0;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;margin-top:4px">لا شكراً، كمل الطلب ديالي بلا إضافة</button>
     </div>
   </div>
 </div>
 <!-- ===== نهاية Upsell Popup ===== -->
-<!-- ===== صفحة شكر - photos.webp - كتبان فالبلاصة بلا تعطال ===== -->
+<!-- ===== صفحة شكر - photos.webp - كبيرة شوية و كتبان فالبلاصة ===== -->
 <div id="thankYouPopup" class="popup-overlay" style="z-index:10000">
   <div class="popup-box">
     <img src="photos.webp" alt="شكرا لثقتكم في متجرنا - تم استلام طلبكم">
     <div class="popup-actions">
-      <button onclick="closeThankYou()" style="width:100%;background:#123B42;color:#fff;border:0;padding:14px;font-size:17px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">رجوع للموقع</button>
+      <button onclick="closeThankYou()" style="width:100%;background:#123B42;color:#fff;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">رجوع للموقع</button>
     </div>
   </div>
 </div>
@@ -334,11 +335,9 @@ function sendOrder(e){e.preventDefault();clearError();var name=document.getEleme
 function acceptUpsell(){var o=window.pendingOrder;o.main_qty=o.main_qty+' + علبة عرق النسا الثانية - 99 درهم';o.price=o.price+99;sendToSheet(o);}
 function declineUpsell(){sendToSheet(window.pendingOrder);}
 function sendToSheet(orderData){
-  // 1. بان صفحة الشكر فالبلاصة - بلا ما نتسناو Sheet
   document.getElementById('upsellPopup').style.display='none';
   showThankYou();
   document.getElementById('commande').reset();
-  // 2. صيفط الطلب فالخلفية
   var fbp=(document.cookie.match(/_fbp=([^;]+)/)||[])[1]||'';
   var fbc=(document.cookie.match(/_fbc=([^;]+)/)||[])[1]||'';
   var testCode=new URLSearchParams(window.location.search).get('test_event_code')||'';
