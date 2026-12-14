@@ -212,8 +212,12 @@ function closeThankYou(){document.getElementById('thankYouPopup').style.display=
 document.getElementById('f-pack').addEventListener('change',function(){clearError();this.style.borderColor='#ccc';});
 function toggleFaq(btn){var item=btn.parentElement;var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(el){el.classList.remove('open');});if(!wasOpen)item.classList.add('open');}
 function toggleVideo(card){var v=card.querySelector('video');if(v.paused){v.play();}else{v.pause();}}
+function hidePreloader(){var p=document.getElementById('preloader');if(!p||p.classList.contains('hide'))return;p.classList.add('hide');setTimeout(function(){p.style.display='none';},600);}
+function checkImages(){var imgs=document.querySelectorAll('img');var total=imgs.length,done=0;if(total===0){hidePreloader();return;}imgs.forEach(function(img){if(img.complete&&img.naturalWidth>0){done++;}else{img.addEventListener('load',function(){done++;if(done>=total)hidePreloader();});img.addEventListener('error',function(){done++;if(done>=total)hidePreloader();});}});if(done>=total)setTimeout(hidePreloader,300);}
 document.addEventListener("DOMContentLoaded",function(){
-setTimeout(function(){var p=document.getElementById('preloader');if(!p)return;p.classList.add('hide');setTimeout(function(){p.style.display='none';},600);},1200);
+checkImages();
+window.addEventListener('load',function(){setTimeout(hidePreloader,400);});
+setTimeout(hidePreloader,6000);
 const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});},{threshold:0.15});document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el=>observer.observe(el));var scrollBox=document.getElementById('tiktokScroll');var cards=scrollBox.querySelectorAll('.tiktok-card');var io=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:0.6});cards.forEach(function(c){io.observe(c);});});
 </script>
 </body>
