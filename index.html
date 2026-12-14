@@ -30,15 +30,14 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 @keyframes zoomIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
 @keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes meetRight{from{opacity:0;transform:translateX(320px)}to{opacity:1;transform:translateX(0)}}
-@keyframes meetLeft{from{opacity:0;transform:translateX(-320px)}to{opacity:1;transform:translateX(0)}}
 .anim-right{opacity:0;animation:slideRight 0.8s ease forwards}
 .anim-left{opacity:0;animation:slideLeft 0.8s ease forwards}
 .anim-up{opacity:0;animation:fadeUp 0.8s ease forwards}
 .anim-zoom{opacity:0;animation:zoomIn 0.8s ease forwards}
 .delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.25s}.delay-3{animation-delay:0.4s}.delay-4{animation-delay:0.55s}
-.meet-right{opacity:0;animation:meetRight 1.1s ease-out forwards;animation-delay:0.2s}
-.meet-left{opacity:0;animation:meetLeft 1.1s ease-out forwards;animation-delay:0.2s}
+.meet-right{opacity:0;transform:translateX(320px);transition:all 1.1s ease-out}
+.meet-left{opacity:0;transform:translateX(-320px);transition:all 1.1s ease-out}
+.meet-right.active,.meet-left.active{opacity:1;transform:translateX(0)}
 .reveal-left,.reveal-right,.reveal-up{opacity:0;transition:all 0.7s ease}
 .reveal-left{transform:translateX(-30px)}.reveal-right{transform:translateX(30px)}.reveal-up{transform:translateY(25px)}
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:translateX(0) translateY(0)}
@@ -221,7 +220,7 @@ document.addEventListener("DOMContentLoaded",function(){
 checkImages();
 window.addEventListener('load',function(){setTimeout(hidePreloader,400);});
 setTimeout(hidePreloader,6000);
-const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});},{threshold:0.15});document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el=>observer.observe(el));var scrollBox=document.getElementById('tiktokScroll');var cards=scrollBox.querySelectorAll('.tiktok-card');var io=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:0.6});cards.forEach(function(c){io.observe(c);});});
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});},{threshold:0.15});document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up, .meet-right, .meet-left').forEach(el=>observer.observe(el));var scrollBox=document.getElementById('tiktokScroll');var cards=scrollBox.querySelectorAll('.tiktok-card');var io=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:0.6});cards.forEach(function(c){io.observe(c);});});
 </script>
 </body>
 </html>
