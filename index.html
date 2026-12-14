@@ -15,6 +15,13 @@ fbq('init','2144265349814751');fbq('track','PageView');
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
 html,body{overflow-x:hidden;width:100%;max-width:100%}
 body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:70px}
+#preloader{position:fixed;inset:0;background:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s ease,visibility 0.6s ease}
+#preloader.hide{opacity:0;visibility:hidden}
+.pre-logo{font-size:48px;font-weight:800;letter-spacing:6px;color:#1E7A86;line-height:1}
+.pre-sub{font-size:11px;letter-spacing:4px;color:#888;margin-top:8px;font-weight:600}
+.pre-dot{width:42px;height:42px;background:#FF8A7A;border-radius:50%;margin-top:32px;animation:prePulse 1s ease-in-out infinite;position:relative}
+.pre-dot::before{content:'';position:absolute;top:-4px;left:-4px;width:10px;height:10px;background:#FF8A7A;border-radius:50%;opacity:0.7}
+@keyframes prePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:0.75}}
 @keyframes slideRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
 @keyframes slideLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
@@ -24,14 +31,9 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 .anim-left{opacity:0;animation:slideLeft 0.8s ease forwards}
 .anim-up{opacity:0;animation:fadeUp 0.8s ease forwards}
 .anim-zoom{opacity:0;animation:zoomIn 0.8s ease forwards}
-.delay-1{animation-delay:0.1s}
-.delay-2{animation-delay:0.25s}
-.delay-3{animation-delay:0.4s}
-.delay-4{animation-delay:0.55s}
+.delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.25s}.delay-3{animation-delay:0.4s}.delay-4{animation-delay:0.55s}
 .reveal-left,.reveal-right,.reveal-up{opacity:0;transition:all 0.7s ease}
-.reveal-left{transform:translateX(-30px)}
-.reveal-right{transform:translateX(30px)}
-.reveal-up{transform:translateY(25px)}
+.reveal-left{transform:translateX(-30px)}.reveal-right{transform:translateX(30px)}.reveal-up{transform:translateY(25px)}
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:translateX(0) translateY(0)}
 header{display:flex;justify-content:center;padding:10px 5%;background:#1E7A86;position:sticky;top:0;z-index:99;color:#fff;overflow:hidden}
 header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#fff;font-weight:800}
@@ -160,218 +162,37 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px;overflow:hid
 .popup-box{background:#fff;border-radius:18px;max-width:520px;width:96%;overflow:hidden;text-align:center;margin:auto;display:flex;flex-direction:column;max-height:98vh}
 .popup-box img{width:100%;max-height:74vh;object-fit:contain;display:block;background:#fff;flex-shrink:0}
 .popup-actions{padding:14px;background:#fff;flex-shrink:0}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:94vw;width:94vw}.popup-box img{max-height:72vh}.week-card{min-width:260px;width:260px}.advex-title{font-size:42px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:94vw;width:94vw}.popup-box img{max-height:72vh}.week-card{min-width:260px;width:260px}.advex-title{font-size:42px}.pre-logo{font-size:38px}}
 </style>
 </head>
 <body>
+<div id="preloader"><div class="pre-logo">CALMIDA</div><div class="pre-sub">راحة المفاصل</div><div class="pre-dot"></div></div>
 <header><div class="logo">CALMIDA</div></header>
 <section class="advex-section">
 <h2 class="advex-title anim-right delay-1">راحة المفاصل</h2>
 <p class="advex-desc anim-left delay-2">طلوع الدروج، تمشية فالحومة... الحركة جزء من نهارك.<br><span class="one-line">زيت 30 Arthroflex + كبسولة لدعم راحة مفاصل</span>جوج في واحد: الزيت كيساعدك على الراحة فالبلاصة من برا، والكبسولات كيساعدو من الداخل.</p>
 <p class="advex-price anim-up delay-3">ابتداءً من 249 د.م. - الدفع عند الاستلام</p>
-<div class="advex-pack anim-zoom delay-4">
-<img src="farhana.webp" alt="كل عام وأنت فرحانة - باك كالميدا">
-<p>باك واحد - مكمل الام مفاصل + زيت المفاصل</p>
-</div>
-<div class="cinta-strip"><div class="cinta-track">
-<div class="cinta-item"><span>توصيل فابور</span><span class="tri">▶</span><span>ضمان 30 يوم</span><span class="tri">▶</span><span>ما تخلص حتى تشوف المنتج</span><span class="tri">▶</span><span>الدفع عند الاستلام</span><span class="tri">▶</span></div>
-<div class="cinta-item"><span>توصيل فابور</span><span class="tri">▶</span><span>ضمان 30 يوم</span><span class="tri">▶</span><span>ما تخلص حتى تشوف المنتج</span><span class="tri">▶</span><span>الدفع عند الاستلام</span><span class="tri">▶</span></div>
-</div></div>
+<div class="advex-pack anim-zoom delay-4"><img src="farhana.webp" alt="كل عام وأنت فرحانة - باك كالميدا"><p>باك واحد - مكمل الام مفاصل + زيت المفاصل</p></div>
+<div class="cinta-strip"><div class="cinta-track"><div class="cinta-item"><span>توصيل فابور</span><span class="tri">▶</span><span>ضمان 30 يوم</span><span class="tri">▶</span><span>ما تخلص حتى تشوف المنتج</span><span class="tri">▶</span><span>الدفع عند الاستلام</span><span class="tri">▶</span></div><div class="cinta-item"><span>توصيل فابور</span><span class="tri">▶</span><span>ضمان 30 يوم</span><span class="tri">▶</span><span>ما تخلص حتى تشوف المنتج</span><span class="tri">▶</span><span>الدفع عند الاستلام</span><span class="tri">▶</span></div></div></div>
 </section>
-<section class="form-section" style="padding-top:20px">
-<div class="form-wrap reveal-up">
-<div class="form-head">
-<div class="small">الدفع عند الاستلام</div>
-<div class="big">اطلب Joint Comfort</div>
-</div>
-<form id="commande" class="form-body" onsubmit="sendOrder(event)" novalidate style="margin:0;box-shadow:none;border:0;border-radius:0">
-<input id="f-name" placeholder="الاسم الكامل *" autocomplete="name">
-<input id="f-phone" placeholder="الهاتف *" inputmode="tel" autocomplete="tel">
-<select id="f-pack"><option value="" disabled selected>اختر الباك لي ناسبك</option><option>باك شهر واحد - 249 درهم</option><option>باك شهرين - 449 درهم ⭐ الأكثر طلباً</option><option>زيت المفاصل - 149 درهم</option><option>مكمل الام مفاصل - 149 درهم</option></select>
-<p id="formError" style="display:none;color:#D32F2F;font-size:14px;font-weight:700;text-align:center;margin:8px 0 0;"></p>
-<button class="btn" style="width:100%" type="submit">اطلب الآن - الدفع عند الاستلام</button>
-<p style="text-align:center;font-size:14px;margin:10px 0 0;color:#777">الاسم الكامل، الهاتف و اختر الباك لإكمال الطلب.</p>
-</form>
-</div>
-</section>
-<section class="tiktok-section">
-<div class="tiktok-head reveal-right"><h2>شوف بعينيك <span>كيفاش كيستعملوه</span></h2></div>
-<div class="tiktok-scroll" id="tiktokScroll">
-<div class="tiktok-card" onclick="toggleVideo(this)"><video src="video1.mp4" autoplay muted loop playsinline preload="auto"></video></div>
-<div class="tiktok-card" onclick="toggleVideo(this)"><video src="video2.mp4" autoplay muted loop playsinline preload="auto"></video></div>
-</div>
-</section>
-<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center;overflow:hidden">
-  <h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:10px">هل تزعجك هذه المشاكل<br>في حياتك اليومية؟</h2>
-  <p class="reveal-left" style="color:#1E7A86;font-size:16px;font-weight:700;margin-bottom:22px">آلام المفاصل تعيق حركتك ومصدر رزقك. من ماذا تعاني؟</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto;text-align:center">
-    <div class="reveal-right" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
-      <img src="m1.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="ألم السلالم">
-      <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">ألم وحرقان عند صعود<br>ونزول السلالم</p>
-    </div>
-    <div class="reveal-left" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
-      <img src="m2.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="تصلب الصباح">
-      <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">تصلب الصباح وصعوبة<br>الوقوف فور الاستيقاظ</p>
-    </div>
-    <div class="reveal-right" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
-      <img src="m3.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="صعوبة الصلاة">
-      <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">صعوبة السجود والصلاة<br>أو الصلاة جالساً</p>
-    </div>
-    <div class="reveal-left" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9">
-      <img src="m4.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="طقطقة المفاصل">
-      <p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">طقطقة واحتكاك في<br>المفاصل مع كل حركة</p>
-    </div>
-  </div>
-  <div class="reveal-up" style="max-width:600px;margin:28px auto 0">
-    <h3 style="font-size:22px;font-weight:800;color:#1E7A86;line-height:1.4">مجموعة كالميدا المتكاملة لراحة المفاصل</h3>
-    <p style="font-size:15px;font-weight:700;color:#1E7A86;margin:6px 0 14px">مكمل غذائي يومي + زيت موضعي لراحة سريعة واسترجاع الحركة الطبيعية</p>
-    <img src="calmida-pack.png" style="width:100%;max-width:480px;border-radius:14px;display:block;margin:0 auto" alt="باك كالميدا زيت + كبسولات">
-    <button class="btn" style="margin-top:16px;width:100%" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">شوف الحل - اطلب الآن</button>
-  </div>
-</section>
-<div style="background:#fff;padding:16px 5%;display:flex;justify-content:space-between;text-align:center;border-top:1px solid #eee;border-bottom:1px solid #eee;font-size:14px;font-weight:700;color:#1E7A86">
-<div>توصيل مجاني<br><span style="font-weight:400;color:#777">داخل المغرب</span></div>
-<div>مدة التوصيل<br><span style="font-weight:400;color:#777">2-3 أيام</span></div>
-<div>طريقة الدفع<br><span style="font-weight:400;color:#777">عند الاستلام</span></div>
-</div>
-<section class="trust-section">
-<div class="trust-title">موثوق و مرخص</div>
-<div class="trust-viewport"><div class="trust-track">
-<div class="trust-card"><img src="onssa.webp" alt="مرخص من ONSSA"><p>مرخص من<br>ONSSA</p></div>
-<div class="trust-card"><img src="natural.webp" alt="100% طبيعي"><p>100%<br>طبيعي</p></div>
-<div class="trust-card"><img src="halal.webp" alt="100% حلال"><p>100%<br>حلال</p></div>
-<div class="trust-card"><img src="onssa.webp" alt="مرخص من ONSSA"><p>مرخص من<br>ONSSA</p></div>
-<div class="trust-card"><img src="natural.webp" alt="100% طبيعي"><p>100%<br>طبيعي</p></div>
-<div class="trust-card"><img src="halal.webp" alt="100% حلال"><p>100%<br>حلال</p></div>
-</div></div>
-</section>
-<section class="weeks-section">
-<div class="weeks-head reveal-right">
-<h2>شنو غادي تحس<br>من السيمانة الأولى؟</h2>
-<p>رحلتك مع كالميدا، سيمانة بسيمانة - جر لليمين باش تشوف كاملين 👉</p>
-</div>
-<div class="weeks-scroll" id="weeksScroll">
-<div class="week-card">
-<div class="week-top"><span class="week-num">01</span><span class="week-emoji">🌿</span></div>
-<div class="week-body"><div class="week-label">01 - الأسبوع 1</div><h3>أول راحة</h3><p>غادي تحس بواحد الراحة خفيفة فالبلاصة اللي كتضرك، ملي كدهن الزيت. الحريق كيخفاف، و الحركة كتولي ساهلة شوية بلا ديك التشنج.</p><div class="week-link">▶ بدا الرحلة ديالك</div></div>
-</div>
-<div class="week-card week-2">
-<div class="week-top"><span class="week-num">02</span><span class="week-emoji">🚶</span></div>
-<div class="week-body"><div class="week-label">02 - الأسبوع 2</div><h3>كتولي تمشى مرتاح</h3><p>الصباح ما بقاش صعيب بحال شحال هادي. كتفيق و كتوقف بلا داك التصلب، و كتقدر تمشى و تطلع الدروج بثقة كتر.</p><div class="week-link">▶ كمل الرحلة</div></div>
-</div>
-<div class="week-card">
-<div class="week-top"><span class="week-num">03</span><span class="week-emoji">💪</span></div>
-<div class="week-body"><div class="week-label">03 - الأسبوع 3</div><h3>إيقاع يومي ثابت</h3><p>التعب ديال العشية كيخفاف. ولات عندك ثقة باش تقضي شغالاتك، تمشي فالحومة، و تصلي مرتاح بلا ما تجلس.</p><div class="week-link">▶ قربتي توصل</div></div>
-</div>
-<div class="week-card">
-<div class="week-top"><span class="week-num">04</span><span class="week-emoji">✨</span></div>
-<div class="week-body"><div class="week-label">04 - الأسبوع 4</div><h3>رجعات ليك حركتك الطبيعية</h3><p>المفاصل ولات خفيفة، الطقطقة نقصات، و رجعتي كتحرك بحال شحال هادي. هادي هي النتيجة ديال الاستمرارية مع باك كالميدا.</p><div class="week-link">▶ اطلب الآن</div></div>
-</div>
-</div>
-<div style="text-align:center;padding:0 16px 10px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div>
-</section>
-<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center;overflow:hidden">
-  <h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:8px">مكونات طبيعية 100%</h2>
-  <p class="reveal-left" style="color:#777;font-size:16px;margin-bottom:22px">مكمل وزيت طبيعي لتخفيف آلام المفاصل ودعم الحركة</p>
-  <img class="reveal-right" src="jomaji2.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto 16px" alt="زيت المفاصل - 9 مكونات">
-  <img class="reveal-left" src="jomaji1.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto" alt="مكمل الام مفاصل - 4 مكونات">
-  <button class="btn reveal-up" style="width:100%;max-width:600px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">جرب التركيبة ديالنا - اطلب الآن</button>
-</section>
-<section class="section">
-<h2 class="reveal-up">الأكثر <span>مبيعاً</span></h2><p class="sub reveal-up">ختار الباك اللي مناسب ليك - زيت + كبسولات</p>
-<div class="grid">
-<div class="card reveal-right" onclick="scrollToOrder('باك شهر واحد - 249 درهم')"><div class="img"><img src="pack-1mois.webp" alt="باك 1 شهر"></div><h3>باك كالميدا - شهر واحد</h3><p style="font-size:14px;color:#777;padding:0 10px">1 زيت + 1 علبة كبسولات</p><div class="price">249 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
-<div class="card reveal-left" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')"><div class="img"><img src="pack-2mois.webp" alt="باك 2 شهور"></div><span class="badge">الأكثر طلباً ⭐</span><h3>باك كالميدا - شهرين</h3><p style="font-size:14px;color:#777;padding:0 10px">2 زيوت + 2 علب كبسولات</p><div class="price">449 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
-<div class="card reveal-right" onclick="scrollToOrder('زيت المفاصل - 149 درهم')"><div class="img"><video src="video4.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>زيت المفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">زيت Arthroflex - راحة موضعية</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
-<div class="card reveal-left" onclick="scrollToOrder('مكمل الام مفاصل - 149 درهم')"><div class="img"><video class="crop-black" src="video3.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>مكمل الام مفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">كبسولات - دعم راحة المفاصل من الداخل</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div>
-</div>
-</section>
-<section class="reviews-section">
-<div class="reviews-top reveal-up">
-<div class="reviews-badge"><div class="stars">★★★★★</div><p><b>4.8 / 5</b> من أكثر من 1,200 زبون</p></div>
-<h2 class="reviews-title">شنو قالو علينا<br>زبنائنا</h2>
-<p class="reviews-sub">آراء حقيقية من ناس جربو CALMIDA</p>
-</div>
-<div class="reviews-viewport"><div class="reviews-track">
-<div class="review-card"><div class="review-name">فاطمة - الدار البيضاء <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">كنت كنحس بالحريق فركابي ملي كنطلع الدروج، من بعد أسبوعين ديال الاستعمال حسيت براحة كبيرة. الزيت كيبورد البلاصة و الكبسولات كيعاونو من الداخل.</p></div>
-<div class="review-card"><div class="review-name">أحمد - الرباط <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">طلبت باك شهرين، وصلني فـ 2 أيام. الدفع عند الاستلام ريحني بزاف. دابا كنمشي مرتاح و كنقدر نتحرك بلا مشكل.</p></div>
-<div class="review-card"><div class="review-name">خديجة - فاس <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الواليدة ديالي عندها 65 عام و كانت كتعاني من المفاصل. من بعد ما جربات CALMIDA ولات كتقدر تمشي فالحومة و تطلع الدروج بلا عكاز.</p></div>
-<div class="review-card"><div class="review-name">يوسف - مراكش <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">جربت بزاف ديال المنتجات قبل، هادا هو اللي نفعني. الزيت كيدير مفعول فالبلاصة و الريحة ديالو مزيانة.</p></div>
-<div class="review-card"><div class="review-name">مريم - طنجة <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">كنت مترددة فالأول، ولكن ملي جربتو عرفت بلي يستاهل. خدمة الزبناء عيطو ليا و أكدو معايا الطلب و وصلني بسرعة.</p></div>
-<div class="review-card"><div class="review-name">عبد الله - أكادير <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">أنا رياضي و عندي مشكل فالركبة. الكبسولات و الزيت مع بعض عطاوني نتيجة مزيانة. غادي نعاود نطلب باك شهرين.</p></div>
-</div></div>
-</section>
-<section class="section" style="padding-top:20px;padding-bottom:20px">
-<h2 class="reveal-up">أسئلة <span>كتطرح بزاف</span></h2>
-<div class="faq-wrap">
-<div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">واش خاصني نخلّص مسبقاً؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>لا، الخلّاص كيكون عند استلام الطلب.</p></div></div>
-<div class="faq-item reveal-left"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">فين ووقتاش كيوصل طلبي؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>التوصيل داخل المغرب مجاني. المدة التقديرية هي 2 حتى 3 أيام.</p></div></div>
-<div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شحال من كبسولة فالعبوة؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>كل عبوة ديال CALMIDA Joint Comfort فيها 30 كبسولة.</p></div></div>
-<div class="faq-item reveal-left"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">كيفاش نستعمل الزيت والكبسولات؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الكبسولات: كبسولة وحدة فالنهار مع الماء. الزيت: دهن شوية ديال الزيت على البلاصة اللي كتضرك و دلكها بشوية حتى يتشرب.</p></div></div>
-<div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شنو خاصني نعطي باش نطلب؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الاسم الكامل، رقم الهاتف، المدينة وعنوان التوصيل.</p></div></div>
-</div>
-</section>
-<section class="guarantee-new">
-<div class="guarantee-new-inner reveal-up">
-<div class="guarantee-heart">♡</div>
-<h2>جرّبو بلا <span>مخاطرة</span><br>ضمان 30 يوم</h2>
-<p>حنا واثقين فـ CALMIDA. إلا ما عجبكش المنتج ولا ما حسيتيش بالفرق، تواصل معانا فـ 30 يوم و غادي نعوضوك ولا نرجعو ليك فلوسك.</p>
-<button class="guarantee-btn" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن - الدفع عند الاستلام</button>
-<p class="guarantee-try">جرّبو دابا، و إلا ما نفعكش، ما غاديش تخسر والو</p>
-</div>
-<div class="guarantee-wave"><svg width="100%" height="70" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,0 C240,70 480,70 720,35 C960,0 1200,0 1440,35 L1440,70 L0,70 Z" fill="#1E7A86"/></svg></div>
-</section>
-<footer>
-<div style="color:#E8B48F;letter-spacing:3px;font-weight:800">CALMIDA</div>
-<h2 style="font-size:38px;margin:10px 0">راحة المفاصل</h2>
-<p>توصيل مجاني داخل المغرب • الدفع عند الاستلام</p><br>
-<button class="guarantee-btn" style="max-width:400px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button>
-<div class="footer-links">
-<button onclick="showPolicy('privacy')">الخصوصية</button><span>|</span>
-<button onclick="showPolicy('terms')">شروط الخدمة</button><span>|</span>
-<button onclick="showPolicy('shipping')">التوصيل</button><span>|</span>
-<button onclick="showPolicy('returns')">الاسترجاع</button>
-</div>
-<div id="policy-privacy" class="policy-box"><h3>سياسة الخصوصية</h3><p>المعلومات اللي كتعطينا (الاسم، الهاتف، العنوان) كنستعملوها غير باش نوصلو ليك الطلب ديالك و نأكدوه معاك بالتليفون.</p></div>
-<div id="policy-terms" class="policy-box"><h3>شروط الخدمة</h3><p>الأسعار بالدرهم و كتشمل التوصيل المجاني داخل المغرب.<br>الدفع كيكون عند الاستلام، يعني كتخلص ملي يوصلك الطلب.</p></div>
-<div id="policy-shipping" class="policy-box"><h3>سياسة التوصيل</h3><p>التوصيل مجاني داخل المغرب كامل.<br>مدة التوصيل التقديرية: 2 - 3 أيام.<br>ملي كدير الطلب، كنعيطو ليك نأكدوه، و من بعد كنصيفطوه ليك.</p></div>
-<div id="policy-returns" class="policy-box"><h3>سياسة الاسترجاع و الضمان</h3><p>عندك ضمان 30 يوم.<br>إلا وصلاتك السلعة مهرسة ولا غالطة، تواصل معانا فأقل من 30 يوم و غادي نعوضوك ولا نرجعو ليك فلوسك.</p></div>
-<p style="margin-top:20px;font-size:13px;color:#aaa">© 2026 كالميدا - جميع الحقوق محفوظة</p>
-</footer>
+<section class="form-section" style="padding-top:20px"><div class="form-wrap reveal-up"><div class="form-head"><div class="small">الدفع عند الاستلام</div><div class="big">اطلب Joint Comfort</div></div><form id="commande" class="form-body" onsubmit="sendOrder(event)" novalidate style="margin:0;box-shadow:none;border:0;border-radius:0"><input id="f-name" placeholder="الاسم الكامل *" autocomplete="name"><input id="f-phone" placeholder="الهاتف *" inputmode="tel" autocomplete="tel"><select id="f-pack"><option value="" disabled selected>اختر الباك لي ناسبك</option><option>باك شهر واحد - 249 درهم</option><option>باك شهرين - 449 درهم ⭐ الأكثر طلباً</option><option>زيت المفاصل - 149 درهم</option><option>مكمل الام مفاصل - 149 درهم</option></select><p id="formError" style="display:none;color:#D32F2F;font-size:14px;font-weight:700;text-align:center;margin:8px 0 0;"></p><button class="btn" style="width:100%" type="submit">اطلب الآن - الدفع عند الاستلام</button><p style="text-align:center;font-size:14px;margin:10px 0 0;color:#777">الاسم الكامل، الهاتف و اختر الباك لإكمال الطلب.</p></form></div></section>
+<section class="tiktok-section"><div class="tiktok-head reveal-right"><h2>شوف بعينيك <span>كيفاش كيستعملوه</span></h2></div><div class="tiktok-scroll" id="tiktokScroll"><div class="tiktok-card" onclick="toggleVideo(this)"><video src="video1.mp4" autoplay muted loop playsinline preload="auto"></video></div><div class="tiktok-card" onclick="toggleVideo(this)"><video src="video2.mp4" autoplay muted loop playsinline preload="auto"></video></div></div></section>
+<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center;overflow:hidden"><h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:10px">هل تزعجك هذه المشاكل<br>في حياتك اليومية؟</h2><p class="reveal-left" style="color:#1E7A86;font-size:16px;font-weight:700;margin-bottom:22px">آلام المفاصل تعيق حركتك ومصدر رزقك. من ماذا تعاني؟</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto;text-align:center"><div class="reveal-right" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9"><img src="m1.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="ألم السلالم"><p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">ألم وحرقان عند صعود<br>ونزول السلالم</p></div><div class="reveal-left" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9"><img src="m2.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="تصلب الصباح"><p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">تصلب الصباح وصعوبة<br>الوقوف فور الاستيقاظ</p></div><div class="reveal-right" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9"><img src="m3.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="صعوبة الصلاة"><p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">صعوبة السجود والصلاة<br>أو الصلاة جالساً</p></div><div class="reveal-left" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #DCE8E9"><img src="m4.jpg" style="width:100%;height:150px;object-fit:cover;display:block" alt="طقطقة المفاصل"><p style="padding:12px 8px;font-weight:800;font-size:15px;line-height:1.5;color:#1E7A86">طقطقة واحتكاك في<br>المفاصل مع كل حركة</p></div></div><div class="reveal-up" style="max-width:600px;margin:28px auto 0"><h3 style="font-size:22px;font-weight:800;color:#1E7A86;line-height:1.4">مجموعة كالميدا المتكاملة لراحة المفاصل</h3><p style="font-size:15px;font-weight:700;color:#1E7A86;margin:6px 0 14px">مكمل غذائي يومي + زيت موضعي لراحة سريعة واسترجاع الحركة الطبيعية</p><img src="calmida-pack.png" style="width:100%;max-width:480px;border-radius:14px;display:block;margin:0 auto" alt="باك كالميدا زيت + كبسولات"><button class="btn" style="margin-top:16px;width:100%" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">شوف الحل - اطلب الآن</button></div></section>
+<div style="background:#fff;padding:16px 5%;display:flex;justify-content:space-between;text-align:center;border-top:1px solid #eee;border-bottom:1px solid #eee;font-size:14px;font-weight:700;color:#1E7A86"><div>توصيل مجاني<br><span style="font-weight:400;color:#777">داخل المغرب</span></div><div>مدة التوصيل<br><span style="font-weight:400;color:#777">2-3 أيام</span></div><div>طريقة الدفع<br><span style="font-weight:400;color:#777">عند الاستلام</span></div></div>
+<section class="trust-section"><div class="trust-title">موثوق و مرخص</div><div class="trust-viewport"><div class="trust-track"><div class="trust-card"><img src="onssa.webp" alt="مرخص من ONSSA"><p>مرخص من<br>ONSSA</p></div><div class="trust-card"><img src="natural.webp" alt="100% طبيعي"><p>100%<br>طبيعي</p></div><div class="trust-card"><img src="halal.webp" alt="100% حلال"><p>100%<br>حلال</p></div><div class="trust-card"><img src="onssa.webp" alt="مرخص من ONSSA"><p>مرخص من<br>ONSSA</p></div><div class="trust-card"><img src="natural.webp" alt="100% طبيعي"><p>100%<br>طبيعي</p></div><div class="trust-card"><img src="halal.webp" alt="100% حلال"><p>100%<br>حلال</p></div></div></div></section>
+<section class="weeks-section"><div class="weeks-head reveal-right"><h2>شنو غادي تحس<br>من السيمانة الأولى؟</h2><p>رحلتك مع كالميدا، سيمانة بسيمانة - جر لليمين باش تشوف كاملين 👉</p></div><div class="weeks-scroll" id="weeksScroll"><div class="week-card"><div class="week-top"><span class="week-num">01</span><span class="week-emoji">🌿</span></div><div class="week-body"><div class="week-label">01 - الأسبوع 1</div><h3>أول راحة</h3><p>غادي تحس بواحد الراحة خفيفة فالبلاصة اللي كتضرك، ملي كدهن الزيت. الحريق كيخفاف، و الحركة كتولي ساهلة شوية بلا ديك التشنج.</p><div class="week-link">▶ بدا الرحلة ديالك</div></div></div><div class="week-card week-2"><div class="week-top"><span class="week-num">02</span><span class="week-emoji">🚶</span></div><div class="week-body"><div class="week-label">02 - الأسبوع 2</div><h3>كتولي تمشى مرتاح</h3><p>الصباح ما بقاش صعيب بحال شحال هادي. كتفيق و كتوقف بلا داك التصلب، و كتقدر تمشى و تطلع الدروج بثقة كتر.</p><div class="week-link">▶ كمل الرحلة</div></div></div><div class="week-card"><div class="week-top"><span class="week-num">03</span><span class="week-emoji">💪</span></div><div class="week-body"><div class="week-label">03 - الأسبوع 3</div><h3>إيقاع يومي ثابت</h3><p>التعب ديال العشية كيخفاف. ولات عندك ثقة باش تقضي شغالاتك، تمشي فالحومة، و تصلي مرتاح بلا ما تجلس.</p><div class="week-link">▶ قربتي توصل</div></div></div><div class="week-card"><div class="week-top"><span class="week-num">04</span><span class="week-emoji">✨</span></div><div class="week-body"><div class="week-label">04 - الأسبوع 4</div><h3>رجعات ليك حركتك الطبيعية</h3><p>المفاصل ولات خفيفة، الطقطقة نقصات، و رجعتي كتحرك بحال شحال هادي. هادي هي النتيجة ديال الاستمرارية مع باك كالميدا.</p><div class="week-link">▶ اطلب الآن</div></div></div></div><div style="text-align:center;padding:0 16px 10px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div></section>
+<section style="background:#F2F7F7;padding:40px 16px 30px;text-align:center;overflow:hidden"><h2 class="reveal-right" style="font-size:32px;font-weight:800;color:#1E7A86;line-height:1.3;margin-bottom:8px">مكونات طبيعية 100%</h2><p class="reveal-left" style="color:#777;font-size:16px;margin-bottom:22px">مكمل وزيت طبيعي لتخفيف آلام المفاصل ودعم الحركة</p><img class="reveal-right" src="jomaji2.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto 16px" alt="زيت المفاصل - 9 مكونات"><img class="reveal-left" src="jomaji1.jpg" style="width:100%;max-width:600px;border-radius:16px;display:block;margin:0 auto" alt="مكمل الام مفاصل - 4 مكونات"><button class="btn reveal-up" style="width:100%;max-width:600px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">جرب التركيبة ديالنا - اطلب الآن</button></section>
+<section class="section"><h2 class="reveal-up">الأكثر <span>مبيعاً</span></h2><p class="sub reveal-up">ختار الباك اللي مناسب ليك - زيت + كبسولات</p><div class="grid"><div class="card reveal-right" onclick="scrollToOrder('باك شهر واحد - 249 درهم')"><div class="img"><img src="pack-1mois.webp" alt="باك 1 شهر"></div><h3>باك كالميدا - شهر واحد</h3><p style="font-size:14px;color:#777;padding:0 10px">1 زيت + 1 علبة كبسولات</p><div class="price">249 درهم</div><span class="badge">اضغط للطلب 👆</span></div><div class="card reveal-left" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')"><div class="img"><img src="pack-2mois.webp" alt="باك 2 شهور"></div><span class="badge">الأكثر طلباً ⭐</span><h3>باك كالميدا - شهرين</h3><p style="font-size:14px;color:#777;padding:0 10px">2 زيوت + 2 علب كبسولات</p><div class="price">449 درهم</div><span class="badge">اضغط للطلب 👆</span></div><div class="card reveal-right" onclick="scrollToOrder('زيت المفاصل - 149 درهم')"><div class="img"><video src="video4.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>زيت المفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">زيت Arthroflex - راحة موضعية</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div><div class="card reveal-left" onclick="scrollToOrder('مكمل الام مفاصل - 149 درهم')"><div class="img"><video class="crop-black" src="video3.mp4" autoplay muted loop playsinline preload="auto"></video></div><h3>مكمل الام مفاصل</h3><p style="font-size:14px;color:#777;padding:0 10px">كبسولات - دعم راحة المفاصل من الداخل</p><div class="price">149 درهم</div><span class="badge">اضغط للطلب 👆</span></div></div></section>
+<section class="reviews-section"><div class="reviews-top reveal-up"><div class="reviews-badge"><div class="stars">★★★★★</div><p><b>4.8 / 5</b> من أكثر من 1,200 زبون</p></div><h2 class="reviews-title">شنو قالو علينا<br>زبنائنا</h2><p class="reviews-sub">آراء حقيقية من ناس جربو CALMIDA</p></div><div class="reviews-viewport"><div class="reviews-track"><div class="review-card"><div class="review-name">فاطمة - الدار البيضاء <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">كنت كنحس بالحريق فركابي ملي كنطلع الدروج، من بعد أسبوعين ديال الاستعمال حسيت براحة كبيرة. الزيت كيبورد البلاصة و الكبسولات كيعاونو من الداخل.</p></div><div class="review-card"><div class="review-name">أحمد - الرباط <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">طلبت باك شهرين، وصلني فـ 2 أيام. الدفع عند الاستلام ريحني بزاف. دابا كنمشي مرتاح و كنقدر نتحرك بلا مشكل.</p></div><div class="review-card"><div class="review-name">خديجة - فاس <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الواليدة ديالي عندها 65 عام و كانت كتعاني من المفاصل. من بعد ما جربات CALMIDA ولات كتقدر تمشي فالحومة و تطلع الدروج بلا عكاز.</p></div><div class="review-card"><div class="review-name">يوسف - مراكش <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">جربت بزاف ديال المنتجات قبل، هادا هو اللي نفعني. الزيت كيدير مفعول فالبلاصة و الريحة ديالو مزيانة.</p></div><div class="review-card"><div class="review-name">مريم - طنجة <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">كنت مترددة فالأول، ولكن ملي جربتو عرفت بلي يستاهل. خدمة الزبناء عيطو ليا و أكدو معايا الطلب و وصلني بسرعة.</p></div><div class="review-card"><div class="review-name">عبد الله - أكادير <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">أنا رياضي و عندي مشكل فالركبة. الكبسولات و الزيت مع بعض عطاوني نتيجة مزيانة. غادي نعاود نطلب باك شهرين.</p></div></div></div></section>
+<section class="section" style="padding-top:20px;padding-bottom:20px"><h2 class="reveal-up">أسئلة <span>كتطرح بزاف</span></h2><div class="faq-wrap"><div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">واش خاصني نخلّص مسبقاً؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>لا، الخلّاص كيكون عند استلام الطلب.</p></div></div><div class="faq-item reveal-left"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">فين ووقتاش كيوصل طلبي؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>التوصيل داخل المغرب مجاني. المدة التقديرية هي 2 حتى 3 أيام.</p></div></div><div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شحال من كبسولة فالعبوة؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>كل عبوة ديال CALMIDA Joint Comfort فيها 30 كبسولة.</p></div></div><div class="faq-item reveal-left"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">كيفاش نستعمل الزيت والكبسولات؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الكبسولات: كبسولة وحدة فالنهار مع الماء. الزيت: دهن شوية ديال الزيت على البلاصة اللي كتضرك و دلكها بشوية حتى يتشرب.</p></div></div><div class="faq-item reveal-right"><button class="faq-q" onclick="toggleFaq(this)"><span class="q-text">شنو خاصني نعطي باش نطلب؟</span><span class="faq-icon">▼</span></button><div class="faq-a"><p>الاسم الكامل، رقم الهاتف، المدينة وعنوان التوصيل.</p></div></div></div></section>
+<section class="guarantee-new"><div class="guarantee-new-inner reveal-up"><div class="guarantee-heart">♡</div><h2>جرّبو بلا <span>مخاطرة</span><br>ضمان 30 يوم</h2><p>حنا واثقين فـ CALMIDA. إلا ما عجبكش المنتج ولا ما حسيتيش بالفرق، تواصل معانا فـ 30 يوم و غادي نعوضوك ولا نرجعو ليك فلوسك.</p><button class="guarantee-btn" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن - الدفع عند الاستلام</button><p class="guarantee-try">جرّبو دابا، و إلا ما نفعكش، ما غاديش تخسر والو</p></div><div class="guarantee-wave"><svg width="100%" height="70" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,0 C240,70 480,70 720,35 C960,0 1200,0 1440,35 L1440,70 L0,70 Z" fill="#1E7A86"/></svg></div></section>
+<footer><div style="color:#E8B48F;letter-spacing:3px;font-weight:800">CALMIDA</div><h2 style="font-size:38px;margin:10px 0">راحة المفاصل</h2><p>توصيل مجاني داخل المغرب • الدفع عند الاستلام</p><br><button class="guarantee-btn" style="max-width:400px" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button><div class="footer-links"><button onclick="showPolicy('privacy')">الخصوصية</button><span>|</span><button onclick="showPolicy('terms')">شروط الخدمة</button><span>|</span><button onclick="showPolicy('shipping')">التوصيل</button><span>|</span><button onclick="showPolicy('returns')">الاسترجاع</button></div><div id="policy-privacy" class="policy-box"><h3>سياسة الخصوصية</h3><p>المعلومات اللي كتعطينا (الاسم، الهاتف، العنوان) كنستعملوها غير باش نوصلو ليك الطلب ديالك و نأكدوه معاك بالتليفون.</p></div><div id="policy-terms" class="policy-box"><h3>شروط الخدمة</h3><p>الأسعار بالدرهم و كتشمل التوصيل المجاني داخل المغرب.<br>الدفع كيكون عند الاستلام، يعني كتخلص ملي يوصلك الطلب.</p></div><div id="policy-shipping" class="policy-box"><h3>سياسة التوصيل</h3><p>التوصيل مجاني داخل المغرب كامل.<br>مدة التوصيل التقديرية: 2 - 3 أيام.<br>ملي كدير الطلب، كنعيطو ليك نأكدوه، و من بعد كنصيفطوه ليك.</p></div><div id="policy-returns" class="policy-box"><h3>سياسة الاسترجاع و الضمان</h3><p>عندك ضمان 30 يوم.<br>إلا وصلاتك السلعة مهرسة ولا غالطة، تواصل معانا فأقل من 30 يوم و غادي نعوضوك ولا نرجعو ليك فلوسك.</p></div><p style="margin-top:20px;font-size:13px;color:#aaa">© 2026 كالميدا - جميع الحقوق محفوظة</p></footer>
 <div class="sticky-cta"><div><b>راحة المفاصل</b><span>الدفع عند الاستلام</span></div><button class="btn" onclick="scrollToOrder('باك شهرين - 449 درهم ⭐ الأكثر طلباً')">اطلب الآن</button></div>
-<div id="upsellPopup" class="popup-overlay">
-  <div class="popup-box">
-    <img id="upsellImg" src="apciel1.webp" alt="عرض حصري">
-    <div class="popup-actions">
-      <button id="upsellBtn" onclick="acceptUpsell()" style="width:100%;background:#E8B48F;color:#1E7A86;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">نعم، زيد العلبة الثانية بـ 99 درهم فقط ✅</button>
-      <button onclick="declineUpsell()" style="width:100%;background:transparent;color:#777;border:0;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;margin-top:4px">لا شكراً، كمل الطلب ديالي بلا إضافة</button>
-    </div>
-  </div>
-</div>
-<div id="thankYouPopup" class="popup-overlay" style="z-index:10000">
-  <div class="popup-box">
-    <img src="photos.webp" alt="شكرا لثقتكم في متجرنا - تم استلام طلبكم">
-    <div class="popup-actions">
-      <button onclick="closeThankYou()" style="width:100%;background:#E8B48F;color:#1E7A86;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">رجوع للموقع</button>
-    </div>
-  </div>
-</div>
+<div id="upsellPopup" class="popup-overlay"><div class="popup-box"><img id="upsellImg" src="apciel1.webp" alt="عرض حصري"><div class="popup-actions"><button id="upsellBtn" onclick="acceptUpsell()" style="width:100%;background:#E8B48F;color:#1E7A86;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">نعم، زيد العلبة الثانية بـ 99 درهم فقط ✅</button><button onclick="declineUpsell()" style="width:100%;background:transparent;color:#777;border:0;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;margin-top:4px">لا شكراً، كمل الطلب ديالي بلا إضافة</button></div></div></div>
+<div id="thankYouPopup" class="popup-overlay" style="z-index:10000"><div class="popup-box"><img src="photos.webp" alt="شكرا لثقتكم في متجرنا - تم استلام طلبكم"><div class="popup-actions"><button onclick="closeThankYou()" style="width:100%;background:#E8B48F;color:#1E7A86;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif">رجوع للموقع</button></div></div></div>
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwJwcZfwwhkoZJes1Hsvl5BlSr509LpPWyarLG_W-1I0s199scNOEo7AwTcA5DuXBXtuQ/exec";
-function detectGenderFromName(fullName){
-  var first = fullName.trim().split(/\s+/)[0] || '';
-  var n = first.toLowerCase();
-  var nAr = first.replace(/[ة]/g,'ه');
-  var femaleAr = ['فاطمة','فاطمه','خديجة','خديجه','مريم','سلمى','سلمي','امينة','امينه','عائشة','عائشه','زينب','حياة','نادية','ناديه','لطيفة','لطيفه','سكينة','سكينه','حنان','نور','نورة','نوره','هاجر','ياسمين','ايمان','منى','مني','رشيدة','رشيده','حبيبة','حبيبه','سعاد','نجاة','نجاه','فريدة','فريده','جميلة','جميله','كريمة','كريمه','سمية','سميه','خولة','خوله','ربيعة','ربيعه','زهرة','زهره','فوزية','فوزيه','نعيمة','نعيمه','بهية','بهيه','شيماء','صباح','دنيا','هبة','هبه','أمينة','ليلى','ليلي','سعيدة','سعيده','حفيظة','حفيظه'];
-  var femaleFr = ['fatima','fatma','khadija','khadidja','maryam','mariam','salma','amina','aicha','aisha','zainab','hayat','nadia','latifa','sakina','hanane','nour','noura','hajar','yasmin','yasmina','iman','imane','mona','rachida','habiba','souad','najat','farida','jamila','karima','soumaya','khaoula','rabia','zahra','fouzia','naima','bahia','chaima','sabah','dounia','hiba','leila','saida','hafida','fatiha','zohra','ghita','salwa','kamila','malika','samira','touria','hasna','ilham','kaoutar','kawtar','doha','sara','sarah','hind','laila','rania','oumaima','oumayma','chaimae','yasmine'];
-  var maleAr = ['احمد','محمد','يوسف','خالد','عبد','عمر','علي','حسن','حسين','ياسين','كريم','عادل','سعيد','مصطفى','مصطفي','ابراهيم','عزيز','رشيد','نبيل','طارق','هشام','وليد','امين','بلال','ايوب','حمزة','حمزه','انس','عثمان','رضا','فؤاد','جمال','سفيان','مهدي','اشرف','سليم','عصام','ادريس','زكريا','منير','ياسر','فيصل','عماد'];
-  var maleFr = ['ahmed','mohamed','mohammed','youssef','yousef','khalid','abdel','omar','ali','hassan','hussein','yassine','karim','adel','said','mustapha','ibrahim','aziz','rachid','nabil','tariq','hicham','walid','amine','bilal','ayoub','hamza','anas','othmane','reda','fouad','jamal','soufiane','mehdi','achraf','salim','issam','idriss','zakaria','mounir','yasser','faycal','imad','abderrahim','abderrazak','abdelkarim','abdelaziz','abdessalam','abdelwahab','adnane','sami','taha','anis','hamid','abdelhak','abdelilah','abdelali','abdellah','abdellatif'];
-  if(femaleAr.indexOf(nAr)!==-1 || femaleFr.indexOf(n)!==-1) return 'مرأة';
-  if(maleAr.indexOf(nAr)!==-1 || maleFr.indexOf(n)!==-1) return 'رجل';
-  if(nAr.endsWith('ه') || nAr.endsWith('ا') && nAr.length>3) return 'مرأة';
-  if(n.endsWith('a') || n.endsWith('e') || n.endsWith('ia') || n.endsWith('ya')) return 'مرأة';
-  return 'رجل';
-}
+function detectGenderFromName(fullName){var first=fullName.trim().split(/\s+/)[0]||'';var n=first.toLowerCase();var nAr=first.replace(/[ة]/g,'ه');var femaleAr=['فاطمة','فاطمه','خديجة','خديجه','مريم','سلمى','سلمي','امينة','امينه','عائشة','عائشه','زينب','حياة','نادية','ناديه','لطيفة','لطيفه','سكينة','سكينه','حنان','نور','نورة','نوره','هاجر','ياسمين','ايمان','منى','مني','رشيدة','رشيده','حبيبة','حبيبه','سعاد','نجاة','نجاه','فريدة','فريده','جميلة','جميله','كريمة','كريمه','سمية','سميه','خولة','خوله','ربيعة','ربيعه','زهرة','زهره','فوزية','فوزيه','نعيمة','نعيمه','بهية','بهيه','شيماء','صباح','دنيا','هبة','هبه','أمينة','ليلى','ليلي','سعيدة','سعيده','حفيظة','حفيظه'];var femaleFr=['fatima','fatma','khadija','khadidja','maryam','mariam','salma','amina','aicha','aisha','zainab','hayat','nadia','latifa','sakina','hanane','nour','noura','hajar','yasmin','yasmina','iman','imane','mona','rachida','habiba','souad','najat','farida','jamila','karima','soumaya','khaoula','rabia','zahra','fouzia','naima','bahia','chaima','sabah','dounia','hiba','leila','saida','hafida','fatiha','zohra','ghita','salwa','kamila','malika','samira','touria','hasna','ilham','kaoutar','kawtar','doha','sara','sarah','hind','laila','rania','oumaima','oumayma','chaimae','yasmine'];var maleAr=['احمد','محمد','يوسف','خالد','عبد','عمر','علي','حسن','حسين','ياسين','كريم','عادل','سعيد','مصطفى','مصطفي','ابراهيم','عزيز','رشيد','نبيل','طارق','هشام','وليد','امين','بلال','ايوب','حمزة','حمزه','انس','عثمان','رضا','فؤاد','جمال','سفيان','مهدي','اشرف','سليم','عصام','ادريس','زكريا','منير','ياسر','فيصل','عماد'];var maleFr=['ahmed','mohamed','mohammed','youssef','yousef','khalid','abdel','omar','ali','hassan','hussein','yassine','karim','adel','said','mustapha','ibrahim','aziz','rachid','nabil','tariq','hicham','walid','amine','bilal','ayoub','hamza','anas','othmane','reda','fouad','jamal','soufiane','mehdi','achraf','salim','issam','idriss','zakaria','mounir','yasser','faycal','imad','abderrahim','abderrazak','abdelkarim','abdelaziz','abdessalam','abdelwahab','adnane','sami','taha','anis','hamid','abdelhak','abdelilah','abdelali','abdellah','abdellatif'];if(femaleAr.indexOf(nAr)!==-1||femaleFr.indexOf(n)!==-1)return 'مرأة';if(maleAr.indexOf(nAr)!==-1||maleFr.indexOf(n)!==-1)return 'رجل';if(nAr.endsWith('ه')||nAr.endsWith('ا')&&nAr.length>3)return 'مرأة';if(n.endsWith('a')||n.endsWith('e')||n.endsWith('ia')||n.endsWith('ya'))return 'مرأة';return 'رجل';}
 function scrollToOrder(pack){var sel=document.getElementById('f-pack');if(pack){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===pack){sel.selectedIndex=i;break;}}}document.getElementById('commande').scrollIntoView({behavior:'smooth'});}
 function getPrice(pack){if(!pack)return 0;if(pack.indexOf('249')>-1)return 249;if(pack.indexOf('599')>-1)return 599;if(pack.indexOf('149')>-1)return 149;return 449;}
 function showError(msg,el){var e=document.getElementById('formError');e.textContent=msg;e.style.display='block';if(el){el.style.borderColor='#D32F2F';el.focus();}}
@@ -379,32 +200,18 @@ function clearError(){var e=document.getElementById('formError');e.textContent='
 function showPolicy(id){var all=document.querySelectorAll('.policy-box');all.forEach(function(b){b.classList.remove('active');});var box=document.getElementById('policy-'+id);if(box){box.classList.add('active');box.scrollIntoView({behavior:'smooth',block:'center'});}}
 function isFakeName(name){var n=name.trim().toLowerCase();var clean=n.replace(/[\s\-_]+/g,'');var bad=['test','tests','testing','tst','تبست','تيست','تست','xxx','xxxx','zzz','aaa','qqq','asdf','azerty','123','000','111','testtest'];for(var i=0;i<bad.length;i++){if(n.indexOf(bad[i])!==-1)return true;}if(!/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(name.trim()))return true;if(clean.length<3)return true;if(/^(\S)\1+$/.test(clean))return true;if(/(.)\1{3,}/.test(clean))return true;return false;}
 function isValidMoroccanPhone(raw){var p=raw.replace(/[\s\-\.\(\)]/g,'');if(p.indexOf('+212')===0)p='0'+p.slice(4);else if(p.indexOf('212')===0&&p.length===12)p='0'+p.slice(3);if(!/^0[567]\d{8}$/.test(p))return false;var rest=p.slice(1);if(/^(\d)\1+$/.test(rest))return false;if(/^(\d)\1+$/.test(p))return false;var tail=p.slice(2);if(tail==='12345678'||tail==='23456789'||tail==='01234567'||tail==='87654321'||tail==='00000000'||tail==='11111111')return false;return true;}
-function sendOrder(e){e.preventDefault();clearError();var name=document.getElementById('f-name').value.trim();var phone=document.getElementById('f-phone').value.trim();var pack=document.getElementById('f-pack').value;if(!name){showError('عافاك كتب الاسم ديالك',document.getElementById('f-name'));return;}if(isFakeName(name)){showError('عافاك كتب الاسم الحقيقي ديالك - مثال: خالد',document.getElementById('f-name'));return;}if(!phone){showError('عافاك كتب رقم الهاتف ديالك',document.getElementById('f-phone'));return;}if(!isValidMoroccanPhone(phone)){showError('عافاك كتب رقم هاتف مغربي صحيح - مثال: 0612345678',document.getElementById('f-phone'));return;}if(!pack){showError('عافاك اختر الباك لي ناسبك باش نكملو الطلب ديالك',document.getElementById('f-pack'));return;}var price=getPrice(pack);
-var gender = detectGenderFromName(name);
-window.pendingOrder={full_name:name,phone:phone,gender:gender,main_qty:pack,price:price};
-var btn=document.getElementById('upsellBtn');
-if(gender==='مرأة'){btn.textContent='نعم، زيديه بـ 99 درهم فقط ✅';window.pendingOrder.upsell_type='نساء';}
-else{btn.textContent='نعم، زيدو بـ 99 درهم فقط ✅';window.pendingOrder.upsell_type='رجال';}
-document.getElementById('upsellPopup').style.display='flex';}
+function sendOrder(e){e.preventDefault();clearError();var name=document.getElementById('f-name').value.trim();var phone=document.getElementById('f-phone').value.trim();var pack=document.getElementById('f-pack').value;if(!name){showError('عافاك كتب الاسم ديالك',document.getElementById('f-name'));return;}if(isFakeName(name)){showError('عافاك كتب الاسم الحقيقي ديالك - مثال: خالد',document.getElementById('f-name'));return;}if(!phone){showError('عافاك كتب رقم الهاتف ديالك',document.getElementById('f-phone'));return;}if(!isValidMoroccanPhone(phone)){showError('عافاك كتب رقم هاتف مغربي صحيح - مثال: 0612345678',document.getElementById('f-phone'));return;}if(!pack){showError('عافاك اختر الباك لي ناسبك باش نكملو الطلب ديالك',document.getElementById('f-pack'));return;}var price=getPrice(pack);var gender=detectGenderFromName(name);window.pendingOrder={full_name:name,phone:phone,gender:gender,main_qty:pack,price:price};var btn=document.getElementById('upsellBtn');if(gender==='مرأة'){btn.textContent='نعم، زيديه بـ 99 درهم فقط ✅';window.pendingOrder.upsell_type='نساء';}else{btn.textContent='نعم، زيدو بـ 99 درهم فقط ✅';window.pendingOrder.upsell_type='رجال';}document.getElementById('upsellPopup').style.display='flex';}
 function acceptUpsell(){var o=window.pendingOrder;if(o.upsell_type==='نساء'){o.main_qty=o.main_qty+' + أبسيل نساء - 99 درهم';}else{o.main_qty=o.main_qty+' + أبسيل رجال - 99 درهم';}o.price=o.price+99;sendToSheet(o);}
 function declineUpsell(){sendToSheet(window.pendingOrder);}
-function sendToSheet(orderData){
-  document.getElementById('upsellPopup').style.display='none';
-  showThankYou();
-  document.getElementById('commande').reset();
-  var fbp=(document.cookie.match(/_fbp=([^;]+)/)||[])[1]||'';
-  var fbc=(document.cookie.match(/_fbc=([^;]+)/)||[])[1]||'';
-  var testCode=new URLSearchParams(window.location.search).get('test_event_code')||'';
-  if(window.fbq){fbq('track','Lead',{content_name:orderData.main_qty});fbq('track','Purchase',{value:orderData.price,currency:'MAD'});}
-  fetch('/api/capi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'Lead',value:orderData.price,fbp:fbp,fbc:fbc,test_event_code:testCode})}).catch(()=>{});
-  fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).catch(()=>{});
-}
+function sendToSheet(orderData){document.getElementById('upsellPopup').style.display='none';showThankYou();document.getElementById('commande').reset();var fbp=(document.cookie.match(/_fbp=([^;]+)/)||[])[1]||'';var fbc=(document.cookie.match(/_fbc=([^;]+)/)||[])[1]||'';var testCode=new URLSearchParams(window.location.search).get('test_event_code')||'';if(window.fbq){fbq('track','Lead',{content_name:orderData.main_qty});fbq('track','Purchase',{value:orderData.price,currency:'MAD'});}fetch('/api/capi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'Lead',value:orderData.price,fbp:fbp,fbc:fbc,test_event_code:testCode})}).catch(()=>{});fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(orderData)}).catch(()=>{});}
 function showThankYou(){document.getElementById('thankYouPopup').style.display='flex';}
 function closeThankYou(){document.getElementById('thankYouPopup').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('f-pack').addEventListener('change',function(){clearError();this.style.borderColor='#ccc';});
 function toggleFaq(btn){var item=btn.parentElement;var wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(el){el.classList.remove('open');});if(!wasOpen)item.classList.add('open');}
 function toggleVideo(card){var v=card.querySelector('video');if(v.paused){v.play();}else{v.pause();}}
-document.addEventListener("DOMContentLoaded",function(){const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});},{threshold:0.15});document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el=>observer.observe(el));var scrollBox=document.getElementById('tiktokScroll');var cards=scrollBox.querySelectorAll('.tiktok-card');var io=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:0.6});cards.forEach(function(c){io.observe(c);});});
+document.addEventListener("DOMContentLoaded",function(){
+setTimeout(function(){var p=document.getElementById('preloader');if(!p)return;p.classList.add('hide');setTimeout(function(){p.style.display='none';},600);},1200);
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});},{threshold:0.15});document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el=>observer.observe(el));var scrollBox=document.getElementById('tiktokScroll');var cards=scrollBox.querySelectorAll('.tiktok-card');var io=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:0.6});cards.forEach(function(c){io.observe(c);});});
 </script>
 </body>
 </html>
