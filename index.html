@@ -54,9 +54,8 @@ header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .tiktok-section{background:#fff;padding:28px 0 18px;overflow:hidden}
 .tiktok-head{text-align:center;padding:0 16px}
 .tiktok-head h2{font-size:28px;font-weight:800;color:#1E7A86;line-height:1.4}
-.tiktok-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 8px;scrollbar-width:none;direction:rtl;scroll-padding-right:16px;justify-content:center}
-.tiktok-scroll::-webkit-scrollbar{display:none}
-.tiktok-card{position:relative;min-width:260px;width:260px;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;scroll-snap-align:start;flex-shrink:0;cursor:pointer}
+.tiktok-scroll{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;overflow:visible;direction:rtl;max-width:600px;margin:0 auto}
+.tiktok-card{position:relative;width:100%;min-width:0;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.10)}
 .tiktok-card video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .btn{background:#E8B48F;color:#1E7A86;padding:16px 32px;border:0;cursor:pointer;font-size:18px;font-weight:800;width:fit-content;border-radius:10px;display:inline-block;text-decoration:none;text-align:center}
@@ -169,7 +168,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px;overflow:hid
 .popup-box{background:#fff;border-radius:18px;max-width:520px;width:96%;overflow:hidden;text-align:center;margin:auto;display:flex;flex-direction:column;max-height:98vh}
 .popup-box img{width:100%;max-height:74vh;object-fit:contain;display:block;background:#fff;flex-shrink:0}
 .popup-actions{padding:14px;background:#fff;flex-shrink:0}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.tiktok-card{min-width:230px;width:230px}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:94vw;width:94vw}.popup-box img{max-height:72vh}.week-card{min-width:85%;width:85%}.advex-title{font-size:42px}.pre-logo{font-size:38px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:94vw;width:94vw}.popup-box img{max-height:72vh}.week-card{min-width:85%;width:85%}.advex-title{font-size:42px}.pre-logo{font-size:38px}}
 </style>
 </head>
 <body>
