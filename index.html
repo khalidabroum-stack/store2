@@ -163,12 +163,12 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px;overflow:hid
 .sticky-cta span{font-size:12px;color:#777;display:block}
 .sticky-cta .btn{background:#1E7A86;color:#fff;padding:12px 20px;font-size:15px;white-space:nowrap}
 .sticky-cta .btn:hover{background:#1E7A86;color:#fff}
-/* --- UPSELL: بلا بياض في الجناب - معمر العرض كامل --- */
-.popup-overlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;align-items:center;justify-content:center;padding:0;overflow-y:auto}
-.popup-box{background:#000;border-radius:0;max-width:100%;width:100%;overflow:hidden;text-align:center;margin:auto;display:flex;flex-direction:column;max-height:100vh;height:100vh}
-.popup-box img{width:100%;flex:1;min-height:0;max-height:calc(100vh - 150px);object-fit:cover;display:block;background:#000;flex-shrink:1;margin:0;padding:0}
-.popup-actions{padding:12px;background:#fff;flex-shrink:0;border-top:1px solid #eee}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:100%;width:100%}.week-card{min-width:85%;width:85%}.advex-title{font-size:42px}.pre-logo{font-size:38px}}
+/* --- UPSELL: مصايب - الصورة كاملة بلا جناب بيض و بلا تقطاع - كتطبق على كولشي --- */
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
+.popup-box{background:#fff;border-radius:16px;max-width:440px;width:100%;overflow:hidden;text-align:center;margin:auto;display:block}
+.popup-box img{width:100%;height:auto;display:block;margin:0;padding:0}
+.popup-actions{padding:12px;background:#fff}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.review-card{width:250px;min-width:250px}.guarantee-new h2{font-size:32px}.popup-box{max-width:440px;width:100%}.week-card{min-width:85%;width:85%}.advex-title{font-size:42px}.pre-logo{font-size:38px}}
 </style>
 </head>
 <body>
@@ -216,7 +216,11 @@ function showUpsellStep(){
   var img = list[upsellStep - 1];
   document.getElementById('upsellImg').src = img;
   var btn = document.getElementById('upsellBtn');
-  if(isWoman){ btn.textContent = 'نعم، زيديه بـ 99 درهم فقط ✅'; } else { btn.textContent = 'نعم، زيدو بـ 99 درهم فقط ✅'; }
+  if(upsellStep === 2){
+    if(isWoman){ btn.textContent = 'نعم، زيدي العلبة الثالثة بـ 79 درهم فقط ✅'; } else { btn.textContent = 'نعم، زيد العلبة الثالثة بـ 79 درهم فقط ✅'; }
+  } else {
+    if(isWoman){ btn.textContent = 'نعم، زيديه بـ 99 درهم فقط ✅'; } else { btn.textContent = 'نعم، زيدو بـ 99 درهم فقط ✅'; }
+  }
   document.getElementById('upsellPopup').style.display = 'flex';
 }
 function sendOrder(e){e.preventDefault();clearError();var name=document.getElementById('f-name').value.trim();var phone=document.getElementById('f-phone').value.trim();var pack=document.getElementById('f-pack').value;if(!name){showError('عافاك كتب الاسم ديالك',document.getElementById('f-name'));return;}if(isFakeName(name)){showError('عافاك كتب الاسم الحقيقي ديالك - مثال: خالد',document.getElementById('f-name'));return;}if(!phone){showError('عافاك كتب رقم الهاتف ديالك',document.getElementById('f-phone'));return;}if(!isValidMoroccanPhone(phone)){showError('عافاك كتب رقم هاتف مغربي صحيح - مثال: 0612345678',document.getElementById('f-phone'));return;}if(!pack){showError('عافاك اختر الباك لي ناسبك باش نكملو الطلب ديالك',document.getElementById('f-pack'));return;}var price=getPrice(pack);var gender=detectGenderFromName(name);window.pendingOrder={full_name:name,phone:phone,gender:gender,main_qty:pack,price:price};if(gender==='مرأة'){window.pendingOrder.upsell_type='نساء';}else{window.pendingOrder.upsell_type='رجال';}
@@ -225,8 +229,9 @@ showUpsellStep();
 }
 function acceptUpsell(){
   var o=window.pendingOrder;
-  if(o.upsell_type==='نساء'){ o.main_qty = o.main_qty + ' + أبسيل ' + upsellStep + ' نساء - 99 درهم'; } else { o.main_qty = o.main_qty + ' + أبسيل ' + upsellStep + ' رجال - 99 درهم'; }
-  o.price = o.price + 99;
+  var addPrice = (upsellStep === 2) ? 79 : 99;
+  if(o.upsell_type==='نساء'){ o.main_qty = o.main_qty + ' + أبسيل ' + upsellStep + ' نساء - ' + addPrice + ' درهم'; } else { o.main_qty = o.main_qty + ' + أبسيل ' + upsellStep + ' رجال - ' + addPrice + ' درهم'; }
+  o.price = o.price + addPrice;
   if(upsellStep === 1){ upsellStep = 2; showUpsellStep(); } else { sendToSheet(o); }
 }
 function declineUpsell(){
