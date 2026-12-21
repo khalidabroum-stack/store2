@@ -295,22 +295,17 @@ var weeksScroll=document.getElementById('weeksScroll');
 if(weeksScroll){
   var weeksCards=weeksScroll.querySelectorAll('.week-card');
   var weeksIndex=0;
-  var weeksPaused=false;
   var weeksTimer=null;
-  function pauseWeeks(){weeksPaused=true;if(weeksTimer)clearTimeout(weeksTimer);weeksTimer=setTimeout(function(){weeksPaused=false;},6000);}
-  weeksScroll.addEventListener('touchstart',pauseWeeks,{passive:true});
-  weeksScroll.addEventListener('mousedown',pauseWeeks);
-  weeksScroll.addEventListener('wheel',pauseWeeks,{passive:true});
-  setInterval(function(){
-    if(weeksPaused) return;
-    if(document.hidden) return;
-    var r=weeksScroll.getBoundingClientRect();
-    if(r.bottom<0 || r.top>window.innerHeight) return;
-    var cardW=weeksCards[0].offsetWidth+16;
-    weeksIndex++;
-    if(weeksIndex>=weeksCards.length){weeksIndex=0;}
-    weeksScroll.scrollTo({left: -weeksIndex*cardW, behavior:'smooth'});
-  },2000);
+  var weeksVisible=false;
+  var weeksManual=false;
+  function goWeek(i){weeksIndex=i;var cardW=weeksCards[0].offsetWidth+16;weeksScroll.scrollTo({left:-weeksIndex*cardW,behavior:'smooth'});}
+  function stopWeeks(){if(weeksTimer){clearInterval(weeksTimer);weeksTimer=null;}}
+  function startWeeks(){stopWeeks();weeksTimer=setInterval(function(){if(!weeksVisible||weeksManual||document.hidden)return;var next=weeksIndex+1;if(next>=weeksCards.length)next=0;goWeek(next);},2000);}
+  function pauseManual(){weeksManual=true;setTimeout(function(){var cardW=weeksCards[0].offsetWidth+16;weeksIndex=Math.round(Math.abs(weeksScroll.scrollLeft)/cardW);if(weeksIndex>=weeksCards.length)weeksIndex=weeksCards.length-1;weeksManual=false;if(weeksVisible)startWeeks();},4000);}
+  weeksScroll.addEventListener('touchstart',pauseManual,{passive:true});
+  weeksScroll.addEventListener('mousedown',pauseManual);
+  var weeksObserver=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){weeksVisible=true;goWeek(0);startWeeks();}else{weeksVisible=false;stopWeeks();weeksIndex=0;weeksScroll.scrollTo({left:0,behavior:'auto'});}});},{threshold:0.5});
+  weeksObserver.observe(weeksScroll);
 }
 });
 </script>
