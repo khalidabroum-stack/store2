@@ -13,7 +13,7 @@ fbq('init','2144265349814751');fbq('track','PageView');
 <style>
 :root{--cream:#F2F7F7;--dark:#1E7A86;--peach:#E8B48F}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-html,body{overflow-x:hidden;width:100%}
+html,body{overflow-x:clip;width:100%}
 body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:70px}
 #preloader{position:fixed;inset:0;background:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
 #preloader.hide{opacity:0;visibility:hidden}
@@ -27,7 +27,6 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 @keyframes slideLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
 @keyframes zoomIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@keyframes floatSoft{0%,100%{transform:none}50%{transform:translateY(-6px)}}
 .anim-right{opacity:0;animation:slideRight .8s forwards}.anim-left{opacity:0;animation:slideLeft .8s forwards}.anim-up{opacity:0;animation:fadeUp .8s forwards}.anim-zoom{opacity:0;animation:zoomIn .8s forwards}
 .delay-1{animation-delay:.1s}.delay-2{animation-delay:.25s}.delay-3{animation-delay:.4s}.delay-4{animation-delay:.55s}
 .meet-right{opacity:0;transform:translateX(120px);transition:all 1s}.meet-left{opacity:0;transform:translateX(-120px);transition:all 1s}
@@ -35,7 +34,7 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 .reveal-left,.reveal-right,.reveal-up{opacity:0;transition:opacity .8s ease,transform .8s ease;will-change:opacity,transform}
 .reveal-left{transform:translateX(-60px)}.reveal-right{transform:translateX(60px)}.reveal-up{transform:translateY(35px)}
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:none}
-header{display:flex;justify-content:center;padding:10px 5%;background:#1E7A86;position:sticky;top:0;z-index:99;color:#fff}
+header{display:flex;justify-content:center;padding:12px 5%;background:#1E7A86;position:sticky;top:0;z-index:999;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
 .certs-viewport{overflow:hidden;direction:ltr}
 .certs-track{display:flex;gap:14px;width:max-content;padding:6px 7px 16px;animation:certsMove 35s linear infinite}
@@ -185,7 +184,6 @@ function toggleVideo(c){var v=c.querySelector('video');v.paused?v.play():v.pause
 function hidePreloader(){var p=document.getElementById('preloader');if(p&&!p.classList.contains('hide')){p.classList.add('hide');setTimeout(()=>p.style.display='none',600);}}
 document.addEventListener('DOMContentLoaded',function(){
 setTimeout(hidePreloader,2500);addEventListener('load',()=>setTimeout(hidePreloader,400));
-/* أنيميشن الصور: أي صورة تجي من جهة ملي توصل ليها بالسكرول */
 var imgIndex=0;
 document.querySelectorAll('section img').forEach(function(img){
   if(img.closest('.offer-btn')||img.closest('.cert-card')||img.closest('.advex-pack'))return;
