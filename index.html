@@ -35,6 +35,8 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 .reveal-left,.reveal-right,.reveal-up{opacity:0;transition:opacity .8s ease,transform .8s ease;will-change:opacity,transform}
 .reveal-left{transform:translateX(-60px)}.reveal-right{transform:translateX(60px)}.reveal-up{transform:translateY(35px)}
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:none}
+.reveal-zoom{opacity:0;transform:scale(.7);transition:opacity .7s ease,transform .7s ease;will-change:opacity,transform}
+.reveal-zoom.active{opacity:1;transform:scale(1)}
 header{display:flex;justify-content:center;padding:12px 5%;background:#1E7A86;position:sticky;top:0;z-index:999;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
 .certs-viewport{overflow:hidden;direction:ltr}
@@ -187,13 +189,18 @@ document.addEventListener('DOMContentLoaded',function(){
 setTimeout(hidePreloader,2500);addEventListener('load',()=>setTimeout(hidePreloader,400));
 var imgIndex=0;
 document.querySelectorAll('section img').forEach(function(img){
-  if(img.closest('.offer-btn')||img.closest('.cert-card')||img.closest('.advex-pack'))return;
+  if(img.closest('.cert-card')||img.closest('.advex-pack'))return;
   if(img.classList.contains('reveal-left')||img.classList.contains('reveal-right')||img.classList.contains('reveal-up'))return;
-  img.classList.add(imgIndex%2===0?'reveal-right':'reveal-left');
+  if(img.closest('.offers-img-section')){
+    img.classList.add('reveal-zoom');
+    img.style.transitionDelay=(imgIndex%4)*0.12+'s';
+  }else{
+    img.classList.add(imgIndex%2===0?'reveal-right':'reveal-left');
+  }
   imgIndex++;
 });
 var obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal-left,.reveal-right,.reveal-up').forEach(el=>obs.observe(el));
+document.querySelectorAll('.reveal-left,.reveal-right,.reveal-up,.reveal-zoom').forEach(el=>obs.observe(el));
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.meet-right,.meet-left').forEach(c=>c.classList.add('active'));o.disconnect();}}),{threshold:.25}).observe(document.getElementById('tiktokSection'));
 var io=new IntersectionObserver(es=>es.forEach(e=>{var v=e.target.querySelector('video');e.isIntersecting?v.play().catch(()=>{}):v.pause();}),{threshold:.6});
 document.querySelectorAll('.tiktok-card').forEach(c=>io.observe(c));
