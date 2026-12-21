@@ -288,7 +288,7 @@ window.addEventListener('load',function(){setTimeout(hidePreloader,400);});
 setTimeout(hidePreloader,6000);
 const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('active');});},{threshold:0.15});document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach(el=>observer.observe(el));
 var tiktokSection=document.getElementById('tiktokSection');
-var meetObserver=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){document.querySelectorAll('.meet-right, .meet-left').forEach(function(c){c.classList.add('active');});setTimeout(function(){var mid=document.querySelectorAll('#tiktokScroll .tiktok-card')[1];if(mid)mid.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});},800);meetObserver.disconnect();}});},{threshold:0.25});
+var meetObserver=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){document.querySelectorAll('.meet-right, .meet-left').forEach(function(c){c.classList.add('active');});meetObserver.disconnect();}});},{threshold:0.25});
 if(tiktokSection)meetObserver.observe(tiktokSection);
 var scrollBox=document.getElementById('tiktokScroll');var cards=scrollBox.querySelectorAll('.tiktok-card');var io=new IntersectionObserver(function(entries){entries.forEach(function(en){var v=en.target.querySelector('video');if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:0.6});cards.forEach(function(c){io.observe(c);});
 var weeksScroll=document.getElementById('weeksScroll');
