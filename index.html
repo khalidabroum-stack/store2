@@ -27,6 +27,7 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 @keyframes slideLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
 @keyframes zoomIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes pulseImg{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .anim-right{opacity:0;animation:slideRight .8s forwards}.anim-left{opacity:0;animation:slideLeft .8s forwards}.anim-up{opacity:0;animation:fadeUp .8s forwards}.anim-zoom{opacity:0;animation:zoomIn .8s forwards}
 .delay-1{animation-delay:.1s}.delay-2{animation-delay:.25s}.delay-3{animation-delay:.4s}.delay-4{animation-delay:.55s}
 .meet-right{opacity:0;transform:translateX(120px);transition:all 1s}.meet-left{opacity:0;transform:translateX(-120px);transition:all 1s}
@@ -59,8 +60,8 @@ header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
 .advex-title{font-size:48px;font-weight:800}
 .advex-desc{font-size:17px;line-height:1.9;margin:14px auto 0;max-width:560px;padding:0 16px}
 .advex-price{font-size:19px;font-weight:800;margin-top:14px}
-.advex-pack{max-width:520px;margin:16px auto 4px;padding:0 16px}
-.advex-pack img{width:100%;border-radius:18px;display:block}
+.advex-pack{max-width:520px;margin:16px auto 4px;padding:0 16px;overflow:hidden;border-radius:18px}
+.advex-pack img{width:100%;border-radius:18px;display:block;animation:pulseImg 3s ease-in-out infinite}
 .advex-pack p{font-size:14px;font-weight:700;margin-top:10px}
 .one-line{display:block;font-size:15px;font-weight:800}
 .cinta-strip{background:#F2F7F7;padding:8px 0;margin-top:16px;overflow:hidden;direction:ltr}
