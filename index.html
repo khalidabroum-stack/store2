@@ -37,6 +37,7 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:none}
 .reveal-zoom{opacity:0;transform:scale(.7);transform-origin:center;transition:opacity .7s ease,transform .7s ease;will-change:opacity,transform}
 .reveal-zoom.active{opacity:1;transform:scale(1)}
+.btn-text{display:inline-block;transform-origin:center}
 header{display:flex;justify-content:center;padding:12px 5%;background:#1E7A86;position:sticky;top:0;z-index:999;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
 .certs-viewport{overflow:hidden;direction:ltr}
@@ -200,8 +201,8 @@ document.querySelectorAll('section img').forEach(function(img){
   imgIndex++;
 });
 document.querySelectorAll('.btn,.guarantee-btn').forEach(function(btn){
-  if(btn.closest('.sticky-cta')||btn.closest('footer'))return;
-  btn.classList.add('reveal-zoom');
+  if(btn.closest('.sticky-cta'))return;
+  btn.innerHTML='<span class="btn-text reveal-zoom">'+btn.innerHTML+'</span>';
 });
 var obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal-left,.reveal-right,.reveal-up,.reveal-zoom').forEach(el=>obs.observe(el));
