@@ -53,8 +53,9 @@ header .logo{font-size:18px;letter-spacing:3px;text-align:center;flex:1;color:#f
 .tiktok-section{background:#fff;padding:28px 0 18px;overflow:hidden}
 .tiktok-head{text-align:center;padding:0 16px}
 .tiktok-head h2{font-size:28px;font-weight:800;color:#1E7A86;line-height:1.4}
-.tiktok-scroll{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 12px;overflow:visible;direction:rtl;max-width:600px;margin:0 auto}
-.tiktok-card{position:relative;width:100%;min-width:0;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.10)}
+.tiktok-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px;direction:rtl;max-width:600px;margin:0 auto;scrollbar-width:none}
+.tiktok-scroll::-webkit-scrollbar{display:none}
+.tiktok-card{position:relative;min-width:82%;width:82%;max-width:340px;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.10);scroll-snap-align:center;flex-shrink:0}
 .tiktok-card video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .btn{background:#E8B48F;color:#1E7A86;padding:16px 32px;border:0;cursor:pointer;font-size:18px;font-weight:800;width:fit-content;border-radius:10px;display:inline-block;text-decoration:none;text-align:center}
