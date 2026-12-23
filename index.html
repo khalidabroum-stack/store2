@@ -248,8 +248,30 @@ function syncOfferButtons(pack){document.querySelectorAll('.offer-btn').forEach(
 function showError(m,el){var e=document.getElementById('formError');e.textContent=m;e.style.display='block';if(el){el.style.borderColor='#D32F2F';el.focus()}}
 function clearError(){document.getElementById('formError').style.display='none';['f-name','f-phone','f-pack'].forEach(id=>document.getElementById(id).style.borderColor='#ccc');}
 function showPolicy(id){document.querySelectorAll('.policy-box').forEach(b=>b.classList.remove('active'));var b=document.getElementById('policy-'+id);b.classList.add('active');b.scrollIntoView({behavior:'smooth',block:'center'});}
-function isFakeName(n){return['test','testing','tst','تيست','تست','xxx','aaa','asdf','123'].some(b=>n.toLowerCase().includes(b))||!/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(n.trim())||n.trim().length<3}
-function isValidPhone(r){var p=r.replace(/[\s\-\.\(\)]/g,'');if(p.startsWith('+212'))p='0'+p.slice(4);else if(p.startsWith('212')&&p.length===12)p='0'+p.slice(3);return/^0[567]\d{8}$/.test(p)&&!/^(\d)\1+$/.test(p.slice(1))}
+function isFakeName(n){
+  var t=n.trim().toLowerCase().replace(/\s+/g,' ');
+  var bad=['test','testing','tst','تيست','تست','xxx','aaa','asdf','123','bro','abc','name','nom'];
+  if(bad.some(b=>t.split(' ').includes(b)))return true;
+  if(!/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(t))return true;
+  var words=t.split(' ').filter(w=>w.length>=2);
+  if(words.length<1)return true;
+  if(t.replace(/\s/g,'').length<3)return true;
+  if(words.some(w=>/(.)\1\1/.test(w)))return true;
+  return false;
+}
+function isValidPhone(r){
+  var p=r.replace(/[\s\-\.\(\)]/g,'');
+  if(p.startsWith('+212'))p='0'+p.slice(4);
+  else if(p.startsWith('212')&&p.length===12)p='0'+p.slice(3);
+  if(!/^0[567]\d{8}$/.test(p))return false;
+  var rest=p.slice(2);
+  if(/^(\d)\1+$/.test(rest))return false;
+  if(rest.includes('000000'))return false;
+  if(rest.includes('111111'))return false;
+  if('0123456789'.includes(rest))return false;
+  if('9876543210'.includes(rest))return false;
+  return true;
+}
 var winInterval;
 function showWin(){var w=pendingOrder.gender==='مرأة';var first=pendingOrder.full_name.trim().split(/\s+/)[0];winOpened=false;var gift=document.getElementById('winGift'),vid=document.getElementById('winVideo');gift.className='';gift.style.transform='';vid.pause();vid.currentTime=0;document.getElementById('winBtn').style.display='none';document.getElementById('winBtn').classList.remove('btn-clicked');document.getElementById('winHint').style.display='block';document.getElementById('winTitle').innerHTML='مبروك <span class="win-name">'+first+'</span>! راك فزتي';if(leadFilled){document.getElementById('winText').innerHTML='الكادو اللي تحجز باسمك واجد 🎉<br>حلّيه وشوف شنو ربحتي';}else{document.getElementById('winText').innerHTML=(w?'نتي هي الزبونة':'نتا هو الزبون')+' رقم <b id="winCount" style="color:#E8B48F;font-size:26px">0</b> ديال CALMIDA 🎉';var c=0,ce=document.getElementById('winCount');var ci=setInterval(function(){c+=50;if(c>=1500){c=1500;clearInterval(ci);}if(ce)ce.textContent=c;},35);}document.getElementById('winHint').textContent=w?'👈 جري الكادو ولا كليكي عليه باش تحليه 👉':'👈 جر الكادو ولا كليكي عليه باش تحلو 👉';document.getElementById('winPopup').style.display='flex';fireConfetti();clearTimeout(winAutoTimer);winAutoTimer=setTimeout(openGift,8000);var t=60,el=document.getElementById('winTimer');el.textContent=t;el.className='';clearInterval(winInterval);winInterval=setInterval(function(){t--;el.textContent=t;if(t<=10)el.className='timer-danger';if(t<=0){clearInterval(winInterval);if(!winOpened)openGift();}},1000);}
 function openGift(){if(winOpened)return;winOpened=true;clearTimeout(winAutoTimer);if(navigator.vibrate)navigator.vibrate(25);var w=pendingOrder.gender==='مرأة';var gift=document.getElementById('winGift'),vid=document.getElementById('winVideo');gift.classList.remove('dragging');gift.style.transform='';document.getElementById('winHint').style.display='none';vid.play().catch(function(){});fireConfetti();setTimeout(fireConfetti,1200);setTimeout(function(){var btn=document.getElementById('winBtn');btn.textContent=(w?'شوفي':'شوف')+' الكادو ديالك 🎁';btn.style.display='block';},3400);}
