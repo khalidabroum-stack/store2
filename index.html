@@ -15,7 +15,7 @@ fbq('init','2144265349814751');fbq('track','PageView');
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
 html,body{overflow-x:clip;width:100%}
 body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:70px}
-#preloader{position:fixed;inset:0;background:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#preloader{position:fixed;inset:0;background:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s,visibility .4s}
 #preloader.hide{opacity:0;visibility:hidden}
 .pre-logo{font-size:48px;font-weight:800;letter-spacing:6px;color:#1E7A86}
 .pre-sub{font-size:11px;letter-spacing:4px;color:#888;margin-top:8px;font-weight:600}
@@ -27,10 +27,11 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
 @keyframes zoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @keyframes pulseImg{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.anim-right{opacity:0;animation:slideRight .8s forwards}.anim-up{opacity:0;animation:fadeUp .8s forwards}.anim-zoom{opacity:0;animation:zoomIn .8s forwards}
-.delay-1{animation-delay:.1s}.delay-2{animation-delay:.25s}.delay-3{animation-delay:.4s}.delay-4{animation-delay:.55s}
-.reveal-up,.reveal-center{opacity:0;transition:opacity .7s ease,transform .7s ease}
-.reveal-up{transform:translateY(30px)}.reveal-center{transform:scale(.94)}
+.anim-right{opacity:0;animation:slideRight .5s forwards}.anim-up{opacity:0;animation:fadeUp .5s forwards}.anim-zoom{opacity:0;animation:zoomIn .5s forwards}
+.delay-1{animation-delay:.02s}.delay-2{animation-delay:.08s}.delay-3{animation-delay:.14s}.delay-4{animation-delay:.2s}
+.reveal-up,.reveal-center{opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.22,.9,.3,1);will-change:transform,opacity}
+.reveal-up{transform:translate(55px,28px) scale(.97)}
+.reveal-center{transform:translate(-55px,28px) scale(.97)}
 .reveal-up.active,.reveal-center.active{opacity:1;transform:none}
 header{display:flex;justify-content:center;padding:12px 5%;background:#1E7A86;position:sticky;top:0;z-index:999;color:#fff}
 header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
@@ -606,12 +607,22 @@ requestAnimationFrame(step);
 });
 },{threshold:.4});
 reviewsObs.observe(document.querySelector('.reviews-badge'));
-function hidePreloader(){var p=document.getElementById('preloader');if(p){p.classList.add('hide');setTimeout(()=>p.style.display='none',600);}}
+function hidePreloader(){var p=document.getElementById('preloader');if(p){p.classList.add('hide');setTimeout(()=>p.style.display='none',400);}}
 document.addEventListener('DOMContentLoaded',function(){
-setTimeout(hidePreloader,1200);
-var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}});},{threshold:.15});
-document.querySelectorAll('.reveal-up,.reveal-center').forEach(function(el){obs.observe(el);});
+setTimeout(hidePreloader,500);
 });
+/* أنيميشن خفيفة: كل قسم يدخل من قنت */
+document.querySelectorAll('section,footer,.week-card,.tiktok-card').forEach(function(el,i){
+if(!el.classList.contains('reveal-up')&&!el.classList.contains('reveal-center')){
+el.classList.add(i%2===0?'reveal-up':'reveal-center');
+}
+});
+var fastObs=new IntersectionObserver(function(es){
+es.forEach(function(e){
+if(e.isIntersecting){e.target.classList.add('active');fastObs.unobserve(e.target);}
+});
+},{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.reveal-up,.reveal-center').forEach(function(el){fastObs.observe(el);});
 /* ===== التتبع الخفيف ديالنا ===== */
 var TRK={start:Date.now(),maxScroll:0,lastSection:'البداية',sections:[],clicks:[],formField:'',formStarted:false,sent:false};
 function trkScroll(){
@@ -652,10 +663,8 @@ if(TRK.sent)return;
 var secs=Math.round((Date.now()-TRK.start)/1000);
 if(secs<4&&TRK.maxScroll<10&&!TRK.clicks.length)return;
 TRK.sent=true;
-var summary='هبط '+TRK.maxScroll+'% | آخر بلاصة: '+TRK.lastSection+' | بقى '+secs+' ثانية | '+(TRK.formStarted?'بدا الفورم ووقف عند '+TRK.formField:'ما بداش الفورم')+' | '+(orderStarted?'طلب':'ما طلبش');
 var payload={
 full_name:'زائر بلا اسم',phone:'',sku:'site-tracker',qte:'0',price:0,
-main_qty:'tracker - '+summary,
 tracker:{
 scroll:TRK.maxScroll,last_section:TRK.lastSection,sections:TRK.sections,
 seconds:secs,form_started:TRK.formStarted,form_field:TRK.formField,
