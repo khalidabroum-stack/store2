@@ -130,7 +130,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 .win-perks{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;font-weight:800;color:#1E7A86}
 #leadPopup,#surveyPopup{background:rgba(10,40,45,.72);align-items:center;padding:14px;z-index:10001}
 .lead-box{background:#fff;width:100%;max-width:400px;border-radius:28px;text-align:center;position:relative;animation:winPop .45s ease both;max-height:96dvh;overflow-y:auto}
-.lead-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#D32F2F;color:#fff;font-size:26px;font-weight:800;cursor:pointer;z-index:5}
+.lead-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#D32F2F;color:#fff;font-size:26px;font-weight:800;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
 .lead-hero{position:relative;background:radial-gradient(circle at 50% 0%,#14A0B4,#1E7A86 55%,#14555E);padding:12px 18px 0;color:#fff;overflow:hidden}
 .lead-brand{letter-spacing:5px;font-size:12px;font-weight:800;color:#E8B48F}
 .lead-hero h2{font-size:23px;font-weight:800;line-height:1.45;margin:6px 0 2px;color:#fff}
@@ -419,7 +419,18 @@ document.getElementById('leadPopup').style.display='none';
 if(orderStarted)return;
 clearTimeout(surveyTimer);surveyTimer=setTimeout(showSurvey,15000);
 }
-function leadToOffers(){document.getElementById('leadPopup').style.display='none';clearTimeout(surveyTimer);scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً');}
+function leadToOffers(){
+var btn=document.getElementById('leadBtn');
+if(btn.disabled)return;
+btn.disabled=true;
+btn.textContent='✅ مبروك، خدتي الهدية -59%';
+fireConfetti();
+clearTimeout(surveyTimer);
+setTimeout(function(){
+document.getElementById('leadPopup').style.display='none';
+scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً');
+},1600);
+}
 var leadObserver=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){showLead();leadObserver.disconnect();}});},{threshold:.35});
 leadObserver.observe(document.getElementById('problemsSection'));
 setTimeout(showLead,45000);
