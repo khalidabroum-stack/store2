@@ -23,15 +23,15 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 .pre-dots span{position:absolute;border-radius:50%;background:#E8B48F}
 .pre-dots .d1{width:20px;height:20px;top:0;left:22px}.pre-dots .d2{width:13px;height:13px;bottom:6px;left:2px}.pre-dots .d3{width:8px;height:8px;bottom:2px;right:6px}
 @keyframes spinLoad{to{transform:rotate(360deg)}}
-@keyframes slideRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-@keyframes zoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes slideRight{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @keyframes pulseImg{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.anim-right{opacity:0;animation:slideRight .5s forwards}.anim-up{opacity:0;animation:fadeUp .5s forwards}.anim-zoom{opacity:0;animation:zoomIn .5s forwards}
-.delay-1{animation-delay:.02s}.delay-2{animation-delay:.08s}.delay-3{animation-delay:.14s}.delay-4{animation-delay:.2s}
-.reveal-up,.reveal-center{opacity:0;transition:opacity .45s ease,transform .45s cubic-bezier(.22,.9,.3,1);will-change:transform,opacity}
-.reveal-up{transform:translate(55px,28px) scale(.97)}
-.reveal-center{transform:translate(-55px,28px) scale(.97)}
+.anim-right{opacity:0;animation:slideRight .9s ease forwards}.anim-up{opacity:0;animation:fadeUp .9s ease forwards}.anim-zoom{opacity:0;animation:zoomIn .9s ease forwards}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.25s}.delay-3{animation-delay:.4s}.delay-4{animation-delay:.55s}
+.reveal-up,.reveal-center{opacity:0;transition:opacity .9s ease,transform .9s ease;will-change:transform,opacity}
+.reveal-up{transform:translate(24px,14px)}
+.reveal-center{transform:translate(-24px,14px)}
 .reveal-up.active,.reveal-center.active{opacity:1;transform:none}
 header{display:flex;justify-content:center;padding:12px 5%;background:#1E7A86;position:sticky;top:0;z-index:999;color:#fff}
 header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
@@ -64,7 +64,7 @@ header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
 .cinta-item{display:flex;gap:14px;padding:0 14px;white-space:nowrap;font-size:11px;font-weight:800;color:#1E7A86}
 .weeks-section{background:#fff;padding:40px 0 20px;overflow:hidden}
 .weeks-head{text-align:center;padding:0 16px}.weeks-head h2{font-size:32px;font-weight:800;color:#1E7A86}.weeks-head p{color:#777;margin:8px 0 18px}
-.weeks-scroll{display:flex;gap:16px;overflow-x:auto;padding:6px 16px 22px;scrollbar-width:none;direction:rtl}
+.weeks-scroll{display:flex;gap:16px;overflow-x:auto;padding:6px 16px 22px;scrollbar-width:none;direction:rtl;scroll-behavior:smooth}
 .week-card{min-width:85%;width:85%;max-width:340px;background:#fff;border-radius:16px;overflow:hidden;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .week-top{height:170px;position:relative;display:flex;align-items:flex-end;padding:14px;background:linear-gradient(135deg,#E8B48F,#F2C9A0)}
 .week-card:nth-child(2) .week-top,.week-card:nth-child(4) .week-top{background:#1E7A86}
@@ -611,18 +611,52 @@ function hidePreloader(){var p=document.getElementById('preloader');if(p){p.clas
 document.addEventListener('DOMContentLoaded',function(){
 setTimeout(hidePreloader,500);
 });
-/* أنيميشن خفيفة: كل قسم يدخل من قنت */
-document.querySelectorAll('section,footer,.week-card,.tiktok-card').forEach(function(el,i){
-if(!el.classList.contains('reveal-up')&&!el.classList.contains('reveal-center')){
-el.classList.add(i%2===0?'reveal-up':'reveal-center');
-}
-});
+/* أنيميشن هادئة: كل قسم وعنوان وتصويرة وزر يدخل بشوية */
 var fastObs=new IntersectionObserver(function(es){
 es.forEach(function(e){
 if(e.isIntersecting){e.target.classList.add('active');fastObs.unobserve(e.target);}
 });
 },{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('section,footer,.week-card,.tiktok-card').forEach(function(el,i){
+if(!el.classList.contains('reveal-up')&&!el.classList.contains('reveal-center')){
+el.classList.add(i%2===0?'reveal-up':'reveal-center');
+}
+});
+document.querySelectorAll('section h2,section h3,section img,section .btn,section .guarantee-btn,footer h2').forEach(function(el,i){
+if(el.closest('.reviews-track,.certs-track,.cinta-track'))return;
+if(el.classList.contains('anim-right')||el.classList.contains('anim-up')||el.classList.contains('anim-zoom'))return;
+if(!el.classList.contains('reveal-up')&&!el.classList.contains('reveal-center')){
+el.classList.add(i%2===0?'reveal-up':'reveal-center');
+el.style.transitionDelay=((i%4)*0.12)+'s';
+}
+});
 document.querySelectorAll('.reveal-up,.reveal-center').forEach(function(el){fastObs.observe(el);});
+/* كارطات الأسابيع يتحركو لليسار كل 2 ثواني */
+var weeksBox=document.querySelector('.weeks-scroll');
+var weekCards=document.querySelectorAll('.week-card');
+var weekIndex=0,weeksTimer=null,weeksVisible=false;
+function moveWeeks(){
+if(!weeksVisible||!weeksBox||!weekCards.length)return;
+weekIndex=(weekIndex+1)%weekCards.length;
+var card=weekCards[weekIndex];
+weeksBox.scrollTo({left:card.offsetLeft-weeksBox.offsetLeft-16,behavior:'smooth'});
+}
+var weeksObs=new IntersectionObserver(function(es){
+es.forEach(function(e){
+weeksVisible=e.isIntersecting;
+if(weeksVisible&&!weeksTimer)weeksTimer=setInterval(moveWeeks,2000);
+if(!weeksVisible&&weeksTimer){clearInterval(weeksTimer);weeksTimer=null;}
+});
+},{threshold:.3});
+if(weeksBox)weeksObs.observe(weeksBox);
+if(weeksBox){
+weeksBox.addEventListener('touchstart',function(){
+if(weeksTimer){clearInterval(weeksTimer);weeksTimer=null;}
+setTimeout(function(){
+if(weeksVisible&&!weeksTimer)weeksTimer=setInterval(moveWeeks,2000);
+},5000);
+},{passive:true});
+}
 /* ===== التتبع الخفيف ديالنا ===== */
 var TRK={start:Date.now(),maxScroll:0,lastSection:'البداية',sections:[],clicks:[],formField:'',formStarted:false,sent:false};
 function trkScroll(){
