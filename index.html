@@ -121,6 +121,11 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 @keyframes winPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
 @keyframes giftBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes btnShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) scale(.98)}50%{transform:translateX(3px) scale(.98)}75%{transform:translateX(-2px)}}
+button{transition:filter .15s,background .15s,color .15s}
+button:active{transform:scale(.97)}
+button.btn-clicked{animation:btnShake .35s ease;filter:brightness(1.25) saturate(1.4)}
+button.decline-red{background:#D32F2F!important;color:#fff!important;border-color:#D32F2F!important}
 .win-card{position:relative;background:#fff;border-radius:26px;padding:18px 16px 20px;margin-top:16px}
 #winGift{width:100%;max-width:330px;margin:0 auto;cursor:pointer;animation:giftBounce 1.4s ease-in-out infinite}
 #winGift video{width:100%;display:block;border-radius:18px;pointer-events:none}
@@ -327,7 +332,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <p class="lead-delivery">🎁 ما غادي تخلص والو دابا، الدفع عند الاستلام</p>
 <div><span class="lead-timer">⏰ باقي ليك <span id="leadTimer">10:00</span></span></div>
 <button id="leadBtn" onclick="leadToOffers()">كمل الطلب وخود الهدية</button>
-<button class="lead-no" onclick="closeLead()">لا، ما بغيتش الهدية</button>
+<button class="lead-no" onclick="declineClick(this,closeLead)">لا، ما بغيتش الهدية</button>
 </div>
 </div>
 </div>
@@ -341,14 +346,14 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <button class="survey-reason" onclick="pickReason('ما فهمتش المنتج مزيان')">❓ ما فهمتش المنتج مزيان</button>
 <button class="survey-reason" onclick="pickReason('خايف ما يوصلنيش')">🚚 خايف ما يوصلنيش</button>
 <button class="survey-reason" onclick="pickReason('مشكل آخر في الموقع')">⚠️ مشكل آخر في الموقع</button>
-<button class="lead-no" onclick="closeSurvey()">لا شكراً، سد</button>
+<button class="lead-no" onclick="declineClick(this,closeSurvey)">لا شكراً، سد</button>
 </div>
 <div id="surveyDoneBox" style="display:none">
 <h2 id="surveyTitle">شكراً على رأيك 🙏</h2><p id="surveyText"></p>
 <button class="survey-send" onclick="surveyToOrder()">بغيت باك شهر واحد بـ 299 درهم</button>
 <textarea id="survey-msg" rows="3" placeholder="بغيت تزيد شي حاجة؟ كتبها هنا..."></textarea>
 <button class="survey-send" onclick="submitSurveyMsg()">صيفط الرأي ديالك</button>
-<button class="lead-no" onclick="closeSurvey()">سد</button>
+<button class="lead-no" onclick="declineClick(this,closeSurvey)">سد</button>
 </div>
 </div></div>
 
@@ -372,7 +377,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <img id="upsellImg" src="apciel-w1.webp" alt="">
 <div class="popup-actions">
 <button id="upsellBtn" onclick="acceptUpsell()" style="width:100%;background:#1E7A86;color:#fff;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;font-family:'Cairo',sans-serif">نعم، زيدها ✅</button>
-<button id="declineBtn" onclick="declineUpsell()" style="width:100%;background:none;border:0;padding:13px;color:#777;font-weight:700;font-family:'Cairo',sans-serif">لا شكراً، كمل بلا إضافة</button>
+<button id="declineBtn" onclick="declineClick(this,declineUpsell)" style="width:100%;background:none;border:0;padding:13px;color:#777;font-weight:700;font-family:'Cairo',sans-serif">لا شكراً، كمل بلا إضافة</button>
 </div>
 </div></div>
 
@@ -388,6 +393,7 @@ var orderStarted=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCo
 var UPS_WOMEN=['apciel-w1.webp','apciel-w2.webp'],UPS_MEN=['apciel-m1.webp','apciel-m2.webp'],upsellStep=1,winOpened=false,winAutoTimer=null,winInterval=null;
 var UPS_SKU_WOMEN=['sciatica','creme-varices'],UPS_SKU_MEN=['magnesium-glycinate','calcium30'];
 function fireConfetti(){if(!window.confetti)return;var c=['#1E7A86','#14c8b4','#E8B48F','#fff'];confetti({particleCount:180,spread:100,origin:{y:.3},zIndex:10003,colors:c});}
+function declineClick(btn,fn){btn.classList.add('decline-red');if(navigator.vibrate)navigator.vibrate(40);setTimeout(fn,350);}
 function isFakeName(n){var t=n.trim().toLowerCase();if(t.replace(/\s/g,'').length<3)return true;if(['test','xxx','aaa','asdf','123'].includes(t))return true;return !/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(t);}
 function isValidPhone(r){var p=r.replace(/[\s\-\.\(\)]/g,'');if(p.startsWith('+212'))p='0'+p.slice(4);else if(p.startsWith('212')&&p.length===12)p='0'+p.slice(3);return /^0[567]\d{8}$/.test(p);}
 function detectGenderFromName(n){
@@ -545,7 +551,8 @@ fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text
 }
 function closeThankYou(){document.getElementById('thankYouPopup').style.display='none';scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('f-pack').addEventListener('change',function(){syncOfferButtons(this.value);});
-document.querySelectorAll('.offer-btn').forEach(b=>b.addEventListener('click',()=>{var s=document.getElementById('f-pack');[...s.options].forEach((o,i)=>{if(o.text===b.dataset.pack)s.selectedIndex=i});syncOfferButtons(b.dataset.pack);}));
+document.querySelectorAll('.offer-btn').forEach(b=>b.addEventListener('click',()=>{scrollToOrder(b.dataset.pack);}));
+document.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('btn-clicked');void b.offsetWidth;b.classList.add('btn-clicked');if(navigator.vibrate)navigator.vibrate(30);setTimeout(function(){b.classList.remove('btn-clicked');},400);});});
 syncOfferButtons('باك شهرين - 450 درهم ⭐ الأكثر طلباً');
 function hidePreloader(){var p=document.getElementById('preloader');if(p){p.classList.add('hide');setTimeout(()=>p.style.display='none',600);}}
 document.addEventListener('DOMContentLoaded',function(){
