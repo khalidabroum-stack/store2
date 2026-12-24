@@ -80,7 +80,8 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 .reviews-top{text-align:center;padding:0 20px}
 .reviews-badge{display:block;max-width:340px;margin:0 auto 22px;background:#fff;border-radius:28px;padding:24px 20px;box-shadow:0 10px 30px rgba(30,122,134,.15)}
 .reviews-stars-big{font-size:38px;letter-spacing:5px;color:#D9D9D9;direction:ltr;line-height:1}
-.reviews-stars-big span.on{color:#E8A33D}
+#reviewsStars .star{position:relative;display:inline-block;color:#D9D9D9}
+#reviewsStars .star::after{content:"★";position:absolute;left:0;top:0;width:var(--fill,0%);overflow:hidden;color:#E8A33D}
 .reviews-score{font-size:56px;font-weight:800;color:#1E7A86;direction:ltr;line-height:1.15}
 .reviews-count{font-size:17px;font-weight:800;color:#14555E}
 .reviews-avatars{display:flex;justify-content:center;margin-top:12px;direction:ltr}
@@ -271,7 +272,7 @@ button.decline-red{background:#D32F2F!important;color:#fff!important;border-colo
 <section class="reviews-section">
 <div class="reviews-top reveal-center">
 <div class="reviews-badge">
-<div class="reviews-stars-big" id="reviewsStars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+<div class="reviews-stars-big" id="reviewsStars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
 <div class="reviews-score"><span id="ratingNum">0.0</span> / 5</div>
 <div class="reviews-count">من أكثر من <span id="clientsNum">0</span> زبون في المغرب</div>
 <div class="reviews-avatars"><span>ف</span><span>أ</span><span>خ</span><span>ي</span><span>م</span></div>
@@ -587,13 +588,18 @@ var reviewsObs=new IntersectionObserver(function(es){
 es.forEach(function(e){
 if(!e.isIntersecting||reviewsCounted)return;
 reviewsCounted=true;
-document.querySelectorAll('#reviewsStars span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*180);});
+var stars=document.querySelectorAll('#reviewsStars .star');
 var start=null;
 function step(ts){
 if(!start)start=ts;
-var p=Math.min((ts-start)/1600,1);
+var p=Math.min((ts-start)/1800,1);
 document.getElementById('ratingNum').textContent=(4.9*p).toFixed(1);
 document.getElementById('clientsNum').textContent=Math.floor(1422*p);
+var filled=p*5;
+stars.forEach(function(s,i){
+var f=Math.max(0,Math.min(1,filled-i));
+s.style.setProperty('--fill',(f*100)+'%');
+});
 if(p<1)requestAnimationFrame(step);
 }
 requestAnimationFrame(step);
