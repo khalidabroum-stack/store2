@@ -121,7 +121,6 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 @keyframes winPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
 @keyframes giftBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes shineMove{from{left:-80%}to{left:130%}}
 .win-card{position:relative;background:#fff;border-radius:26px;padding:18px 16px 20px;margin-top:16px}
 #winGift{width:100%;max-width:330px;margin:0 auto;cursor:pointer;animation:giftBounce 1.4s ease-in-out infinite}
 #winGift video{width:100%;display:block;border-radius:18px;pointer-events:none}
@@ -322,14 +321,14 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <div class="sticky-cta"><div><b>راحة المفاصل</b><span>الدفع عند الاستلام</span></div><button class="btn" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن</button></div>
 <button id="helpBtn" onclick="openSurveyManual()">💬 عندك مشكل؟ صيفطو لينا</button>
 
-<!-- POPUP الهدية مقاد كيفما في الصورة -->
+<!-- POPUP الهدية بالعبارة الجديدة -->
 <div id="leadPopup" class="popup-overlay">
 <div class="lead-box">
 <button class="lead-close" onclick="closeLead()">×</button>
 <div class="lead-hero">
 <div class="lead-brand">CALMIDA</div>
-<h2>مبروك، ربحتي الهدية 🎁</h2>
-<p>الهدية ديالك هي تخفيض -59% على المنتج الثاني، وغادي يوصلك مع الطلب ديالك حتى لدارك</p>
+<h2>مبروك، ربحت الهدية 🎁</h2>
+<p>إلا كمّلتي الطلب ديالك، غادي تاخد الهدية ديالك: تخفيض -59% على منتج ثاني عندو علاقة براحة المفاصل</p>
 <div class="lead-img-wrap">
 <div class="lead-badge">-59%</div>
 <img src="gift-box.webp" alt="هدية CALMIDA">
@@ -337,7 +336,7 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 </div>
 <div class="lead-body">
 <div id="leadFormBox">
-<p class="lead-delivery">🎁 تحجز ليك التخفيض، والمنتج غادي يوصلك حتى لدارك</p>
+<p class="lead-delivery">🎁 عمر الاسم والنمرة باش تحجز التخفيض ليك</p>
 <div><span class="lead-timer">⏰ باقي ليك <span id="leadTimer">10:00</span></span></div>
 <div class="lead-input"><span>👤</span><input id="lead-name" placeholder="الاسم الكامل *"></div>
 <div class="lead-input"><span>📱</span><input id="lead-phone" placeholder="رقم الهاتف *" inputmode="tel"></div>
@@ -347,8 +346,8 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 </div>
 <div id="leadDoneBox" style="display:none">
 <img class="win-img" src="gift-box.webp" alt="">
-<h2>مبروك، ربحتي الهدية 🎁</h2>
-<p class="win-sub">تحجز ليك التخفيض، والمنتج غادي يوصلك حتى لدارك</p>
+<h2>مبروك، ربحت الهدية 🎁</h2>
+<p class="win-sub">إلا كمّلتي الطلب ديالك، غادي تاخد الهدية ديالك: تخفيض -59% على منتج ثاني عندو علاقة براحة المفاصل</p>
 <div class="win-price"><span class="new">تخفيض -59%</span></div>
 <button id="leadBtn" onclick="leadToOffers()">كمل الطلب ديالك وخود الهدية</button>
 <p class="win-timer-line">⏰ محجوزة ليك <span class="win-timer" id="leadTimer2">10:00</span> • الدفع عند الاستلام</p>
@@ -412,7 +411,6 @@ const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwJwcZfwwhkoZJes1H
 var orderStarted=false,leadFilled=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null,pendingOrder=null;
 var UPS_WOMEN=['apciel-w1.webp','apciel-w2.webp'],UPS_MEN=['apciel-m1.webp','apciel-m2.webp'],upsellStep=1,winOpened=false,winAutoTimer=null,winInterval=null;
 var UPS_SKU_WOMEN=['sciatica','creme-varices'],UPS_SKU_MEN=['magnesium-glycinate','calcium30'];
-
 function fireConfetti(){if(!window.confetti)return;var c=['#1E7A86','#14c8b4','#E8B48F','#fff'];confetti({particleCount:180,spread:100,origin:{y:.3},zIndex:10003,colors:c});}
 function isFakeName(n){var t=n.trim().toLowerCase();if(t.replace(/\s/g,'').length<3)return true;if(['test','xxx','aaa','asdf','123'].includes(t))return true;return !/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(t);}
 function isValidPhone(r){var p=r.replace(/[\s\-\.\(\)]/g,'');if(p.startsWith('+212'))p='0'+p.slice(4);else if(p.startsWith('212')&&p.length===12)p='0'+p.slice(3);return /^0[567]\d{8}$/.test(p);}
@@ -431,7 +429,6 @@ function showError(m,el){var e=document.getElementById('formError');e.textConten
 function showPolicy(id){document.querySelectorAll('.policy-box').forEach(b=>b.classList.remove('active'));var b=document.getElementById('policy-'+id);b.classList.add('active');b.scrollIntoView({behavior:'smooth',block:'center'});}
 function toggleFaq2(btn){var it=btn.parentElement,was=it.classList.contains('open');document.querySelectorAll('.faq-item2').forEach(e=>e.classList.remove('open'));if(!was)it.classList.add('open');}
 function toggleVideo(c){var v=c.querySelector('video');v.paused?v.play():v.pause();}
-
 function startLeadCountdown(){var sec=600;clearInterval(leadCountdown);function tick(){var txt=Math.floor(sec/60)+':'+(sec%60<10?'0':'')+(sec%60);var a=document.getElementById('leadTimer'),b=document.getElementById('leadTimer2');if(a)a.textContent=txt;if(b)b.textContent=txt;if(sec<=0){clearInterval(leadCountdown);return;}sec--;}tick();leadCountdown=setInterval(tick,1000);}
 function showLead(){
 try{if(sessionStorage.getItem('leadShown'))return;}catch(e){}
@@ -464,7 +461,6 @@ fireConfetti();
 var leadObserver=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){showLead();leadObserver.disconnect();}});},{threshold:.35});
 leadObserver.observe(document.getElementById('problemsSection'));
 setTimeout(showLead,45000);
-
 function showSurvey(){if(leadFilled||orderStarted||surveyShown)return;surveyShown=true;document.getElementById('surveyPopup').style.display='flex';}
 function openSurveyManual(){if(orderStarted||leadFilled)return;document.getElementById('leadPopup').style.display='none';document.getElementById('surveyAskBox').style.display='block';document.getElementById('surveyDoneBox').style.display='none';document.getElementById('surveyPopup').style.display='flex';}
 function closeSurvey(){document.getElementById('surveyPopup').style.display='none';}
@@ -478,7 +474,6 @@ var SURVEY_REPLIES={
 };
 function pickReason(r){surveyReason=r;fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey - '+r,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyAskBox').style.display='none';document.getElementById('surveyDoneBox').style.display='block';document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';}
 function submitSurveyMsg(){var msg=document.getElementById('survey-msg').value.trim();fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey-msg - '+surveyReason+' - '+msg,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyTitle').textContent='✅ وصلنا رأيك، شكراً';setTimeout(closeSurvey,1600);}
-
 function sendOrder(e){
 e.preventDefault();
 var name=document.getElementById('f-name').value.trim(),phone=document.getElementById('f-phone').value.trim(),pack=document.getElementById('f-pack').value;
@@ -500,7 +495,7 @@ winOpened=false;
 var vid=document.getElementById('winVideo');vid.pause();vid.currentTime=0;
 document.getElementById('winBtn').style.display='none';
 document.getElementById('winHint').style.display='block';
-document.getElementById('winTitle').textContent='مبروك '+first+'! راك فزتي';
+document.getElementById('winTitle').textContent='مبروك '+first+'! راك فزت';
 document.getElementById('winText').innerHTML=leadFilled?'الهدية اللي تحجزات ليك واجدة 🎉<br>حلها وشوف شنو ربحت':(w?'نتي هي الزبونة':'نتا هو الزبون')+' رقم 1500 ديال CALMIDA 🎉';
 document.getElementById('winHint').textContent=w?'👈 كليكي على الكادو باش تحليه 👉':'👈 كليكي على الكادو باش تحلو 👉';
 document.getElementById('winPopup').style.display='flex';
@@ -529,7 +524,7 @@ var price=upsellStep===1?99:79;
 document.getElementById('upsellImg').src=(w?UPS_WOMEN:UPS_MEN)[upsellStep-1];
 var banner=document.getElementById('upsellBanner');
 banner.style.display='block';
-banner.textContent=upsellStep===1?'🎉 هادي هي الهدية ديالك، تخفيض -59% على المنتج الثاني، غادي يوصلك مع الطلب':'🎁 وزدنا ليك هدية ثانية حتى هي بتخفيض';
+banner.textContent=upsellStep===1?'🎉 هادي هي الهدية ديالك: تخفيض -59% على منتج ثاني عندو علاقة براحة المفاصل':'🎁 وزدنا ليك هدية ثانية حتى هي بتخفيض';
 document.getElementById('upsellBtn').textContent=(w?'نعم، زيديها بـ ':'نعم، زيدو بـ ')+price+' درهم ✅';
 document.getElementById('upsellPopup').style.display='flex';
 }
@@ -558,11 +553,9 @@ fetch('/api/capi',{method:'POST',headers:{'Content-Type':'application/json'},bod
 fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(o)}).catch(()=>{});
 }
 function closeThankYou(){document.getElementById('thankYouPopup').style.display='none';scrollTo({top:0,behavior:'smooth'});}
-
 document.getElementById('f-pack').addEventListener('change',function(){syncOfferButtons(this.value);});
 document.querySelectorAll('.offer-btn').forEach(b=>b.addEventListener('click',()=>{var s=document.getElementById('f-pack');[...s.options].forEach((o,i)=>{if(o.text===b.dataset.pack)s.selectedIndex=i});syncOfferButtons(b.dataset.pack);}));
 syncOfferButtons('باك شهرين - 450 درهم ⭐ الأكثر طلباً');
-
 function hidePreloader(){var p=document.getElementById('preloader');if(p){p.classList.add('hide');setTimeout(()=>p.style.display='none',600);}}
 document.addEventListener('DOMContentLoaded',function(){
 setTimeout(hidePreloader,2500);
