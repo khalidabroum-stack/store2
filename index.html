@@ -429,10 +429,10 @@ function closeSurvey(){document.getElementById('surveyPopup').style.display='non
 function surveyToOrder(){closeSurvey();scrollToOrder('باك شهر واحد - 299 درهم');}
 var SURVEY_REPLIES={
 'الثمن غالي عليا':'فهمتك، ولكن 299 فيها جوج كيخدمو مع بعضهم:\nزيت للدهن من برا + كبسولات للدعم من الداخل، شهر كامل.\nبوحدهم بـ 498، ربحت 199 درهم، يعني 10 دراهم في النهار.\nالهدف ترجع تطلع الدروج وتصلي بلا ما تفكر في الحريق.\nتوصيل فابور، ما تخلص حتى يوصلك، وإلا ما حسيت بالفرق في 30 يوم نرجعو ليك فلوسك.',
-'بغيت نفكر شوية':'واخا، خود وقتك، غير التخفيض -59% محجوز غير اليوم. الدفع حتى يوصلك لدارك.',
+'بغيت نفكر شوية':'فهمتك، خود وقتك، غير الحريق ما كيستناش.\nكل نهار كتأجل، هو نهار آخر كتطلع الدروج وكتصلي ونتا كتفكر في الحريق.\nالتخفيض -59% على المنتج الثاني محجوز ليك غير اليوم.\nما غادي تخلص والو دابا، الدفع حتى يوصلك لدارك.\nوإلا ما حسيت بالفرق في 30 يوم، نرجعو ليك فلوسك.',
 'ما فهمتش المنتج مزيان':'عندك جوج كيخدمو مع بعضهم:\nزيت للدهن من برا، كيعطيك راحة سريعة في البلاصة اللي كتضرك.\nوكبسولات للدعم من الداخل، وحدة في النهار.\nشهر كامل بـ 299 بلاصة 498.\nشنو اللي ما فهمت؟ كتبو لينا.',
-'خايف ما يوصلنيش':'ما كنطلبو حتى درهم قبل، كيوصلك لدارك في 2 حتى 3 أيام عاد كتخلص.',
-'مشكل آخر في الموقع':'سمح لينا، كتب لينا المشكل وغادي نصلحوه.'
+'خايف ما يوصلنيش':'حقك تخاف، بزاف ديال الناس كان عندهم نفس الشك.\nداكشي علاش ما كنطلبو حتى درهم قبل.\nكيوصلك الباك حتى لدارك في 2 حتى 3 أيام، كتشوفو بعينيك عاد كتخلص.\nالتوصيل فابور، وما كاين حتى خلاص مسبق.\nوإلا ما حسيت بالفرق في 30 يوم، نرجعو ليك فلوسك.',
+'مشكل آخر في الموقع':'سمح لينا، كتب لينا المشكل لتحت وغادي نصلحوه.\nوإلا كان المشكل هو الشك، راه عندك جوج كيخدمو مع بعضهم:\nزيت للدهن من برا + كبسولات للدعم من الداخل، شهر كامل بـ 299 بلاصة 498.\nما تخلص حتى يوصلك لدارك، والتوصيل فابور.\nوإلا ما حسيت بالفرق في 30 يوم، نرجعو ليك فلوسك.'
 };
 function pickReason(r){surveyReason=r;fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey - '+r,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyAskBox').style.display='none';document.getElementById('surveyDoneBox').style.display='block';document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';}
 function submitSurveyMsg(){var msg=document.getElementById('survey-msg').value.trim();fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey-msg - '+surveyReason+' - '+msg,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyTitle').textContent='✅ وصلنا رأيك، شكراً';setTimeout(closeSurvey,1600);}
