@@ -79,10 +79,15 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 .policy-box.active{display:block}
 .reviews-section{background:#fff;padding:40px 0 30px;overflow:hidden}
 .reviews-top{text-align:center;padding:0 20px}
-.reviews-badge{display:inline-block;background:#E6F2F3;border-radius:14px;padding:12px 28px;margin-bottom:18px}
-.reviews-title{font-size:38px;color:#1E7A86;font-weight:800}.reviews-sub{color:#777;margin:8px 0 24px}
+.reviews-badge{display:inline-block;background:#E6F2F3;border:2px solid #1E7A86;border-radius:20px;padding:16px 34px;margin-bottom:18px}
+.reviews-stars-big{font-size:30px;letter-spacing:3px;color:#D9D9D9;line-height:1}
+.reviews-stars-big span.on{color:#E8B48F}
+.reviews-score{font-size:44px;font-weight:800;color:#1E7A86;line-height:1.1}
+.reviews-count{font-size:16px;font-weight:800;color:#14555E}
+.reviews-title{font-size:30px;color:#1E7A86;font-weight:800;white-space:nowrap}.reviews-sub{color:#777;margin:8px 0 24px}
 .reviews-viewport{overflow:hidden;direction:ltr}
-.reviews-track{display:flex;gap:14px;width:max-content;animation:marqueeMove 22s linear infinite;padding:0 10px}
+.reviews-track{display:flex;gap:14px;width:max-content;animation:marqueeMove 30s linear infinite;padding:0 10px}
+.reviews-viewport:active .reviews-track{animation-play-state:paused}
 .review-card{width:280px;min-width:280px;background:#fff;border:1.5px solid #222;border-radius:14px;padding:14px;flex-shrink:0}
 .review-name{display:flex;gap:6px;font-size:18px;font-weight:700;direction:rtl;margin-bottom:8px}
 .verified{width:20px;height:20px;background:#1E9BF0;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -255,11 +260,21 @@ button.decline-red{background:#D32F2F!important;color:#fff!important;border-colo
 
 <section class="reviews-section">
 <div class="reviews-top reveal-center">
-<div class="reviews-badge"><p>★★★★★<br><b>4.8 / 5</b> من أكثر من 1500 زبون</p></div>
+<div class="reviews-badge">
+<div class="reviews-stars-big" id="reviewsStars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+<div class="reviews-score"><span id="ratingNum">0.0</span> / 5</div>
+<div class="reviews-count">من أكثر من <span id="clientsNum">0</span> زبون في المغرب</div>
+</div>
 <h2 class="reviews-title">شنو قالو علينا زبنائنا</h2>
 <p class="reviews-sub">آراء حقيقية من ناس جربو CALMIDA</p>
 </div>
 <div class="reviews-viewport"><div class="reviews-track">
+<div class="review-card"><div class="review-name">فاطمة - الدار البيضاء <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">من بعد أسبوعين حسيت براحة كبيرة فركابي.</p></div>
+<div class="review-card"><div class="review-name">أحمد - الرباط <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">وصلني فـ 2 أيام، الدفع عند الاستلام ريحني.</p></div>
+<div class="review-card"><div class="review-name">خديجة - فاس <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الواليدة ولات كتمشي وتطلع الدروج بلا عكاز.</p></div>
+<div class="review-card"><div class="review-name">يوسف - مراكش <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">جربت بزاف، هادا هو اللي نفعني.</p></div>
+<div class="review-card"><div class="review-name">مريم - طنجة <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">ملي جربتو عرفت بلي يستاهل.</p></div>
+<div class="review-card"><div class="review-name">عبد الله - أكادير <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الكبسولات والزيت عطاوني نتيجة مزيانة.</p></div>
 <div class="review-card"><div class="review-name">فاطمة - الدار البيضاء <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">من بعد أسبوعين حسيت براحة كبيرة فركابي.</p></div>
 <div class="review-card"><div class="review-name">أحمد - الرباط <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">وصلني فـ 2 أيام، الدفع عند الاستلام ريحني.</p></div>
 <div class="review-card"><div class="review-name">خديجة - فاس <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الواليدة ولات كتمشي وتطلع الدروج بلا عكاز.</p></div>
@@ -552,6 +567,24 @@ document.getElementById('f-pack').addEventListener('change',function(){syncOffer
 document.querySelectorAll('.offer-btn').forEach(b=>b.addEventListener('click',()=>{scrollToOrder(b.dataset.pack);}));
 document.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('btn-clicked');void b.offsetWidth;b.classList.add('btn-clicked');if(navigator.vibrate)navigator.vibrate(30);setTimeout(function(){b.classList.remove('btn-clicked');},400);});});
 syncOfferButtons('باك شهرين - 450 درهم ⭐ الأكثر طلباً');
+var reviewsCounted=false;
+var reviewsObs=new IntersectionObserver(function(es){
+es.forEach(function(e){
+if(!e.isIntersecting||reviewsCounted)return;
+reviewsCounted=true;
+document.querySelectorAll('#reviewsStars span').forEach(function(s,i){setTimeout(function(){s.classList.add('on');},i*180);});
+var start=null;
+function step(ts){
+if(!start)start=ts;
+var p=Math.min((ts-start)/1600,1);
+document.getElementById('ratingNum').textContent=(4.9*p).toFixed(1);
+document.getElementById('clientsNum').textContent=Math.floor(1422*p);
+if(p<1)requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+});
+},{threshold:.4});
+reviewsObs.observe(document.querySelector('.reviews-badge'));
 function hidePreloader(){var p=document.getElementById('preloader');if(p){p.classList.add('hide');setTimeout(()=>p.style.display='none',600);}}
 document.addEventListener('DOMContentLoaded',function(){
 setTimeout(hidePreloader,1200);
