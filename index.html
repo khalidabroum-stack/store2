@@ -32,59 +32,48 @@ body{background:var(--cream);color:var(--dark);text-align:right;padding-bottom:7
 .delay-1{animation-delay:.1s}.delay-2{animation-delay:.25s}.delay-3{animation-delay:.4s}.delay-4{animation-delay:.55s}
 .meet-right{opacity:0;transform:translateX(120px);transition:all 1s}.meet-left{opacity:0;transform:translateX(-120px);transition:all 1s}
 .meet-right.active,.meet-left.active{opacity:1;transform:none}
-.reveal-left,.reveal-right,.reveal-up{opacity:0;transition:opacity .8s ease,transform .8s ease;will-change:opacity,transform}
+.reveal-left,.reveal-right,.reveal-up{opacity:0;transition:opacity .8s ease,transform .8s ease}
 .reveal-left{transform:translateX(-60px)}.reveal-right{transform:translateX(60px)}.reveal-up{transform:translateY(35px)}
 .reveal-left.active,.reveal-right.active,.reveal-up.active{opacity:1;transform:none}
-.reveal-zoom{opacity:0;transform:scale(.7);transform-origin:center;transition:opacity .7s ease,transform .7s ease;will-change:opacity,transform}
-.reveal-zoom.active{opacity:1;transform:scale(1)}
-.btn-text{display:inline-block;transform-origin:center}
-header{display:flex;justify-content:center;padding:12px 5%;background:#1E7A86;position:sticky;top:0;z-index:999;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header{display:flex;justify-content:center;padding:12px 5%;background:#1E7A86;position:sticky;top:0;z-index:999;color:#fff}
 header .logo{font-size:18px;letter-spacing:3px;font-weight:800}
 .certs-viewport{overflow:hidden;direction:ltr}
 .certs-track{display:flex;gap:14px;width:max-content;padding:6px 7px 16px;animation:certsMove 35s linear infinite}
 @keyframes certsMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.cert-card{width:55vw;max-width:230px;background:#fff;border-radius:18px;overflow:hidden;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.cert-card{width:55vw;max-width:230px;background:#fff;border-radius:18px;overflow:hidden;flex-shrink:0}
 .cert-card img{width:100%;display:block}
 .tiktok-section{background:#fff;padding:28px 0 18px;overflow:hidden}
-.tiktok-head{text-align:center;padding:0 16px}.tiktok-head h2{font-size:28px;font-weight:800;color:#1E7A86}
-.tiktok-scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px;direction:rtl;max-width:600px;margin:0 auto;scrollbar-width:none}
-.tiktok-scroll::-webkit-scrollbar{display:none}
-.tiktok-card{min-width:45%;width:45%;max-width:195px;aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden;cursor:pointer;scroll-snap-align:center;flex-shrink:0}
+.tiktok-head{text-align:center}.tiktok-head h2{font-size:28px;font-weight:800;color:#1E7A86}
+.tiktok-scroll{display:flex;gap:10px;overflow-x:auto;padding:16px;direction:rtl;max-width:600px;margin:0 auto;scrollbar-width:none}
+.tiktok-card{min-width:45%;width:45%;max-width:195px;aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden;flex-shrink:0}
 .tiktok-card video{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes marqueeMove{from{transform:none}to{transform:translateX(-50%)}}
 .btn{background:#1E7A86;color:#fff;padding:16px 32px;border:0;cursor:pointer;font-size:18px;font-weight:800;border-radius:10px;display:inline-block;text-align:center}
 .form-section{background:#F2F7F7;padding:0 16px 20px}
-.form-wrap{background:#fff;border-radius:16px;overflow:hidden;max-width:600px;margin:0 auto;box-shadow:0 8px 25px rgba(30,122,134,.1);text-align:center}
+.form-wrap{background:#fff;border-radius:16px;overflow:hidden;max-width:600px;margin:0 auto;text-align:center}
 .form-head{background:#1E7A86;color:#fff;padding:20px}.form-head .small{color:#E8B48F;font-size:15px;font-weight:700}.form-head .big{font-size:26px;font-weight:800}
-.form-body{background:#fff;padding:18px;margin:0;border:0}
+.form-body{background:#fff;padding:18px}
 .form-body input,.form-body select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;font-size:16px;border-radius:8px;font-family:'Cairo',sans-serif}
-.form-body .btn{width:100%;margin-top:6px}
 .advex-section{background:#1E7A86;padding:28px 0 0;color:#fff;text-align:center;overflow:hidden}
 .advex-title{font-size:48px;font-weight:800}
 .advex-desc{font-size:17px;line-height:1.9;margin:14px auto 0;max-width:560px;padding:0 16px}
 .advex-price{font-size:19px;font-weight:800;margin-top:14px}
-.advex-pack{max-width:520px;margin:16px auto 4px;padding:0 16px;overflow:hidden;border-radius:18px}
+.advex-pack{max-width:520px;margin:16px auto 4px;padding:0 16px}
 .advex-pack img{width:100%;border-radius:18px;display:block;animation:pulseImg 3s ease-in-out infinite}
-.advex-pack p{font-size:14px;font-weight:700;margin-top:10px}
 .one-line{display:block;font-size:15px;font-weight:800}
 .cinta-strip{background:#F2F7F7;padding:8px 0;margin-top:16px;overflow:hidden;direction:ltr}
 .cinta-track{display:flex;width:max-content;animation:marqueeMove 18s linear infinite}
-.cinta-item{display:flex;gap:14px;padding:0 14px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:1px;color:#1E7A86}
-.cinta-item .tri{color:#E8B48F;font-size:9px}
+.cinta-item{display:flex;gap:14px;padding:0 14px;white-space:nowrap;font-size:11px;font-weight:800;color:#1E7A86}
 .weeks-section{background:#fff;padding:40px 0 20px;overflow:hidden}
 .weeks-head{text-align:center;padding:0 16px}.weeks-head h2{font-size:32px;font-weight:800;color:#1E7A86}.weeks-head p{color:#777;margin:8px 0 18px}
-.weeks-scroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;scrollbar-width:none;direction:rtl;scroll-behavior:smooth}
-.weeks-scroll::-webkit-scrollbar{display:none}
-.week-card{min-width:85%;width:85%;max-width:340px;background:#fff;border-radius:16px;overflow:hidden;scroll-snap-align:start;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-.week-top{height:170px;position:relative;display:flex;align-items:flex-end;padding:14px}
-.week-card:nth-child(1) .week-top,.week-card:nth-child(3) .week-top{background:linear-gradient(135deg,#E8B48F,#F2C9A0)}
+.weeks-scroll{display:flex;gap:16px;overflow-x:auto;padding:6px 16px 22px;scrollbar-width:none;direction:rtl}
+.week-card{min-width:85%;width:85%;max-width:340px;background:#fff;border-radius:16px;overflow:hidden;flex-shrink:0;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.week-top{height:170px;position:relative;display:flex;align-items:flex-end;padding:14px;background:linear-gradient(135deg,#E8B48F,#F2C9A0)}
 .week-card:nth-child(2) .week-top,.week-card:nth-child(4) .week-top{background:#1E7A86}
 .week-num{font-size:72px;font-weight:800;color:#fff;line-height:1}
 .week-emoji{position:absolute;top:14px;left:14px;font-size:38px}
-.week-body{padding:18px 16px}.week-label{font-size:12px;letter-spacing:2px;font-weight:800;color:#888}
-.week-body h3{font-size:24px;font-weight:800;color:#1E7A86;margin:8px 0 10px}
+.week-body{padding:18px 16px}.week-body h3{font-size:24px;font-weight:800;color:#1E7A86;margin:8px 0}
 .week-body p{font-size:16px;line-height:1.8;color:#333}
-.week-link{margin-top:14px;padding-top:12px;border-top:1px solid #eee;color:#1E7A86;font-weight:800;display:flex;justify-content:space-between}
 footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:18px 0 8px}
 .footer-links button{background:none;border:0;color:#E6F2F3;font-family:'Cairo',sans-serif;font-weight:600;cursor:pointer;text-decoration:underline}
@@ -92,42 +81,32 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 .policy-box.active{display:block}
 .reviews-section{background:#fff;padding:40px 0 30px;overflow:hidden}
 .reviews-top{text-align:center;padding:0 20px}
-.reviews-badge{display:inline-block;background:#E6F2F3;border:1px solid #CDE3E5;border-radius:14px;padding:12px 28px;margin-bottom:18px}
-.stars-wrap{position:relative;display:inline-block;font-size:22px;letter-spacing:3px;line-height:1.2}
-.stars-bg{color:#D9E6E7}.stars-fill{position:absolute;top:0;right:0;overflow:hidden;white-space:nowrap;color:#E8B48F;width:0%}
+.reviews-badge{display:inline-block;background:#E6F2F3;border-radius:14px;padding:12px 28px;margin-bottom:18px}
 .reviews-title{font-size:38px;color:#1E7A86;font-weight:800}.reviews-sub{color:#777;margin:8px 0 24px}
 .reviews-viewport{overflow:hidden;direction:ltr}
 .reviews-track{display:flex;gap:14px;width:max-content;animation:marqueeMove 22s linear infinite;padding:0 10px}
 .review-card{width:280px;min-width:280px;background:#fff;border:1.5px solid #222;border-radius:14px;padding:14px;flex-shrink:0}
 .review-name{display:flex;gap:6px;font-size:18px;font-weight:700;direction:rtl;margin-bottom:8px}
 .verified{width:20px;height:20px;background:#1E9BF0;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
-.review-stars{color:#E8B48F;font-size:18px;letter-spacing:2px;margin-bottom:10px}
+.review-stars{color:#E8B48F;font-size:18px;margin-bottom:10px}
 .review-text{font-size:17px;line-height:1.6;direction:rtl;text-align:right}
-.faq-new{background:#F2F7F7;padding:0 0 40px;overflow:hidden}
-.faq-wave{line-height:0}.faq-wave svg{width:100%;height:60px;display:block}
-.faq-card{background:#fff;max-width:600px;margin:-6px 16px 0;border-radius:24px;padding:28px 18px 22px;box-shadow:0 8px 25px rgba(30,122,134,.10);text-align:center;position:relative}
-@media(min-width:640px){.faq-card{margin:-6px auto 0}}
-.faq-card:before{content:"";position:absolute;top:-10px;right:50%;transform:translateX(50%) rotate(45deg);width:22px;height:22px;background:#fff;border-radius:4px}
+.faq-new{background:#F2F7F7;padding:0 0 40px}
+.faq-card{background:#fff;max-width:600px;margin:0 16px;border-radius:24px;padding:28px 18px;box-shadow:0 8px 25px rgba(30,122,134,.10);text-align:center}
+@media(min-width:640px){.faq-card{margin:0 auto}}
 .faq-card h2{font-size:34px;font-weight:800;color:#1E7A86;margin-bottom:20px}
 .faq-item2{margin-bottom:12px;text-align:right}
-.faq-q2{width:100%;background:#1E7A86;border:0;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:'Cairo',sans-serif;text-align:right}
-.faq-num{font-size:30px;font-weight:800;color:#E8B48F;line-height:1;flex:none}
-.faq-q2 .q-text{flex:1;font-size:19px;font-weight:800;color:#fff;line-height:1.4}
-.faq-q2 .faq-icon{color:#fff;font-size:14px;transition:.3s;flex:none}
-.faq-item2.open .faq-icon{transform:rotate(180deg)}
-.faq-a2{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a2 p{padding:12px 16px 4px;line-height:1.9;color:#444;font-size:16px}
+.faq-q2{width:100%;background:#1E7A86;border:0;border-radius:14px;padding:14px 16px;display:flex;gap:12px;cursor:pointer;font-family:'Cairo',sans-serif;text-align:right}
+.faq-num{font-size:30px;font-weight:800;color:#E8B48F;line-height:1}
+.faq-q2 .q-text{flex:1;font-size:19px;font-weight:800;color:#fff}
+.faq-a2{max-height:0;overflow:hidden;transition:max-height .35s}
+.faq-a2 p{padding:12px 16px 4px;line-height:1.9;color:#444}
 .faq-item2.open .faq-a2{max-height:220px}
-.faq-bottom{margin-top:18px;font-weight:800;color:#1E7A86;font-size:16px;line-height:1.7}
-.guarantee-new{background:#E6F2F3;padding:30px 0 0;text-align:center;overflow:hidden}
-.guarantee-new-inner{max-width:520px;margin:0 auto;padding:0 18px 10px}
+.guarantee-new{background:#E6F2F3;padding:30px 18px;text-align:center}
 .guarantee-new h2{font-size:38px;color:#1E7A86;font-weight:800;margin-bottom:14px}
-.guarantee-new p{font-size:18px;line-height:1.7;color:#333;margin:0 auto 24px}
-.guarantee-btn{background:#1E7A86;color:#fff;border:0;width:100%;padding:18px;font-size:19px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif}
-.guarantee-wave svg{width:100%;height:70px;display:block}
+.guarantee-btn{background:#1E7A86;color:#fff;border:0;width:100%;max-width:520px;padding:18px;font-size:19px;font-weight:800;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif}
 .sticky-cta{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;z-index:100}
-.sticky-cta span{font-size:12px;color:#777;display:block}.sticky-cta .btn{background:#1E7A86;color:#fff;padding:12px 20px;font-size:15px}
-#helpBtn{position:fixed;bottom:78px;left:12px;z-index:101;background:#fff;color:#14555E;border:2px solid #1E7A86;padding:9px 14px;border-radius:999px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.18);cursor:pointer}
+.sticky-cta span{font-size:12px;color:#777;display:block}.sticky-cta .btn{padding:12px 20px;font-size:15px}
+#helpBtn{position:fixed;bottom:78px;left:12px;z-index:101;background:#fff;color:#14555E;border:2px solid #1E7A86;padding:9px 14px;border-radius:999px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;cursor:pointer}
 .popup-overlay{display:none;position:fixed;inset:0;background:#000;z-index:9999;justify-content:center;overflow:hidden}
 .popup-box{background:#fff;width:100%;max-width:440px;height:100dvh;margin:0 auto;display:flex;flex-direction:column}
 .popup-box img{flex:1;min-height:0;width:100%;object-fit:fill;display:block}
@@ -136,82 +115,48 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 .offers-img-wrap>img{width:100%;display:block}
 .offers-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 4px}
 .offer-btn{position:relative;background:#fff;border:4px solid transparent;border-radius:20px;cursor:pointer;padding:0;overflow:hidden}
-.offer-btn img{width:100%;display:block}.offer-btn.selected{border-color:#1E7A86;box-shadow:0 0 0 4px rgba(30,122,134,.35)}
+.offer-btn img{width:100%;display:block}.offer-btn.selected{border-color:#1E7A86}
 .offer-btn.selected::after{content:"✓";position:absolute;top:6px;right:6px;background:#1E7A86;color:#fff;width:30px;height:30px;border-radius:50%;font-weight:800;line-height:30px}
 .offers-selected{text-align:center;font-weight:800;margin-top:12px}
-@media(max-width:800px){.review-card{width:250px;min-width:250px}.advex-title{font-size:42px}.pre-logo{font-size:38px}}
 @keyframes winPop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
-@keyframes giftBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.02)}}
-@keyframes btnPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,180,143,.55)}50%{transform:scale(1.04);box-shadow:0 0 0 14px rgba(232,180,143,0)}}
-@keyframes timerShake{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-@keyframes fadeUpWin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes giftBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @keyframes shineMove{from{left:-80%}to{left:130%}}
-@keyframes hintMove{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
-.win-anim{animation:winPop .55s ease both}
-.timer-danger{display:inline-block;color:#D32F2F;font-weight:800;animation:timerShake .5s ease-in-out infinite}
-.win-step{opacity:0;animation:fadeUpWin .65s ease forwards}
-.win-d1{animation-delay:.15s}.win-d2{animation-delay:.35s}.win-d3{animation-delay:.55s}
-.win-name{color:#E8B48F}
-.win-btn-shine{position:relative;overflow:hidden}
-.win-btn-shine:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shineMove 1.8s ease-in-out infinite}
-#winPopup .popup-box{background:radial-gradient(circle at 50% 28%,#14A0B4 0%,#1E7A86 55%,#14555E 100%)}
-.win-card{position:relative;background:#fff;border-radius:26px;padding:18px 16px 20px;margin-top:16px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
-#winGift{position:relative;width:100%;max-width:330px;margin:0 auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;animation:giftBounce 1.4s ease-in-out infinite}
-#winGift.dragging{animation:none;cursor:grabbing}
+.win-card{position:relative;background:#fff;border-radius:26px;padding:18px 16px 20px;margin-top:16px}
+#winGift{width:100%;max-width:330px;margin:0 auto;cursor:pointer;animation:giftBounce 1.4s ease-in-out infinite}
 #winGift video{width:100%;display:block;border-radius:18px;pointer-events:none}
-#winHint{position:relative;font-size:19px;font-weight:800;color:#1E7A86;animation:hintMove .8s ease-in-out infinite;line-height:1.7;margin-top:10px}
-.win-timer-pill{display:inline-block;background:#FFF3E8;color:#D32F2F;font-weight:800;font-size:15px;padding:5px 16px 8px;border-radius:999px;margin-top:10px}
-#winBtn{display:none;width:100%;line-height:1.7;padding:13px 17px 17px;margin-top:16px;background:linear-gradient(135deg,#E8B48F,#D99A63);color:#14555E;font-size:20px;animation:btnPulse 1.2s ease-in-out infinite}
-.win-perks{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid #E6F2F3;font-size:12px;font-weight:800;color:#1E7A86}
-button,.btn{transition:background .15s,transform .15s,filter .15s}
-.btn-clicked{background:#14555E !important;color:#fff !important;transform:scale(.96) !important;filter:brightness(.9)}
-.offer-btn.btn-clicked{background:#E6F2F3 !important;border-color:#E8B48F !important}
-.footer-links button.btn-clicked{background:transparent !important;color:#E8B48F !important}
-#declineBtn.btn-clicked{background:#D32F2F !important;color:#fff !important}
-#leadPopup,#surveyPopup{background:rgba(10,40,45,.72);backdrop-filter:blur(6px);align-items:center;padding:14px;z-index:10001}
-.lead-box{background:#fff;width:100%;max-width:400px;border-radius:28px;padding:0;text-align:center;position:relative;animation:winPop .45s ease both;max-height:96dvh;overflow-y:auto;overflow-x:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.lead-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#D32F2F;color:#fff;font-size:26px;font-weight:800;cursor:pointer;line-height:1;z-index:5;box-shadow:0 6px 18px rgba(211,47,47,.5)}
-.lead-hero{position:relative;background:radial-gradient(circle at 50% 0%,#14A0B4 0%,#1E7A86 55%,#14555E 100%);padding:12px 18px 0;color:#fff;overflow:hidden}
-.lead-hero:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(232,180,143,.22);top:-150px;right:-80px}
-.lead-hero:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.10);bottom:-120px;left:-60px}
-.lead-brand{position:relative;letter-spacing:5px;font-size:12px;font-weight:800;color:#E8B48F;z-index:1}
-.lead-hero h2{position:relative;font-size:23px;font-weight:800;line-height:1.45;margin:6px 0 2px;z-index:1;color:#fff}
-.lead-hero p{position:relative;color:#FFFFFF !important;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.25);font-size:14px;line-height:1.7;z-index:1}
-.lead-img-wrap{position:relative;z-index:1;margin:14px auto 0;width:38%;max-width:125px}
-.lead-img-wrap img{width:100%;height:auto;object-fit:contain;display:block;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.30)}
-.lead-badge{position:absolute;top:6px;right:-18px;background:#D32F2F;color:#fff;font-weight:800;font-size:16px;line-height:1.15;width:54px;height:54px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 8px 20px rgba(211,47,47,.45);z-index:2;animation:giftBounce 1.6s ease-in-out infinite}
-.lead-badge-price{right:auto;left:-18px;transform:rotate(12deg);background:#E8B48F;color:#14555E}
-.lead-badge-price s{font-size:11px;color:#8a6a4d}
-.lead-badge-price span{font-size:15px}
+#winHint{font-size:19px;font-weight:800;color:#1E7A86;margin-top:10px}
+.win-timer-pill{display:inline-block;background:#FFF3E8;color:#D32F2F;font-weight:800;padding:5px 16px;border-radius:999px;margin-top:10px}
+#winBtn{display:none;width:100%;padding:15px;margin-top:16px;background:linear-gradient(135deg,#E8B48F,#D99A63);color:#14555E;font-size:20px;font-weight:800;border:0;border-radius:14px;font-family:'Cairo',sans-serif;cursor:pointer}
+.win-perks{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;font-weight:800;color:#1E7A86}
+#leadPopup,#surveyPopup{background:rgba(10,40,45,.72);align-items:center;padding:14px;z-index:10001}
+.lead-box{background:#fff;width:100%;max-width:400px;border-radius:28px;text-align:center;position:relative;animation:winPop .45s ease both;max-height:96dvh;overflow-y:auto}
+.lead-close{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#D32F2F;color:#fff;font-size:26px;font-weight:800;cursor:pointer;z-index:5}
+.lead-hero{position:relative;background:radial-gradient(circle at 50% 0%,#14A0B4,#1E7A86 55%,#14555E);padding:12px 18px 0;color:#fff;overflow:hidden}
+.lead-brand{letter-spacing:5px;font-size:12px;font-weight:800;color:#E8B48F}
+.lead-hero h2{font-size:23px;font-weight:800;line-height:1.45;margin:6px 0 2px;color:#fff}
+.lead-hero p{color:#fff;font-weight:700;font-size:14px;line-height:1.7}
+.lead-img-wrap{position:relative;margin:14px auto 0;width:38%;max-width:125px}
+.lead-img-wrap img{width:100%;display:block;border-radius:16px}
+.lead-badge{position:absolute;top:6px;right:-18px;background:#D32F2F;color:#fff;font-weight:800;font-size:16px;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);z-index:2;animation:giftBounce 1.6s ease-in-out infinite}
 .lead-body{padding:11px 18px 10px}
-.lead-price-card{display:none}
-.lead-delivery{background:#E6F2F3;color:#14555E !important;font-weight:800;font-size:13px;line-height:1.7;border-radius:12px;padding:7px 10px;margin-bottom:7px}
-.lead-timer-wrap{margin:0 0 7px}
+.lead-delivery{background:#E6F2F3;color:#14555E;font-weight:800;font-size:13px;border-radius:12px;padding:7px 10px;margin-bottom:7px}
 .lead-timer{display:inline-block;background:#FFF3E8;color:#D32F2F;font-weight:800;font-size:15px;padding:4px 16px 6px;border-radius:999px}
-.lead-progress{display:none}
-.lead-box p{color:#555;line-height:1.65;font-size:13px}
-#leadFormBox>p:not(.lead-delivery){display:none}
 .lead-input{position:relative;margin:5px 0}
-.lead-input span{position:absolute;top:50%;right:14px;transform:translateY(-50%);font-size:17px}
-.lead-box input{width:100%;padding:11px 44px 11px 14px;border:1.5px solid #DCE9EA;background:#FAFCFC;font-size:16px;border-radius:14px;font-family:'Cairo',sans-serif;text-align:right;outline:none;transition:border .2s,box-shadow .2s}
-.lead-box input:focus{border-color:#1E7A86;box-shadow:0 0 0 4px rgba(30,122,134,.14);background:#fff}
-#leadBtn,.survey-send{position:relative;overflow:hidden;width:100%;background:linear-gradient(135deg,#E8B48F,#D99A63);color:#14555E;border:0;padding:13px;font-size:18px;font-weight:800;border-radius:16px;cursor:pointer;font-family:'Cairo',sans-serif;margin-top:6px;box-shadow:0 12px 26px rgba(217,154,99,.45);animation:btnPulse 1.6s ease-in-out infinite}
-#leadBtn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shineMove 1.8s ease-in-out infinite}
-.lead-trust{display:none}
+.lead-input span{position:absolute;top:50%;right:14px;transform:translateY(-50%)}
+.lead-box input{width:100%;padding:11px 44px 11px 14px;border:1.5px solid #DCE9EA;font-size:16px;border-radius:14px;font-family:'Cairo',sans-serif;text-align:right;outline:none}
+#leadBtn,.survey-send{width:100%;background:linear-gradient(135deg,#E8B48F,#D99A63);color:#14555E;border:0;padding:13px;font-size:18px;font-weight:800;border-radius:16px;cursor:pointer;font-family:'Cairo',sans-serif;margin-top:6px;animation:btnPulse 1.6s ease-in-out infinite}
 .lead-no{display:block;width:100%;background:#fff;border:2px solid #DCE9EA;color:#777;font-size:16px;font-weight:800;padding:11px;border-radius:14px;margin-top:8px;cursor:pointer;font-family:'Cairo',sans-serif}
 .survey-reason{width:100%;background:#F2F7F7;border:2px solid #CDE3E5;color:#14555E;padding:14px;font-size:17px;font-weight:800;border-radius:12px;cursor:pointer;font-family:'Cairo',sans-serif;margin:5px 0;text-align:right}
 #surveyPopup .lead-box{padding:28px 20px 20px}
-#surveyPopup .lead-close{background:#D32F2F}
-#surveyPopup h2{font-size:26px;font-weight:800;color:#1E7A86;line-height:1.5;margin:6px 0}
+#surveyPopup h2{font-size:26px;font-weight:800;color:#1E7A86;line-height:1.5}
 #surveyText{white-space:pre-line;text-align:right;font-size:15px;line-height:1.8;color:#333;background:#F2F7F7;border-radius:14px;padding:12px 14px;margin:10px 0}
-#survey-msg{width:100%;padding:13px;border:1.5px solid #DCE9EA;background:#FAFCFC;font-size:16px;border-radius:14px;font-family:'Cairo',sans-serif;text-align:right;outline:none;margin-top:10px;resize:none}
+#survey-msg{width:100%;padding:13px;border:1.5px solid #DCE9EA;font-size:16px;border-radius:14px;font-family:'Cairo',sans-serif;text-align:right;margin-top:10px}
 #upsellBanner{display:none;background:#14555E;color:#fff;text-align:center;font-weight:800;font-size:16px;line-height:1.7;padding:12px 14px}
-#leadDoneBox{padding:6px 2px 2px}
-.win-img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #E8B48F;display:block;margin:4px auto 10px;box-shadow:0 12px 28px rgba(0,0,0,.18);animation:giftBounce 1.6s ease-in-out infinite}
-#leadDoneBox h2{font-size:30px;font-weight:800;color:#14555E;line-height:1.4}
+.win-img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #E8B48F;display:block;margin:4px auto 10px;animation:giftBounce 1.6s ease-in-out infinite}
+#leadDoneBox h2{font-size:30px;font-weight:800;color:#14555E}
 .win-sub{color:#666;font-size:15px;font-weight:700;margin:4px 0 14px}
 .win-price{display:flex;align-items:center;justify-content:center;gap:12px;background:#FFF3E8;border:1.5px dashed #E8B48F;border-radius:16px;padding:10px 14px;margin-bottom:14px;font-weight:800}
-.win-price s{color:#999;font-size:18px}
 .win-price .new{color:#D32F2F;font-size:30px}
 .win-timer-line{color:#888;font-size:13px;font-weight:700;margin-top:10px}
 .win-timer{color:#D32F2F;font-weight:800}
@@ -220,177 +165,409 @@ button,.btn{transition:background .15s,transform .15s,filter .15s}
 <body>
 <div id="preloader"><div class="pre-logo">CALMIDA</div><div class="pre-sub">راحة المفاصل</div><div class="pre-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div></div>
 <header><div class="logo">CALMIDA</div></header>
-<section class="advex-section"><h2 class="advex-title anim-right delay-1">راحة المفاصل</h2><p class="advex-desc anim-left delay-2">طلوع الدروج، تمشية فالحومة... الحركة جزء من نهارك.<br><span class="one-line">زيت 30 Arthroflex + كبسولة لدعم راحة مفاصل</span>جوج في واحد: الزيت من برا، والكبسولات من الداخل.</p><p class="advex-price anim-up delay-3">ابتداءً من 299 د.م. - الدفع عند الاستلام</p><div class="advex-pack anim-zoom delay-4"><img src="farhana.webp" alt=""><p>باك واحد - مكمل الام مفاصل + زيت المفاصل</p></div><div class="cinta-strip"><div class="cinta-track"><div class="cinta-item"><span>توصيل فابور</span><span class="tri">▶</span><span>ضمان 30 يوم</span><span class="tri">▶</span><span>الدفع عند الاستلام</span><span class="tri">▶</span></div><div class="cinta-item"><span>توصيل فابور</span><span class="tri">▶</span><span>ضمان 30 يوم</span><span class="tri">▶</span><span>الدفع عند الاستلام</span><span class="tri">▶</span></div></div></div></section>
-<section class="offers-img-section"><h2 class="reveal-up" style="text-align:center;font-size:32px;font-weight:800;color:#1E7A86;margin-bottom:14px">اختر العرض لي ناسبك</h2><div class="offers-img-wrap" id="offersImg"><img src="offers-top.webp" alt=""><div class="offers-grid"><button type="button" class="offer-btn" data-pack="باك شهرين - 450 درهم ⭐ الأكثر طلباً"><img src="offer-2mois.webp" alt=""></button><button type="button" class="offer-btn" data-pack="باك شهر واحد - 299 درهم"><img src="offer-1mois.webp" alt=""></button></div><img src="offers-middle.webp" alt=""><div class="offers-grid"><button type="button" class="offer-btn" data-pack="مكمل الام مفاصل - 249 درهم"><img src="offer-caps.webp" alt=""></button><button type="button" class="offer-btn" data-pack="زيت المفاصل - 249 درهم"><img src="offer-oil.webp" alt=""></button></div><img src="offers-bottom.webp" alt=""></div><p class="offers-selected">العرض المختار: <span id="offersSelectedText">باك شهرين - 450 درهم ⭐ الأكثر طلباً</span></p></section>
-<section class="form-section" style="padding-top:20px"><div class="form-wrap reveal-up"><div class="form-head"><div class="small">الدفع عند الاستلام</div><div class="big">اطلب Joint Comfort</div></div><form id="commande" class="form-body" onsubmit="sendOrder(event)" novalidate><input id="f-name" placeholder="الاسم الكامل *"><input id="f-phone" placeholder="الهاتف *" inputmode="tel"><select id="f-pack"><option value="" disabled selected>اختر الباك لي ناسبك</option><option>باك شهر واحد - 299 درهم</option><option>باك شهرين - 450 درهم ⭐ الأكثر طلباً</option><option>زيت المفاصل - 249 درهم</option><option>مكمل الام مفاصل - 249 درهم</option></select><p id="formError" style="display:none;color:#D32F2F;font-weight:700;text-align:center"></p><button class="btn" style="width:100%" type="submit">اطلب الآن - الدفع عند الاستلام</button></form></div></section>
-<section class="tiktok-section" id="tiktokSection"><div class="tiktok-head reveal-up"><h2>شوف بعينيك كيفاش كيستعملوه</h2></div><div class="tiktok-scroll"><div class="tiktok-card meet-right" onclick="toggleVideo(this)"><video src="video5.mp4" autoplay muted loop playsinline></video></div><div class="tiktok-card meet-left" onclick="toggleVideo(this)"><video src="video1.mp4" autoplay muted loop playsinline></video></div><div class="tiktok-card meet-right" onclick="toggleVideo(this)"><video src="video2.mp4" autoplay muted loop playsinline></video></div></div></section>
-<section style="background:#fff;padding:20px 16px;text-align:center"><img src="9abl.webp" style="width:100%;max-width:520px;border-radius:16px;display:block;margin:0 auto" alt=""><button class="btn" style="width:100%;max-width:520px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن - الدفع عند الاستلام</button></section>
-<section id="problemsSection" style="background:#F2F7F7;padding:40px 16px 30px;text-align:center"><h2 class="reveal-right" style="font-size:32px;font-weight:800">هل تزعجك هذه المشاكل في حياتك اليومية؟</h2><p style="font-weight:700;margin:10px 0 22px">آلام المفاصل تعيق حركتك. من ماذا تعاني؟</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto"><div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m1.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">ألم عند صعود ونزول السلالم</p></div><div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m2.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">تصلب الصباح وصعوبة الوقوف</p></div><div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m3.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">صعوبة السجود والصلاة</p></div><div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m4.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">طقطقة واحتكاك في المفاصل</p></div></div><div style="max-width:600px;margin:28px auto 0"><h3 style="font-size:22px;font-weight:800">مجموعة كالميدا المتكاملة لراحة المفاصل</h3><img src="calmida-pack.webp" style="width:100%;max-width:420px;border-radius:16px;display:block;margin:14px auto 0" alt="باك كالميدا زيت + كبسولات"><button class="btn" style="margin-top:16px;width:100%" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">شوف الحل - اطلب الآن</button></div></section>
-<div style="background:#fff;padding:16px 5%;display:flex;justify-content:space-between;text-align:center;font-weight:700"><div>توصيل مجاني<br><span style="font-weight:400;color:#777">داخل المغرب</span></div><div>مدة التوصيل<br><span style="font-weight:400;color:#777">2-3 أيام</span></div><div>طريقة الدفع<br><span style="font-weight:400;color:#777">عند الاستلام</span></div></div>
-<section style="background:#F2F7F7;padding:40px 16px;text-align:center"><h2 style="font-size:32px;font-weight:800">مكونات طبيعية 100%</h2><p style="color:#777;margin:8px 0 22px">مكمل وزيت طبيعي لدعم الحركة</p><img src="jomaji2.jpg" style="width:100%;max-width:600px;border-radius:16px;margin-bottom:16px" alt=""><img src="jomaji1.jpg" style="width:100%;max-width:600px;border-radius:16px" alt=""><button class="btn" style="width:100%;max-width:600px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن</button></section>
-<section class="weeks-section"><div class="weeks-head reveal-up"><h2>شنو غادي تحس من السيمانة الأولى؟</h2><p>رحلتك مع كالميدا، سيمانة بسيمانة 👈</p></div><div class="weeks-scroll" id="weeksScroll"><div class="week-card"><div class="week-top"><span class="week-num">01</span><span class="week-emoji">🌿</span></div><div class="week-body"><div class="week-label">الأسبوع 1</div><h3>أول راحة</h3><p>راحة خفيفة فالبلاصة اللي كتضرك، والحريق كيخفاف.</p><div class="week-link"><span>بدا الرحلة</span><span>◀</span></div></div></div><div class="week-card"><div class="week-top"><span class="week-num">02</span><span class="week-emoji">🚶</span></div><div class="week-body"><div class="week-label">الأسبوع 2</div><h3>كتولي تمشى مرتاح</h3><p>كتفيق بلا تصلب، وكتطلع الدروج بثقة كتر.</p><div class="week-link"><span>كمل الرحلة</span><span>◀</span></div></div></div><div class="week-card"><div class="week-top"><span class="week-num">03</span><span class="week-emoji">💪</span></div><div class="week-body"><div class="week-label">الأسبوع 3</div><h3>إيقاع يومي ثابت</h3><p>التعب كيخفاف وكتصلي مرتاح.</p><div class="week-link"><span>قربتي توصل</span><span>◀</span></div></div></div><div class="week-card"><div class="week-top"><span class="week-num">04</span><span class="week-emoji">✨</span></div><div class="week-body"><div class="week-label">الأسبوع 4</div><h3>رجعات حركتك الطبيعية</h3><p>المفاصل ولات خفيفة والطقطقة نقصات.</p><div class="week-link"><span>اطلب الآن</span><span>◀</span></div></div></div></div><div style="text-align:center;padding:0 16px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div></section>
-<section class="reviews-section"><div class="reviews-top"><div class="reviews-badge" id="reviewsBadge"><div class="stars-wrap"><div class="stars-bg">★★★★★</div><div class="stars-fill" id="starsFill">★★★★★</div></div><p><b><span id="ratingNum">0.0</span> / 5</b> من أكثر من <span id="clientsNum">0</span> زبون</p></div><h2 class="reviews-title">شنو قالو علينا زبنائنا</h2><p class="reviews-sub">آراء حقيقية من ناس جربو CALMIDA</p></div><div class="reviews-viewport"><div class="reviews-track"><div class="review-card"><div class="review-name">فاطمة - الدار البيضاء <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">من بعد أسبوعين حسيت براحة كبيرة فركابي.</p></div><div class="review-card"><div class="review-name">أحمد - الرباط <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">وصلني فـ 2 أيام، الدفع عند الاستلام ريحني.</p></div><div class="review-card"><div class="review-name">خديجة - فاس <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الواليدة ولات كتمشي وتطلع الدروج بلا عكاز.</p></div><div class="review-card"><div class="review-name">يوسف - مراكش <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">جربت بزاف، هادا هو اللي نفعني.</p></div><div class="review-card"><div class="review-name">مريم - طنجة <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">ملي جربتو عرفت بلي يستاهل.</p></div><div class="review-card"><div class="review-name">عبد الله - أكادير <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الكبسولات والزيت عطاوني نتيجة مزيانة.</p></div></div></div></section>
-<section class="faq-new"><div class="faq-wave"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,10 C1100,60 700,60 360,25 C200,8 80,5 0,20 Z" fill="#1E7A86"/></svg></div><div class="faq-card reveal-up"><h2>أسئلة كتطرح بزاف</h2><div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">1</span><span class="q-text">واش خاصني نخلّص مسبقاً؟</span><span class="faq-icon">▼</span></button><div class="faq-a2"><p>لا، الخلّاص كيكون عند استلام الطلب، ما تخلص حتى تشوف المنتج.</p></div></div><div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">2</span><span class="q-text">وقتاش كيوصل طلبي؟</span><span class="faq-icon">▼</span></button><div class="faq-a2"><p>التوصيل مجاني داخل المغرب، والمدة التقديرية 2 حتى 3 أيام.</p></div></div><div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">3</span><span class="q-text">شحال من كبسولة فالعبوة؟</span><span class="faq-icon">▼</span></button><div class="faq-a2"><p>كل عبوة ديال CALMIDA Joint Comfort فيها 30 كبسولة.</p></div></div><div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">4</span><span class="q-text">كيفاش نستعملهم؟</span><span class="faq-icon">▼</span></button><div class="faq-a2"><p>كبسولة وحدة فالنهار مع الماء. الزيت دهنو على البلاصة اللي كتضرك ودلك بشوية حتى يتشرب.</p></div></div><p class="faq-bottom">طلب دابا والتوصيل حتى لدارك<br>والدفع عند الاستلام</p></div></section>
-<section style="background:#F2F7F7;padding:30px 0 24px;text-align:center;overflow:hidden"><h2 class="reveal-up" style="font-size:28px;font-weight:800;color:#1E7A86">شهادات وضمانات الجودة</h2><p style="color:#777;margin:8px 0 18px">منتج موثوق ومرخص، بمعايير جودة عالمية</p><div class="certs-viewport"><div class="certs-track"><div class="cert-card"><img src="onssa.webp" alt="ONSSA"></div><div class="cert-card"><img src="iso.webp" alt="ISO"></div><div class="cert-card"><img src="gmp.webp" alt="GMP"></div><div class="cert-card"><img src="natural.webp" alt="Naturel"></div><div class="cert-card"><img src="halal.webp" alt="Halal"></div><div class="cert-card"><img src="onssa.webp" alt="ONSSA"></div><div class="cert-card"><img src="iso.webp" alt="ISO"></div><div class="cert-card"><img src="gmp.webp" alt="GMP"></div><div class="cert-card"><img src="natural.webp" alt="Naturel"></div><div class="cert-card"><img src="halal.webp" alt="Halal"></div></div></div></section>
-<section class="guarantee-new"><div class="guarantee-new-inner"><div style="font-size:40px">♡</div><h2>جرّبو بلا مخاطرة<br>ضمان 30 يوم</h2><p>إلا ما حسيتيش بالفرق، تواصل معانا فـ 30 يوم ونرجعو ليك فلوسك.</p><button class="guarantee-btn" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن - الدفع عند الاستلام</button></div><div class="guarantee-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,0 C240,70 480,70 720,35 C960,0 1200,0 1440,35 L1440,70 L0,70 Z" fill="#1E7A86"/></svg></div></section>
-<footer><div style="color:#E8B48F;letter-spacing:3px;font-weight:800">CALMIDA</div><h2 style="font-size:38px;margin:10px 0">راحة المفاصل</h2><p>توصيل مجاني • الدفع عند الاستلام</p><br><button class="guarantee-btn" style="max-width:400px;background:#fff;color:#1E7A86" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن</button><div class="footer-links"><button onclick="showPolicy('privacy')">الخصوصية</button><button onclick="showPolicy('terms')">شروط الخدمة</button><button onclick="showPolicy('shipping')">التوصيل</button><button onclick="showPolicy('returns')">الاسترجاع</button></div><div id="policy-privacy" class="policy-box"><h3>الخصوصية</h3><p>معلوماتك غير لتوصيل الطلب.</p></div><div id="policy-terms" class="policy-box"><h3>شروط الخدمة</h3><p>الدفع عند الاستلام.</p></div><div id="policy-shipping" class="policy-box"><h3>التوصيل</h3><p>مجاني، 2-3 أيام.</p></div><div id="policy-returns" class="policy-box"><h3>الاسترجاع</h3><p>ضمان 30 يوم.</p></div><p style="margin-top:20px;font-size:13px;color:#aaa">© 2026 كالميدا</p></footer>
+
+<section class="advex-section">
+<h2 class="advex-title anim-right delay-1">راحة المفاصل</h2>
+<p class="advex-desc anim-left delay-2">طلوع الدروج، تمشية فالحومة... الحركة جزء من نهارك.<br><span class="one-line">زيت 30 Arthroflex + كبسولة لدعم راحة مفاصل</span>جوج في واحد: الزيت من برا، والكبسولات من الداخل.</p>
+<p class="advex-price anim-up delay-3">ابتداءً من 299 د.م. - الدفع عند الاستلام</p>
+<div class="advex-pack anim-zoom delay-4"><img src="farhana.webp" alt=""><p>باك واحد - مكمل الام مفاصل + زيت المفاصل</p></div>
+<div class="cinta-strip"><div class="cinta-track"><div class="cinta-item"><span>توصيل فابور</span><span>▶</span><span>ضمان 30 يوم</span><span>▶</span><span>الدفع عند الاستلام</span><span>▶</span></div><div class="cinta-item"><span>توصيل فابور</span><span>▶</span><span>ضمان 30 يوم</span><span>▶</span><span>الدفع عند الاستلام</span><span>▶</span></div></div></div>
+</section>
+
+<section class="offers-img-section">
+<h2 class="reveal-up" style="text-align:center;font-size:32px;font-weight:800;color:#1E7A86;margin-bottom:14px">اختر العرض لي ناسبك</h2>
+<div class="offers-img-wrap"><img src="offers-top.webp" alt="">
+<div class="offers-grid">
+<button type="button" class="offer-btn" data-pack="باك شهرين - 450 درهم ⭐ الأكثر طلباً"><img src="offer-2mois.webp" alt=""></button>
+<button type="button" class="offer-btn" data-pack="باك شهر واحد - 299 درهم"><img src="offer-1mois.webp" alt=""></button>
+</div><img src="offers-middle.webp" alt="">
+<div class="offers-grid">
+<button type="button" class="offer-btn" data-pack="مكمل الام مفاصل - 249 درهم"><img src="offer-caps.webp" alt=""></button>
+<button type="button" class="offer-btn" data-pack="زيت المفاصل - 249 درهم"><img src="offer-oil.webp" alt=""></button>
+</div><img src="offers-bottom.webp" alt=""></div>
+<p class="offers-selected">العرض المختار: <span id="offersSelectedText">باك شهرين - 450 درهم ⭐ الأكثر طلباً</span></p>
+</section>
+
+<section class="form-section" style="padding-top:20px">
+<div class="form-wrap reveal-up">
+<div class="form-head"><div class="small">الدفع عند الاستلام</div><div class="big">اطلب Joint Comfort</div></div>
+<form id="commande" class="form-body" onsubmit="sendOrder(event)" novalidate>
+<input id="f-name" placeholder="الاسم الكامل *">
+<input id="f-phone" placeholder="الهاتف *" inputmode="tel">
+<select id="f-pack">
+<option value="" disabled>اختر الباك لي ناسبك</option>
+<option>باك شهر واحد - 299 درهم</option>
+<option selected>باك شهرين - 450 درهم ⭐ الأكثر طلباً</option>
+<option>زيت المفاصل - 249 درهم</option>
+<option>مكمل الام مفاصل - 249 درهم</option>
+</select>
+<p id="formError" style="display:none;color:#D32F2F;font-weight:700;text-align:center"></p>
+<button class="btn" style="width:100%" type="submit">اطلب الآن - الدفع عند الاستلام</button>
+</form></div>
+</section>
+
+<section class="tiktok-section">
+<div class="tiktok-head reveal-up"><h2>شوف بعينيك كيفاش كيستعملوه</h2></div>
+<div class="tiktok-scroll">
+<div class="tiktok-card meet-right" onclick="toggleVideo(this)"><video src="video5.mp4" autoplay muted loop playsinline></video></div>
+<div class="tiktok-card meet-left" onclick="toggleVideo(this)"><video src="video1.mp4" autoplay muted loop playsinline></video></div>
+<div class="tiktok-card meet-right" onclick="toggleVideo(this)"><video src="video2.mp4" autoplay muted loop playsinline></video></div>
+</div>
+</section>
+
+<section style="background:#fff;padding:20px 16px;text-align:center">
+<img src="9abl.webp" style="width:100%;max-width:520px;border-radius:16px;display:block;margin:0 auto" alt="">
+<button class="btn" style="width:100%;max-width:520px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن - الدفع عند الاستلام</button>
+</section>
+
+<section id="problemsSection" style="background:#F2F7F7;padding:40px 16px 30px;text-align:center">
+<h2 class="reveal-right" style="font-size:32px;font-weight:800">هل تزعجك هذه المشاكل في حياتك اليومية؟</h2>
+<p style="font-weight:700;margin:10px 0 22px">آلام المفاصل تعيق حركتك. من ماذا تعاني؟</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto">
+<div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m1.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">ألم عند صعود ونزول السلالم</p></div>
+<div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m2.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">تصلب الصباح وصعوبة الوقوف</p></div>
+<div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m3.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">صعوبة السجود والصلاة</p></div>
+<div style="background:#fff;border-radius:14px;overflow:hidden"><img src="m4.jpg" style="width:100%;height:150px;object-fit:cover" alt=""><p style="padding:12px;font-weight:800">طقطقة واحتكاك في المفاصل</p></div>
+</div>
+<div style="max-width:600px;margin:28px auto 0">
+<h3 style="font-size:22px;font-weight:800">مجموعة كالميدا المتكاملة لراحة المفاصل</h3>
+<img src="calmida-pack.webp" style="width:100%;max-width:420px;border-radius:16px;display:block;margin:14px auto 0" alt="">
+<button class="btn" style="margin-top:16px;width:100%" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">شوف الحل - اطلب الآن</button>
+</div>
+</section>
+
+<div style="background:#fff;padding:16px 5%;display:flex;justify-content:space-between;text-align:center;font-weight:700">
+<div>توصيل مجاني<br><span style="font-weight:400;color:#777">داخل المغرب</span></div>
+<div>مدة التوصيل<br><span style="font-weight:400;color:#777">2-3 أيام</span></div>
+<div>طريقة الدفع<br><span style="font-weight:400;color:#777">عند الاستلام</span></div>
+</div>
+
+<section style="background:#F2F7F7;padding:40px 16px;text-align:center">
+<h2 style="font-size:32px;font-weight:800">مكونات طبيعية 100%</h2>
+<p style="color:#777;margin:8px 0 22px">مكمل وزيت طبيعي لدعم الحركة</p>
+<img src="jomaji2.jpg" style="width:100%;max-width:600px;border-radius:16px;margin-bottom:16px" alt="">
+<img src="jomaji1.jpg" style="width:100%;max-width:600px;border-radius:16px" alt="">
+<button class="btn" style="width:100%;max-width:600px;margin-top:16px" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن</button>
+</section>
+
+<section class="weeks-section">
+<div class="weeks-head reveal-up"><h2>شنو غادي تحس من السيمانة الأولى؟</h2><p>رحلتك مع كالميدا، سيمانة بسيمانة 👈</p></div>
+<div class="weeks-scroll">
+<div class="week-card"><div class="week-top"><span class="week-num">01</span><span class="week-emoji">🌿</span></div><div class="week-body"><h3>أول راحة</h3><p>راحة خفيفة فالبلاصة اللي كتضرك، والحريق كيخفاف.</p></div></div>
+<div class="week-card"><div class="week-top"><span class="week-num">02</span><span class="week-emoji">🚶</span></div><div class="week-body"><h3>كتولي تمشى مرتاح</h3><p>كتفيق بلا تصلب، وكتطلع الدروج بثقة كتر.</p></div></div>
+<div class="week-card"><div class="week-top"><span class="week-num">03</span><span class="week-emoji">💪</span></div><div class="week-body"><h3>إيقاع يومي ثابت</h3><p>التعب كيخفاف وكتصلي مرتاح.</p></div></div>
+<div class="week-card"><div class="week-top"><span class="week-num">04</span><span class="week-emoji">✨</span></div><div class="week-body"><h3>رجعات حركتك الطبيعية</h3><p>المفاصل ولات خفيفة والطقطقة نقصات.</p></div></div>
+</div>
+<div style="text-align:center;padding:0 16px"><button class="btn" style="width:100%;max-width:600px" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">بدا الرحلة ديالك - اطلب الآن</button></div>
+</section>
+
+<section class="reviews-section">
+<div class="reviews-top">
+<div class="reviews-badge"><p>★★★★★<br><b>4.8 / 5</b> من أكثر من 1500 زبون</p></div>
+<h2 class="reviews-title">شنو قالو علينا زبنائنا</h2>
+<p class="reviews-sub">آراء حقيقية من ناس جربو CALMIDA</p>
+</div>
+<div class="reviews-viewport"><div class="reviews-track">
+<div class="review-card"><div class="review-name">فاطمة - الدار البيضاء <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">من بعد أسبوعين حسيت براحة كبيرة فركابي.</p></div>
+<div class="review-card"><div class="review-name">أحمد - الرباط <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">وصلني فـ 2 أيام، الدفع عند الاستلام ريحني.</p></div>
+<div class="review-card"><div class="review-name">خديجة - فاس <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الواليدة ولات كتمشي وتطلع الدروج بلا عكاز.</p></div>
+<div class="review-card"><div class="review-name">يوسف - مراكش <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">جربت بزاف، هادا هو اللي نفعني.</p></div>
+<div class="review-card"><div class="review-name">مريم - طنجة <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">ملي جربتو عرفت بلي يستاهل.</p></div>
+<div class="review-card"><div class="review-name">عبد الله - أكادير <span class="verified">✓</span></div><div class="review-stars">★★★★★</div><p class="review-text">الكبسولات والزيت عطاوني نتيجة مزيانة.</p></div>
+</div></div>
+</section>
+
+<section class="faq-new"><div class="faq-card reveal-up">
+<h2>أسئلة كتطرح بزاف</h2>
+<div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">1</span><span class="q-text">واش خاصني نخلّص مسبقاً؟</span></button><div class="faq-a2"><p>لا، الخلّاص كيكون عند استلام الطلب.</p></div></div>
+<div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">2</span><span class="q-text">وقتاش كيوصل طلبي؟</span></button><div class="faq-a2"><p>التوصيل مجاني داخل المغرب، 2 حتى 3 أيام.</p></div></div>
+<div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">3</span><span class="q-text">شحال من كبسولة فالعبوة؟</span></button><div class="faq-a2"><p>كل عبوة فيها 30 كبسولة.</p></div></div>
+<div class="faq-item2"><button class="faq-q2" onclick="toggleFaq2(this)"><span class="faq-num">4</span><span class="q-text">كيفاش نستعملهم؟</span></button><div class="faq-a2"><p>كبسولة وحدة فالنهار مع الماء، والزيت دهنو ودلك بشوية.</p></div></div>
+</div></section>
+
+<section style="background:#F2F7F7;padding:30px 0 24px;text-align:center;overflow:hidden">
+<h2 class="reveal-up" style="font-size:28px;font-weight:800;color:#1E7A86">شهادات وضمانات الجودة</h2>
+<p style="color:#777;margin:8px 0 18px">منتج موثوق ومرخص</p>
+<div class="certs-viewport"><div class="certs-track">
+<div class="cert-card"><img src="onssa.webp" alt=""></div><div class="cert-card"><img src="iso.webp" alt=""></div><div class="cert-card"><img src="gmp.webp" alt=""></div><div class="cert-card"><img src="natural.webp" alt=""></div><div class="cert-card"><img src="halal.webp" alt=""></div>
+<div class="cert-card"><img src="onssa.webp" alt=""></div><div class="cert-card"><img src="iso.webp" alt=""></div><div class="cert-card"><img src="gmp.webp" alt=""></div><div class="cert-card"><img src="natural.webp" alt=""></div><div class="cert-card"><img src="halal.webp" alt=""></div>
+</div></div>
+</section>
+
+<section class="guarantee-new">
+<div style="font-size:40px">♡</div>
+<h2>جرّبو بلا مخاطرة<br>ضمان 30 يوم</h2>
+<p>إلا ما حسيتيش بالفرق، تواصل معانا فـ 30 يوم ونرجعو ليك فلوسك.</p>
+<button class="guarantee-btn" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن - الدفع عند الاستلام</button>
+</section>
+
+<footer>
+<div style="color:#E8B48F;letter-spacing:3px;font-weight:800">CALMIDA</div>
+<h2 style="font-size:38px;margin:10px 0">راحة المفاصل</h2>
+<p>توصيل مجاني • الدفع عند الاستلام</p><br>
+<button class="guarantee-btn" style="max-width:400px;background:#fff;color:#1E7A86" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن</button>
+<div class="footer-links">
+<button onclick="showPolicy('privacy')">الخصوصية</button>
+<button onclick="showPolicy('terms')">شروط الخدمة</button>
+<button onclick="showPolicy('shipping')">التوصيل</button>
+<button onclick="showPolicy('returns')">الاسترجاع</button>
+</div>
+<div id="policy-privacy" class="policy-box"><h3>الخصوصية</h3><p>معلوماتك غير لتوصيل الطلب.</p></div>
+<div id="policy-terms" class="policy-box"><h3>شروط الخدمة</h3><p>الدفع عند الاستلام.</p></div>
+<div id="policy-shipping" class="policy-box"><h3>التوصيل</h3><p>مجاني، 2-3 أيام.</p></div>
+<div id="policy-returns" class="policy-box"><h3>الاسترجاع</h3><p>ضمان 30 يوم.</p></div>
+<p style="margin-top:20px;font-size:13px;color:#aaa">© 2026 كالميدا</p>
+</footer>
+
 <div class="sticky-cta"><div><b>راحة المفاصل</b><span>الدفع عند الاستلام</span></div><button class="btn" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن</button></div>
 <button id="helpBtn" onclick="openSurveyManual()">💬 عندك مشكل؟ صيفطو لينا</button>
-<div id="leadPopup" class="popup-overlay"><div class="lead-box"><button class="lead-close" onclick="closeLead()">×</button><div class="lead-hero"><div class="lead-brand">CALMIDA</div><h2>خود هديتك قبل ما تفلّت 🎁</h2><p>منتج ثاني عندو علاقة براحة مفاصلك، غادي تاخدو غير بـ 99 درهم بدل 249، ويوصلك مع طلبك حتى لدارك</p><div class="lead-img-wrap"><div class="lead-badge">-59%</div><div class="lead-badge lead-badge-price"><s>249</s><span>99 درهم</span></div><img src="gift-box.webp" alt="هدية CALMIDA"></div></div><div class="lead-body"><div id="leadFormBox"><p class="lead-delivery">🎁 من بعد ما تأكد الطلب ديالك، الهدية غادي توصلك مع الطلب حتى لدارك</p><div class="lead-timer-wrap"><div class="lead-timer">⏰ باقي ليك <span id="leadTimer">10:00</span></div></div><div class="lead-input"><span>👤</span><input id="lead-name" placeholder="الاسم الكامل *"></div><div class="lead-input"><span>📱</span><input id="lead-phone" placeholder="رقم الهاتف *" inputmode="tel"></div><p id="leadError" style="display:none;color:#D32F2F;font-weight:700"></p><button id="leadBtn" onclick="submitLead()">بغيت الهدية بـ 99 درهم</button><button class="lead-no" onclick="closeLead()">لا، ما بغيتش الهدية</button></div><div id="leadDoneBox" style="display:none"><img class="win-img" src="gift-box.webp" alt="الهدية"><h2>مبروك، ربحت الهدية 🎁</h2><p class="win-sub">تحجزات باسمك، غادي توصلك مع الطلب لدارك</p><div class="win-price"><s>249 درهم</s><span style="color:#E8B48F">◀</span><span class="new">99 درهم</span></div><button id="leadBtn" onclick="leadToOffers()">كمل الطلب ديالك وخود الهدية</button><p class="win-timer-line">⏰ محجوزة ليك <span class="win-timer" id="leadTimer2">10:00</span> • الدفع عند الاستلام</p></div></div></div></div>
-<div id="surveyPopup" class="popup-overlay"><div class="lead-box"><button class="lead-close" onclick="closeSurvey()">×</button><div id="surveyAskBox"><div style="font-size:40px">🙏</div><h2>واش كاين شي مشكل؟<br>رأيك كيهمنا</h2><p>شنو المشكل اللي واجهت؟</p><button class="survey-reason" onclick="pickReason('الثمن غالي عليا')">💰 الثمن غالي عليا</button><button class="survey-reason" onclick="pickReason('بغيت نفكر شوية')">🤔 بغيت نفكر شوية</button><button class="survey-reason" onclick="pickReason('ما فهمتش المنتج مزيان')">❓ ما فهمتش المنتج مزيان</button><button class="survey-reason" onclick="pickReason('خايف ما يوصلنيش')">🚚 خايف ما يوصلنيش</button><button class="survey-reason" onclick="pickReason('مشكل آخر في الموقع')">⚠️ مشكل آخر في الموقع</button><button class="lead-no" onclick="closeSurvey()">لا شكراً، سد</button></div><div id="surveyDoneBox" style="display:none"><h2 id="surveyTitle">شكراً على رأيك 🙏</h2><p id="surveyText"></p><button class="survey-send" onclick="surveyToOrder()">بغيت باك شهر واحد بـ 299 درهم</button><textarea id="survey-msg" rows="3" placeholder="بغيت تزيد شي حاجة؟ كتبها هنا..."></textarea><button class="survey-send" onclick="submitSurveyMsg()">صيفط الرأي ديالك</button><button class="lead-no" onclick="closeSurvey()">سد</button></div></div></div>
-<div id="winPopup" class="popup-overlay" style="z-index:10002"><div class="popup-box win-anim" style="position:relative;justify-content:center;text-align:center;padding:20px 18px;overflow:hidden"><div class="win-step win-d1" style="position:relative;color:#E8B48F;letter-spacing:5px;font-weight:800;font-size:14px">CALMIDA</div><h2 id="winTitle" class="win-step win-d2" style="position:relative;font-size:32px;font-weight:800;color:#fff;margin:8px 0 2px;line-height:1.5">مبروك! راك فزتي</h2><p id="winText" class="win-step win-d3" style="position:relative;font-size:17px;line-height:1.7;color:#DFF3F5"></p><div class="win-card"><div id="winGift"><video id="winVideo" src="gift.mp4" muted playsinline preload="auto"></video></div><p id="winHint"></p><div class="win-timer-pill">⏰ باقي ليك <span id="winTimer">60</span> ثانية</div><button id="winBtn" class="win-btn-shine" onclick="closeWin()" style="position:relative;border:0;font-weight:800;border-radius:14px;font-family:'Cairo',sans-serif">شوف التخفيض ديالك 🎁</button><div class="win-perks"><span>🚚 توصيل مجاني</span><span>💵 الدفع عند الاستلام</span><span>🛡️ ضمان 30 يوم</span></div></div></div></div>
-<div id="upsellPopup" class="popup-overlay"><div class="popup-box"><div id="upsellBanner"></div><img id="upsellImg" src="apciel-w1.webp" alt=""><div class="popup-actions"><button id="upsellBtn" onclick="acceptUpsell()" style="width:100%;background:#1E7A86;color:#fff;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;font-family:'Cairo',sans-serif">نعم، زيدها بـ 99 درهم ✅</button><button id="declineBtn" onclick="declineUpsell()" style="width:100%;background:none;border:0;padding:13px;color:#777;font-weight:700;font-family:'Cairo',sans-serif;border-radius:10px">لا شكراً، كمل بلا إضافة</button></div></div></div>
-<div id="thankYouPopup" class="popup-overlay" style="z-index:10000"><div class="popup-box"><img src="photos.webp" alt=""><div class="popup-actions"><button onclick="closeThankYou()" style="width:100%;background:#1E7A86;color:#fff;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;font-family:'Cairo',sans-serif">رجوع للموقع</button></div></div></div>
+
+<!-- POPUP الهدية مقاد كيفما في الصورة -->
+<div id="leadPopup" class="popup-overlay">
+<div class="lead-box">
+<button class="lead-close" onclick="closeLead()">×</button>
+<div class="lead-hero">
+<div class="lead-brand">CALMIDA</div>
+<h2>مبروك، ربحتي الهدية 🎁</h2>
+<p>الهدية ديالك هي تخفيض -59% على المنتج الثاني، وغادي يوصلك مع الطلب ديالك حتى لدارك</p>
+<div class="lead-img-wrap">
+<div class="lead-badge">-59%</div>
+<img src="gift-box.webp" alt="هدية CALMIDA">
+</div>
+</div>
+<div class="lead-body">
+<div id="leadFormBox">
+<p class="lead-delivery">🎁 تحجز ليك التخفيض، والمنتج غادي يوصلك حتى لدارك</p>
+<div><span class="lead-timer">⏰ باقي ليك <span id="leadTimer">10:00</span></span></div>
+<div class="lead-input"><span>👤</span><input id="lead-name" placeholder="الاسم الكامل *"></div>
+<div class="lead-input"><span>📱</span><input id="lead-phone" placeholder="رقم الهاتف *" inputmode="tel"></div>
+<p id="leadError" style="display:none;color:#D32F2F;font-weight:700"></p>
+<button id="leadBtn" onclick="submitLead()">بغيت التخفيض -59%</button>
+<button class="lead-no" onclick="closeLead()">لا، ما بغيتش الهدية</button>
+</div>
+<div id="leadDoneBox" style="display:none">
+<img class="win-img" src="gift-box.webp" alt="">
+<h2>مبروك، ربحتي الهدية 🎁</h2>
+<p class="win-sub">تحجز ليك التخفيض، والمنتج غادي يوصلك حتى لدارك</p>
+<div class="win-price"><span class="new">تخفيض -59%</span></div>
+<button id="leadBtn" onclick="leadToOffers()">كمل الطلب ديالك وخود الهدية</button>
+<p class="win-timer-line">⏰ محجوزة ليك <span class="win-timer" id="leadTimer2">10:00</span> • الدفع عند الاستلام</p>
+</div>
+</div>
+</div>
+</div>
+
+<div id="surveyPopup" class="popup-overlay"><div class="lead-box">
+<button class="lead-close" onclick="closeSurvey()">×</button>
+<div id="surveyAskBox">
+<div style="font-size:40px">🙏</div><h2>واش كاين شي مشكل؟<br>رأيك كيهمنا</h2>
+<button class="survey-reason" onclick="pickReason('الثمن غالي عليا')">💰 الثمن غالي عليا</button>
+<button class="survey-reason" onclick="pickReason('بغيت نفكر شوية')">🤔 بغيت نفكر شوية</button>
+<button class="survey-reason" onclick="pickReason('ما فهمتش المنتج مزيان')">❓ ما فهمتش المنتج مزيان</button>
+<button class="survey-reason" onclick="pickReason('خايف ما يوصلنيش')">🚚 خايف ما يوصلنيش</button>
+<button class="survey-reason" onclick="pickReason('مشكل آخر في الموقع')">⚠️ مشكل آخر في الموقع</button>
+<button class="lead-no" onclick="closeSurvey()">لا شكراً، سد</button>
+</div>
+<div id="surveyDoneBox" style="display:none">
+<h2 id="surveyTitle">شكراً على رأيك 🙏</h2><p id="surveyText"></p>
+<button class="survey-send" onclick="surveyToOrder()">بغيت باك شهر واحد بـ 299 درهم</button>
+<textarea id="survey-msg" rows="3" placeholder="بغيت تزيد شي حاجة؟ كتبها هنا..."></textarea>
+<button class="survey-send" onclick="submitSurveyMsg()">صيفط الرأي ديالك</button>
+<button class="lead-no" onclick="closeSurvey()">سد</button>
+</div>
+</div></div>
+
+<div id="winPopup" class="popup-overlay" style="z-index:10002">
+<div class="popup-box" style="position:relative;justify-content:center;text-align:center;padding:20px 18px;overflow:hidden;background:radial-gradient(circle at 50% 28%,#14A0B4,#1E7A86 55%,#14555E)">
+<div style="color:#E8B48F;letter-spacing:5px;font-weight:800">CALMIDA</div>
+<h2 id="winTitle" style="font-size:32px;font-weight:800;color:#fff;margin:8px 0;line-height:1.5">مبروك! راك فزتي</h2>
+<p id="winText" style="font-size:17px;line-height:1.7;color:#DFF3F5"></p>
+<div class="win-card">
+<div id="winGift" onclick="openGift()"><video id="winVideo" src="gift.mp4" muted playsinline preload="auto"></video></div>
+<p id="winHint"></p>
+<div class="win-timer-pill">⏰ باقي ليك <span id="winTimer">60</span> ثانية</div>
+<button id="winBtn" onclick="closeWin()">شوف الهدية ديالك 🎁</button>
+<div class="win-perks"><span>🚚 توصيل مجاني</span><span>💵 الدفع عند الاستلام</span><span>🛡️ ضمان 30 يوم</span></div>
+</div>
+</div>
+</div>
+
+<div id="upsellPopup" class="popup-overlay"><div class="popup-box">
+<div id="upsellBanner"></div>
+<img id="upsellImg" src="apciel-w1.webp" alt="">
+<div class="popup-actions">
+<button id="upsellBtn" onclick="acceptUpsell()" style="width:100%;background:#1E7A86;color:#fff;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;font-family:'Cairo',sans-serif">نعم، زيدها ✅</button>
+<button id="declineBtn" onclick="declineUpsell()" style="width:100%;background:none;border:0;padding:13px;color:#777;font-weight:700;font-family:'Cairo',sans-serif">لا شكراً، كمل بلا إضافة</button>
+</div>
+</div></div>
+
+<div id="thankYouPopup" class="popup-overlay" style="z-index:10000"><div class="popup-box">
+<img src="photos.webp" alt="">
+<div class="popup-actions"><button onclick="closeThankYou()" style="width:100%;background:#1E7A86;color:#fff;border:0;padding:16px;font-size:18px;font-weight:800;border-radius:10px;font-family:'Cairo',sans-serif">رجوع للموقع</button></div>
+</div></div>
+
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwJwcZfwwhkoZJes1Hsvl5BlSr509LpPWyarLG_W-1I0s199scNOEo7AwTcA5DuXBXtuQ/exec";
-var orderStarted=false,leadFilled=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null;
-function clickFeedback(btn){if(btn)btn.classList.add('btn-clicked');}
-document.addEventListener('click',function(e){var btn=e.target.closest('button,.btn');if(!btn)return;if(navigator.vibrate)navigator.vibrate(25);btn.classList.add('btn-clicked');setTimeout(function(){if(btn.id!=='declineBtn')btn.classList.remove('btn-clicked');},350);});
-function startLeadCountdown(){var sec=600;clearInterval(leadCountdown);function tick(){var m=Math.floor(sec/60),s=sec%60,txt=m+':'+(s<10?'0':'')+s;var a=document.getElementById('leadTimer'),b=document.getElementById('leadTimer2');if(a)a.textContent=txt;if(b)b.textContent=txt;if(sec<=0){clearInterval(leadCountdown);return;}sec--;}tick();leadCountdown=setInterval(tick,1000);}
-function closeLead(){
-  document.getElementById('leadPopup').style.display='none';
-  try{sessionStorage.setItem('leadShown','1');}catch(e){}
-  if(leadFilled||orderStarted)return;
-  clearTimeout(surveyTimer);
-  surveyTimer=setTimeout(showSurvey,15000);
-}
-function leadToOffers(){document.getElementById('leadPopup').style.display='none';scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً');}
-function submitLead(){var name=document.getElementById('lead-name').value.trim(),phone=document.getElementById('lead-phone').value.trim(),err=document.getElementById('leadError');err.style.display='none';if(!name||isFakeName(name)){err.textContent='عافاك كتب الاسم الحقيقي ديالك';err.style.display='block';return;}if(!isValidPhone(phone)){err.textContent='عافاك كتب رقم مغربي صحيح: 0612345678';err.style.display='block';return;}leadFilled=true;clearTimeout(surveyTimer);var lead={full_name:name,phone:phone,city:'',gender:detectGenderFromName(name),main_qty:'lead-magnet - هدية 99 بلاصة 249',sku:'lead-magnet',qte:'0',price:0,upsell_type:'lead'};fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(lead)}).catch(()=>{});if(window.fbq)fbq('track','CompleteRegistration',{content_name:'lead-magnet'});document.getElementById('f-name').value=name;document.getElementById('f-phone').value=phone;document.querySelector('.lead-hero').style.display='none';document.getElementById('leadFormBox').style.display='none';document.getElementById('leadDoneBox').style.display='block';fireConfetti();setTimeout(fireConfetti,700);}
-function showLead(){
-  try{if(sessionStorage.getItem('leadShown'))return;}catch(e){}
-  if(orderStarted||leadFilled)return;
-  if(document.getElementById('winPopup').style.display==='flex')return;
-  if(document.getElementById('upsellPopup').style.display==='flex')return;
-  if(document.getElementById('surveyPopup').style.display==='flex')return;
-  document.getElementById('leadPopup').style.display='flex';
-  startLeadCountdown();
-  try{sessionStorage.setItem('leadShown','1');}catch(e){}
-}
-var leadObserver=new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if(e.isIntersecting){showLead();leadObserver.disconnect();}
-  });
-},{threshold:.35});
-leadObserver.observe(document.getElementById('problemsSection'));
-setTimeout(showLead,45000);
-function showSurvey(){
-  if(leadFilled||orderStarted||surveyShown)return;
-  if(document.getElementById('leadPopup').style.display==='flex')return;
-  if(document.getElementById('winPopup').style.display==='flex')return;
-  if(document.getElementById('upsellPopup').style.display==='flex')return;
-  surveyShown=true;
-  document.getElementById('surveyPopup').style.display='flex';
-}
-function openSurveyManual(){if(orderStarted||leadFilled)return;clearTimeout(surveyTimer);document.getElementById('leadPopup').style.display='none';document.getElementById('surveyAskBox').style.display='block';document.getElementById('surveyDoneBox').style.display='none';document.getElementById('survey-msg').style.display='block';document.getElementById('survey-msg').value='';document.getElementById('surveyTitle').textContent='شكراً على رأيك 🙏';document.getElementById('surveyPopup').style.display='flex';}
-function closeSurvey(){document.getElementById('surveyPopup').style.display='none';}
-function surveyToOrder(){closeSurvey();scrollToOrder('باك شهر واحد - 299 درهم');}
-var SURVEY_REPLIES={
-'الثمن غالي عليا':'فهمتك، ولكن 299 فيها جوج كيخدمو مع بعضهم:\nزيت للدهن من برا + كبسولات للدعم من الداخل، شهر كامل.\nبوحدهم بـ 498، ربحت 199 درهم، يعني 10 دراهم في النهار.\nالهدف ترجع تطلع الدروج وتصلي بلا ما تفكر في الحريق.\nتوصيل فابور، ما تخلص حتى يوصلك، وإلا ما حسيت بالفرق في 30 يوم نرجعو ليك فلوسك.',
-'بغيت نفكر شوية':'واخا، خود وقتك، غير الهدية محجوزة غير اليوم:\nالمنتج الثاني بـ 99 بلاصة 249.\nوما عندك حتى مخاطرة: الدفع حتى يوصلك لدارك، وضمان 30 يوم.\nبغيت تزيد شي حاجة؟ كتبها لينا.',
-'ما فهمتش المنتج مزيان':'عندك جوج كيخدمو مع بعضهم:\nزيت للدهن من برا، كيعطيك راحة سريعة في البلاصة اللي كتضرك.\nوكبسولات للدعم من الداخل، وحدة في النهار.\nشهر كامل بـ 299 بلاصة 498.\nشنو اللي ما فهمت؟ كتبو لينا.',
-'خايف ما يوصلنيش':'حقك تخاف، داكشي علاش ما كنطلبو حتى درهم قبل:\nكيوصلك لدارك في 2 حتى 3 أيام، كتشوفو بعينيك، عاد كتخلص.\nالتوصيل فابور، وإلا ما وصلك والو ما خسرت والو.\nبغيت تزيد شي حاجة؟ كتبها لينا.',
-'مشكل آخر في الموقع':'سمح لينا على المشكل.\nشنو وقع ليك بالضبط؟ كتبو لينا هنا وغادي نصلحوه.'
-};
-function pickReason(r){surveyReason=r;var lead={full_name:'زائر بلا اسم',phone:'',city:'',gender:'',main_qty:'survey - '+r,sku:'lead-survey',qte:'0',price:0,upsell_type:'survey'};fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(lead)}).catch(()=>{});document.getElementById('surveyAskBox').style.display='none';document.getElementById('surveyDoneBox').style.display='block';document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';}
-function submitSurveyMsg(){var msg=document.getElementById('survey-msg').value.trim();var lead={full_name:'زائر بلا اسم',phone:'',city:'',gender:'',main_qty:'survey-msg - '+surveyReason+' - '+(msg||'بلا رسالة'),sku:'lead-survey',qte:'0',price:0,upsell_type:'survey'};fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(lead)}).catch(()=>{});document.getElementById('surveyTitle').textContent='✅ وصلنا رأيك، شكراً';document.getElementById('surveyText').textContent='غادي نقراوه ونصلحو المشكل.';document.getElementById('survey-msg').style.display='none';setTimeout(closeSurvey,1600);}
-var UPS_WOMEN=['apciel-w1.webp','apciel-w2.webp'],UPS_MEN=['apciel-m1.webp','apciel-m2.webp'],upsellStep=1,winOpened=false,winAutoTimer=null;
+var orderStarted=false,leadFilled=false,surveyShown=false,surveyTimer=null,surveyReason='',leadCountdown=null,pendingOrder=null;
+var UPS_WOMEN=['apciel-w1.webp','apciel-w2.webp'],UPS_MEN=['apciel-m1.webp','apciel-m2.webp'],upsellStep=1,winOpened=false,winAutoTimer=null,winInterval=null;
 var UPS_SKU_WOMEN=['sciatica','creme-varices'],UPS_SKU_MEN=['magnesium-glycinate','calcium30'];
+
+function fireConfetti(){if(!window.confetti)return;var c=['#1E7A86','#14c8b4','#E8B48F','#fff'];confetti({particleCount:180,spread:100,origin:{y:.3},zIndex:10003,colors:c});}
+function isFakeName(n){var t=n.trim().toLowerCase();if(t.replace(/\s/g,'').length<3)return true;if(['test','xxx','aaa','asdf','123'].includes(t))return true;return !/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(t);}
+function isValidPhone(r){var p=r.replace(/[\s\-\.\(\)]/g,'');if(p.startsWith('+212'))p='0'+p.slice(4);else if(p.startsWith('212')&&p.length===12)p='0'+p.slice(3);return /^0[567]\d{8}$/.test(p);}
 function detectGenderFromName(n){
-var f=n.trim().split(/\s+/)[0]||'';
-var l=f.toLowerCase().replace(/[^a-z]/g,'');
-var a=f.replace(/ة/g,'ه').replace(/[ً-ٟ]/g,'');
-if(a.startsWith('عبد')||l.startsWith('abd'))return'رجل';
-if(a==='ام'||a==='أم'||l==='oum')return'مرأة';
-if(['علاء','بهاء','ضياء'].includes(a)||['alaa','bahaa','diaa'].includes(l))return'رجل';
-var fa='فاطمة فاطنة خديجة مريم سلمى امينة أمينة عائشة زينب حياة نادية لطيفة حنان نور هاجر ياسمين ايمان إيمان سعاد جميلة كريمة زهرة شيماء صباح دنيا ليلى لمياء سناء وفاء صفاء رجاء دعاء أسماء اسماء هيفاء نجلاء سكينة ربيعة فتيحة نعيمة حليمة عزيزة مليكة رشيدة سعيدة فريدة حميدة الزهرة بتول كوثر سلوى نجوى هدى منى الهام إلهام ابتسام اكرام إكرام مروة سارة هند رانيا ريم لينا نورهان اسراء إسراء اية آية ملاك فرح شهد تسنيم جيهان نسرين حفصة رقية كلثوم طامو يامنة فدوى سنية بهية زكية نزهة حبيبة شريفة اميمة أميمة وئام وسام سهام خولة غزلان سليمة لبنى عتيقة رحمة مسعودة العالية الكبيرة الصغيرة مينا يامينا نفيسة السعدية الغالية الضاوية الشريفة الطاهرة المهدية الزاهية الراقية السامية الوافية الصافية الحسنية المحجوبة الميلودة خدوج عويشة عيشة فطومة فطوم زهراء الزهراء شمس قمر نجمة وردة ياسمينة ريحانة جنان روان لين تالا جنى رزان لمار سديم رنيم دانية لجين ميساء ميسون عبير أريج رغد شذى ندى رؤى سجى ضحى تقوى بشرى ذكرى منال أحلام أمال امال أماني أمنية نجاة نجاح فوزية شفيقة توفيقة صديقة عفيفة نبيلة جليلة خليلة دليلة سهيلة نائلة ماجدة ساجدة عابدة زاهدة راشدة حامدة ثريا سمية صفية وفية رضية مرضية نقية تقية هنية منية راضية شادية فادية هادية راجية ناجية سامية بيان ليان ريان كيان وجدان غفران سلطانة سميرة منيرة نظيرة بشيرة نصيرة قديرة أميرة عقيلة فضيلة وسيلة حكيمة فهيمة وسيمة نسيمة بسيمة حسناء علياء سمراء عفراء حوراء عذراء'.split(' ');
-var ff='fatima khadija maryam mariam meriem meryem salma amina aicha zainab zineb hayat nadia latifa hanane hanan nour hajar yasmin yasmine imane iman souad jamila karima zahra zohra chaima chaimae sabah dounia donia hiba leila layla saida sara sarah hind rania lamiae lamia sanae sana wafae wafa asmae asma safae rajae douae haifae najlae soukaina soukayna rabia rabiaa fatiha naima halima aziza malika rachida farida hamida fatna batoul kawtar kaoutar salwa najwa houda hoda mouna mona ilham ibtissam ikram marwa rim lina aya malak farah chahd tasnim jihane nisrine hafsa rokia kalthoum fadwa bahia zakia nouzha habiba charifa oumaima omaima wiam wissam siham khaoula ghizlane salima loubna asmaa chaimaa atika rahma massaouda mina yamina nafissa saadia ghalia daouia tahra mahdia zahia rakia samia wafia safia hassania mahjouba milouda khadouj aouicha ftouma zahrae zohrae chams kamar najma warda yasmina rayhana jinan rawane line tala jana razane lamar sadim ranim dania loujain maissae maissoun abir arij raghad chada nada roaa saja doha takwa bouchra dikra manal ahlam amal amani omnia najat najah fouzia chafika toufika sadika afifa nabila jalila khalila dalila souhaila naila majida sajida abida zahida hamida touria soumia safia wafia radia zakia nakia takia hassania hania mounia sounia chadia fadia hadia samia hanane jinane bayane liane rayane kiane wijdane ghofrane amane soltana samira mounira nadira bachira nassira kadira kabira saghira amira akila fadila wassila nila hila lila mila sila halima salima karima naima rahima adima hakima fahima wassima nassima bassima kassima hachima hasnae aliae samrae afrae hawrae adrae'.split(' ');
-var ma='احمد أحمد محمد يوسف خالد عبد عمر علي حسن ياسين كريم سعيد مصطفى ابراهيم إبراهيم رشيد نبيل طارق هشام وليد امين أمين بلال ايوب أيوب حمزة انس أنس عثمان رضا جمال مهدي اشرف أشرف سفيان عادل نورالدين مبارك الحسين الحسن العربي التهامي بوشعيب ادريس إدريس يونس زكرياء زكريا اسماعيل إسماعيل عيسى موسى سليمان داود يحيى ايمن أيمن توفيق فؤاد جواد مراد سمير ناصر حكيم عصام رامي زياد فارس سعد حميد مجيد وحيد فريد عزيز حليم عليم رحيم عظيم غفور شكور كبير حفيظ مقيت حسيب جليل رقيب مجيب واسع ودود باعث شهيد حق وكيل قوي متين ولي محصي مبدئ معيد محيي مميت حي قيوم واجد ماجد واحد صمد قادر مقتدر مقدم مؤخر أول آخر ظاهر باطن والي بر تواب منتقم عفو رؤوف مالك قدوس سلام مؤمن مهيمن جبار متكبر خالق بارئ مصور غفار قهار وهاب رزاق فتاح قابض باسط خافض رافع معز مذل سميع بصير حكم عدل لطيف خبير'.split(' ');
-var mf='ahmed mohamed mohammed youssef yousef khalid omar ali hassan yassine yassin karim said mustapha ibrahim rachid nabil hicham walid amine amin bilal ayoub hamza anas reda jamal mehdi achraf soufiane adel abdellah abderrahim lahcen lhoussaine driss younes zakaria ismail aissa moussa souleymane yahya aymane taoufik fouad jaouad mourad samir nasser hakim issam rami ziad fares saad tarek othmane othman hamid majid wahid farid aziz halim alim rahim adim ghafour chakour kabir hafid mokit hassib jalil rakib moujib wassia wadoud baait chahid hak wakil kawi matin wali mohsi moubdi moid mohyi moumit hay kayoum wajid wahid samad kadir mouktadir moukadam mouakhar awal akhar zahir batin bar tawab mountakim afou raouf malik kodous salam moumin mouhaymin jabar moutakabir khalik bari moussawir ghafar kahar wahab razak fatahh kabid bassit khafid rafi mouiz moudil samia bassir hakam adl latif khabir'.split(' ');
-if(fa.includes(a)||ff.includes(l))return'مرأة';
-if(ma.includes(a)||mf.includes(l))return'رجل';
-if(a.endsWith('اء')||l.endsWith('ae')||l.endsWith('aa'))return'مرأة';
-return((a.endsWith('ه')||a.endsWith('ا'))&&a.length>3)||l.endsWith('a')||l.endsWith('e')?'مرأة':'رجل';
+var f=(n.trim().split(/\s+/)[0]||'').toLowerCase();
+var women='fatima khadija maryam meriem salma amina aicha zineb hayat nadia latifa hanane nour hajar yasmin imane souad jamila karima zahra chaima sabah dounia leila sara hind rania lamia sanae wafae asmae safae rajae douae soukaina fatiha naima halima aziza malika rachida saida farida hamida kawtar salwa najwa houda mouna ilham marwa rim lina aya malak farah jihane nisrine fadwa habiba charifa siham khaoula ghizlane loubna فاطمة خديجة مريم سلمى أمينة عائشة زينب حياة نادية لطيفة حنان نور هاجر ياسمين إيمان سعاد جميلة كريمة زهرة شيماء صباح دنيا ليلى سارة هند رانيا سناء وفاء صفاء رجاء دعاء سكينة فتيحة نعيمة حليمة عزيزة مليكة رشيدة سعيدة فريدة حميدة كوثر سلوى نجوى هدى منى إلهام مروة ريم آية ملاك فرح جيهان نسرين فدوى حبيبة شريفة سهام خولة غزلان لبنى'.split(' ');
+if(women.includes(f))return'مرأة';
+if(f.endsWith('a')||f.endsWith('ة'))return'مرأة';
+return'رجل';
 }
-function scrollToOrder(pack){var s=document.getElementById('f-pack');[...s.options].forEach((o,i)=>{if(o.text===pack)s.selectedIndex=i});syncOfferButtons(pack);var target=document.querySelector('.form-wrap');var y=target.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}
+function scrollToOrder(pack){var s=document.getElementById('f-pack');[...s.options].forEach((o,i)=>{if(o.text===pack)s.selectedIndex=i});syncOfferButtons(pack);var y=document.querySelector('.form-wrap').getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}
 function getPrice(p){return p.includes('299')?299:p.includes('450')?450:p.includes('249')?249:0}
 function getSkuQte(p){if(p.includes('شهرين'))return{sku:'pack-oil-articulaire',qte:'2+2'};if(p.includes('شهر واحد'))return{sku:'pack-oil-articulaire',qte:'1+1'};if(p.includes('زيت'))return{sku:'joint-oil',qte:'1'};return{sku:'articulaire-comp30',qte:'1'};}
 function syncOfferButtons(pack){document.querySelectorAll('.offer-btn').forEach(b=>b.classList.toggle('selected',b.dataset.pack===pack));document.getElementById('offersSelectedText').textContent=pack;}
-function showError(m,el){var e=document.getElementById('formError');e.textContent=m;e.style.display='block';if(el){el.style.borderColor='#D32F2F';el.focus()}}
-function clearError(){document.getElementById('formError').style.display='none';['f-name','f-phone','f-pack'].forEach(id=>document.getElementById(id).style.borderColor='#ccc');}
+function showError(m,el){var e=document.getElementById('formError');e.textContent=m;e.style.display='block';if(el)el.focus();}
 function showPolicy(id){document.querySelectorAll('.policy-box').forEach(b=>b.classList.remove('active'));var b=document.getElementById('policy-'+id);b.classList.add('active');b.scrollIntoView({behavior:'smooth',block:'center'});}
-function isFakeName(n){
-  var t=n.trim().toLowerCase().replace(/\s+/g,' ');
-  var bad=['test','testing','tst','تيست','تست','xxx','aaa','asdf','123','bro','abc','name','nom'];
-  if(bad.some(b=>t.split(' ').includes(b)))return true;
-  if(!/^[a-zA-Z\u0600-\u06FF\s\-']+$/.test(t))return true;
-  var words=t.split(' ').filter(w=>w.length>=2);
-  if(words.length<1)return true;
-  if(t.replace(/\s/g,'').length<3)return true;
-  if(words.some(w=>/(.)\1\1/.test(w)))return true;
-  return false;
-}
-function isValidPhone(r){
-  var p=r.replace(/[\s\-\.\(\)]/g,'');
-  if(p.startsWith('+212'))p='0'+p.slice(4);
-  else if(p.startsWith('212')&&p.length===12)p='0'+p.slice(3);
-  if(!/^0[567]\d{8}$/.test(p))return false;
-  var rest=p.slice(2);
-  if(/^(\d)\1+$/.test(rest))return false;
-  if(rest.includes('000000'))return false;
-  if(rest.includes('111111'))return false;
-  if('0123456789'.includes(rest))return false;
-  if('9876543210'.includes(rest))return false;
-  return true;
-}
-var winInterval;
-function showWin(){var w=pendingOrder.gender==='مرأة';var first=pendingOrder.full_name.trim().split(/\s+/)[0];winOpened=false;var gift=document.getElementById('winGift'),vid=document.getElementById('winVideo');gift.className='';gift.style.transform='';vid.pause();vid.currentTime=0;document.getElementById('winBtn').style.display='none';document.getElementById('winBtn').classList.remove('btn-clicked');document.getElementById('winHint').style.display='block';document.getElementById('winTitle').innerHTML='مبروك <span class="win-name">'+first+'</span>! راك فزتي';if(leadFilled){document.getElementById('winText').innerHTML='الهدية اللي تحجزات باسمك واجدة 🎉<br>حلها وشوف شنو ربحت';}else{document.getElementById('winText').innerHTML=(w?'نتي هي الزبونة':'نتا هو الزبون')+' رقم <b id="winCount" style="color:#E8B48F;font-size:26px">0</b> ديال CALMIDA 🎉';var c=0,ce=document.getElementById('winCount');var ci=setInterval(function(){c+=50;if(c>=1500){c=1500;clearInterval(ci);}if(ce)ce.textContent=c;},35);}document.getElementById('winHint').textContent=w?'👈 جري الكادو ولا كليكي عليه باش تحليه 👉':'👈 جر الكادو ولا كليكي عليه باش تحلو 👉';document.getElementById('winPopup').style.display='flex';fireConfetti();clearTimeout(winAutoTimer);winAutoTimer=setTimeout(openGift,8000);var t=60,el=document.getElementById('winTimer');el.textContent=t;el.className='';clearInterval(winInterval);winInterval=setInterval(function(){t--;el.textContent=t;if(t<=10)el.className='timer-danger';if(t<=0){clearInterval(winInterval);if(!winOpened)openGift();}},1000);}
-function openGift(){if(winOpened)return;winOpened=true;clearTimeout(winAutoTimer);if(navigator.vibrate)navigator.vibrate(25);var w=pendingOrder.gender==='مرأة';var gift=document.getElementById('winGift'),vid=document.getElementById('winVideo');gift.classList.remove('dragging');gift.style.transform='';document.getElementById('winHint').style.display='none';vid.play().catch(function(){});fireConfetti();setTimeout(fireConfetti,1200);setTimeout(function(){var btn=document.getElementById('winBtn');btn.textContent=(w?'شوفي':'شوف')+' الهدية ديالك 🎁';btn.style.display='block';},3400);}
-function closeWin(){setTimeout(function(){clearInterval(winInterval);clearTimeout(winAutoTimer);document.getElementById('winVideo').pause();document.getElementById('winPopup').style.display='none';upsellStep=1;showUpsellStep();},350);}
-(function(){var gift=document.getElementById('winGift'),startX=0,dx=0,dragging=false,moved=false;gift.addEventListener('pointerdown',function(e){if(winOpened)return;dragging=true;moved=false;startX=e.clientX;dx=0;gift.classList.add('dragging');gift.setPointerCapture(e.pointerId);});gift.addEventListener('pointermove',function(e){if(!dragging||winOpened)return;dx=e.clientX-startX;if(Math.abs(dx)>8)moved=true;gift.style.transform='translateX('+dx+'px) rotate('+(dx/14)+'deg) scale('+(1+Math.min(Math.abs(dx)/600,.18))+')';if(Math.abs(dx)>90){dragging=false;openGift();}});function endDrag(){if(!dragging)return;dragging=false;gift.classList.remove('dragging');if(winOpened)return;if(!moved){openGift();return;}gift.style.transition='transform .35s ease';gift.style.transform='';setTimeout(function(){gift.style.transition='';},360);}gift.addEventListener('pointerup',endDrag);gift.addEventListener('pointercancel',endDrag);})();
-function showUpsellStep(){var w=pendingOrder.gender==='مرأة';var price=upsellStep===1?99:79;document.getElementById('upsellImg').src=(w?UPS_WOMEN:UPS_MEN)[upsellStep-1];var banner=document.getElementById('upsellBanner');if(upsellStep===1){banner.style.display='block';banner.textContent=leadFilled?'🎉 هادي هي الهدية اللي حجزت، المنتج الثاني بـ 99 درهم بلاصة 249، غادي يوصلك مع الطلب':'🎉 ربحت معانا هدية، المنتج الثاني بـ 99 درهم بلاصة 249، غادي يوصلك مع الطلب';}else{banner.style.display='block';banner.textContent='🎁 وزدنا ليك هدية ثانية حتى هي بتخفيض';}var btn=document.getElementById('upsellBtn');btn.classList.remove('btn-clicked');document.getElementById('declineBtn').classList.remove('btn-clicked');btn.textContent=w?'نعم، زيديها بـ '+price+' درهم ✅':'نعم، زيدو بـ '+price+' درهم ✅';document.getElementById('upsellPopup').style.display='flex';}
-function sendOrder(e){e.preventDefault();clearError();var name=document.getElementById('f-name').value.trim(),phone=document.getElementById('f-phone').value.trim(),pack=document.getElementById('f-pack').value;if(!name||isFakeName(name))return showError('عافاك كتب الاسم الحقيقي ديالك',document.getElementById('f-name'));if(!isValidPhone(phone))return showError('عافاك كتب رقم مغربي صحيح: 0612345678',document.getElementById('f-phone'));if(!pack)return showError('عافاك اختر الباك',document.getElementById('f-pack'));orderStarted=true;clearTimeout(surveyTimer);document.getElementById('leadPopup').style.display='none';document.getElementById('surveyPopup').style.display='none';document.getElementById('helpBtn').style.display='none';var g=detectGenderFromName(name),sq=getSkuQte(pack);window.pendingOrder={full_name:name,phone:phone,city:'',gender:g,main_qty:pack,sku_list:[sq.sku],qte_base:sq.qte,upsell_qte:[],price:getPrice(pack),upsell_type:g==='مرأة'?'نساء':'رجال'};upsellStep=1;showWin();}
-function nextAfterUpsell(){if(upsellStep===1){upsellStep=2;showUpsellStep();}else{document.getElementById('upsellPopup').style.display='none';sendToSheet(pendingOrder);}}
-function acceptUpsell(){var btn=document.getElementById('upsellBtn');setTimeout(function(){btn.classList.remove('btn-clicked');var add=upsellStep===1?99:79;pendingOrder.main_qty+=' + أبسيل '+upsellStep+' '+pendingOrder.upsell_type+' - '+add+' درهم';pendingOrder.price+=add;pendingOrder.sku_list.push((pendingOrder.gender==='مرأة'?UPS_SKU_WOMEN:UPS_SKU_MEN)[upsellStep-1]);pendingOrder.upsell_qte.push('1');nextAfterUpsell();},350);}
-function declineUpsell(){var btn=document.getElementById('declineBtn');btn.classList.add('btn-clicked');setTimeout(function(){btn.classList.remove('btn-clicked');nextAfterUpsell();},450);}
-function fireConfetti(){if(!window.confetti)return;var colors=['#1E7A86','#14c8b4','#E8B48F','#ffffff'];confetti({particleCount:180,spread:100,origin:{y:.3},zIndex:10003,colors:colors});setTimeout(function(){confetti({particleCount:80,angle:60,spread:60,origin:{x:0,y:.6},zIndex:10003,colors:colors});confetti({particleCount:80,angle:120,spread:60,origin:{x:1,y:.6},zIndex:10003,colors:colors});},400);}
-function sendToSheet(o){o.sku=o.sku_list.join('/');o.qte=o.qte_base+(o.upsell_qte.length?'/'+o.upsell_qte.join('/'):'');document.getElementById('upsellPopup').style.display='none';document.getElementById('thankYouPopup').style.display='flex';fireConfetti();document.getElementById('commande').reset();var fbp=(document.cookie.match(/_fbp=([^;]+)/)||[])[1]||'',fbc=(document.cookie.match(/_fbc=([^;]+)/)||[])[1]||'',tc=new URLSearchParams(location.search).get('test_event_code')||'';if(window.fbq){fbq('track','Lead',{content_name:o.main_qty});fbq('track','Purchase',{value:o.price,currency:'MAD'});}fetch('/api/capi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'Lead',value:o.price,fbp:fbp,fbc:fbc,test_event_code:tc})}).catch(()=>{});fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(o)}).catch(()=>{});}
-function closeThankYou(){document.getElementById('thankYouPopup').style.display='none';scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('f-pack').addEventListener('change',function(){clearError();syncOfferButtons(this.value);});
-document.querySelectorAll('.offer-btn').forEach(b=>b.addEventListener('click',()=>{var s=document.getElementById('f-pack');[...s.options].forEach((o,i)=>{if(o.text===b.dataset.pack)s.selectedIndex=i});syncOfferButtons(b.dataset.pack);clearError();}));
-syncOfferButtons('باك شهرين - 450 درهم ⭐ الأكثر طلباً');
-(function(){var s=document.getElementById('f-pack');[...s.options].forEach((o,i)=>{if(o.text==='باك شهرين - 450 درهم ⭐ الأكثر طلباً')s.selectedIndex=i});})();
 function toggleFaq2(btn){var it=btn.parentElement,was=it.classList.contains('open');document.querySelectorAll('.faq-item2').forEach(e=>e.classList.remove('open'));if(!was)it.classList.add('open');}
 function toggleVideo(c){var v=c.querySelector('video');v.paused?v.play():v.pause();}
-function hidePreloader(){var p=document.getElementById('preloader');if(p&&!p.classList.contains('hide')){p.classList.add('hide');setTimeout(()=>p.style.display='none',600);}}
+
+function startLeadCountdown(){var sec=600;clearInterval(leadCountdown);function tick(){var txt=Math.floor(sec/60)+':'+(sec%60<10?'0':'')+(sec%60);var a=document.getElementById('leadTimer'),b=document.getElementById('leadTimer2');if(a)a.textContent=txt;if(b)b.textContent=txt;if(sec<=0){clearInterval(leadCountdown);return;}sec--;}tick();leadCountdown=setInterval(tick,1000);}
+function showLead(){
+try{if(sessionStorage.getItem('leadShown'))return;}catch(e){}
+if(orderStarted||leadFilled)return;
+document.getElementById('leadPopup').style.display='flex';
+startLeadCountdown();
+try{sessionStorage.setItem('leadShown','1');}catch(e){}
+}
+function closeLead(){
+document.getElementById('leadPopup').style.display='none';
+if(leadFilled||orderStarted)return;
+clearTimeout(surveyTimer);surveyTimer=setTimeout(showSurvey,15000);
+}
+function leadToOffers(){document.getElementById('leadPopup').style.display='none';scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً');}
+function submitLead(){
+var name=document.getElementById('lead-name').value.trim(),phone=document.getElementById('lead-phone').value.trim(),err=document.getElementById('leadError');
+err.style.display='none';
+if(!name||isFakeName(name)){err.textContent='عافاك كتب الاسم الحقيقي ديالك';err.style.display='block';return;}
+if(!isValidPhone(phone)){err.textContent='عافاك كتب رقم مغربي صحيح: 0612345678';err.style.display='block';return;}
+leadFilled=true;clearTimeout(surveyTimer);
+var lead={full_name:name,phone:phone,city:'',gender:detectGenderFromName(name),main_qty:'lead-magnet - تخفيض -59%',sku:'lead-magnet',qte:'0',price:0,upsell_type:'lead'};
+fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(lead)}).catch(()=>{});
+if(window.fbq)fbq('track','CompleteRegistration',{content_name:'lead-magnet'});
+document.getElementById('f-name').value=name;document.getElementById('f-phone').value=phone;
+document.querySelector('.lead-hero').style.display='none';
+document.getElementById('leadFormBox').style.display='none';
+document.getElementById('leadDoneBox').style.display='block';
+fireConfetti();
+}
+var leadObserver=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){showLead();leadObserver.disconnect();}});},{threshold:.35});
+leadObserver.observe(document.getElementById('problemsSection'));
+setTimeout(showLead,45000);
+
+function showSurvey(){if(leadFilled||orderStarted||surveyShown)return;surveyShown=true;document.getElementById('surveyPopup').style.display='flex';}
+function openSurveyManual(){if(orderStarted||leadFilled)return;document.getElementById('leadPopup').style.display='none';document.getElementById('surveyAskBox').style.display='block';document.getElementById('surveyDoneBox').style.display='none';document.getElementById('surveyPopup').style.display='flex';}
+function closeSurvey(){document.getElementById('surveyPopup').style.display='none';}
+function surveyToOrder(){closeSurvey();scrollToOrder('باك شهر واحد - 299 درهم');}
+var SURVEY_REPLIES={
+'الثمن غالي عليا':'فهمتك، ولكن 299 فيها جوج كيخدمو مع بعضهم: زيت من برا + كبسولات من الداخل، شهر كامل. توصيل فابور والدفع عند الاستلام.',
+'بغيت نفكر شوية':'واخا، خود وقتك، غير التخفيض -59% محجوز غير اليوم. الدفع حتى يوصلك لدارك.',
+'ما فهمتش المنتج مزيان':'عندك جوج: زيت للدهن من برا وكبسولات للدعم من الداخل، وحدة في النهار.',
+'خايف ما يوصلنيش':'ما كنطلبو حتى درهم قبل، كيوصلك لدارك في 2 حتى 3 أيام عاد كتخلص.',
+'مشكل آخر في الموقع':'سمح لينا، كتب لينا المشكل وغادي نصلحوه.'
+};
+function pickReason(r){surveyReason=r;fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey - '+r,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyAskBox').style.display='none';document.getElementById('surveyDoneBox').style.display='block';document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';}
+function submitSurveyMsg(){var msg=document.getElementById('survey-msg').value.trim();fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey-msg - '+surveyReason+' - '+msg,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyTitle').textContent='✅ وصلنا رأيك، شكراً';setTimeout(closeSurvey,1600);}
+
+function sendOrder(e){
+e.preventDefault();
+var name=document.getElementById('f-name').value.trim(),phone=document.getElementById('f-phone').value.trim(),pack=document.getElementById('f-pack').value;
+if(!name||isFakeName(name))return showError('عافاك كتب الاسم الحقيقي ديالك',document.getElementById('f-name'));
+if(!isValidPhone(phone))return showError('عافاك كتب رقم مغربي صحيح: 0612345678',document.getElementById('f-phone'));
+if(!pack)return showError('عافاك اختر الباك',document.getElementById('f-pack'));
+orderStarted=true;clearTimeout(surveyTimer);
+document.getElementById('leadPopup').style.display='none';
+document.getElementById('surveyPopup').style.display='none';
+document.getElementById('helpBtn').style.display='none';
+var g=detectGenderFromName(name),sq=getSkuQte(pack);
+pendingOrder={full_name:name,phone:phone,city:'',gender:g,main_qty:pack,sku_list:[sq.sku],qte_base:sq.qte,upsell_qte:[],price:getPrice(pack),upsell_type:g==='مرأة'?'نساء':'رجال'};
+upsellStep=1;showWin();
+}
+function showWin(){
+var w=pendingOrder.gender==='مرأة';
+var first=pendingOrder.full_name.trim().split(/\s+/)[0];
+winOpened=false;
+var vid=document.getElementById('winVideo');vid.pause();vid.currentTime=0;
+document.getElementById('winBtn').style.display='none';
+document.getElementById('winHint').style.display='block';
+document.getElementById('winTitle').textContent='مبروك '+first+'! راك فزتي';
+document.getElementById('winText').innerHTML=leadFilled?'الهدية اللي تحجزات ليك واجدة 🎉<br>حلها وشوف شنو ربحت':(w?'نتي هي الزبونة':'نتا هو الزبون')+' رقم 1500 ديال CALMIDA 🎉';
+document.getElementById('winHint').textContent=w?'👈 كليكي على الكادو باش تحليه 👉':'👈 كليكي على الكادو باش تحلو 👉';
+document.getElementById('winPopup').style.display='flex';
+fireConfetti();
+clearTimeout(winAutoTimer);winAutoTimer=setTimeout(openGift,8000);
+var t=60,el=document.getElementById('winTimer');el.textContent=t;
+clearInterval(winInterval);
+winInterval=setInterval(function(){t--;el.textContent=t;if(t<=0){clearInterval(winInterval);if(!winOpened)openGift();}},1000);
+}
+function openGift(){
+if(winOpened)return;winOpened=true;clearTimeout(winAutoTimer);
+document.getElementById('winHint').style.display='none';
+document.getElementById('winVideo').play().catch(function(){});
+fireConfetti();
+setTimeout(function(){document.getElementById('winBtn').style.display='block';},3400);
+}
+function closeWin(){
+clearInterval(winInterval);clearTimeout(winAutoTimer);
+document.getElementById('winVideo').pause();
+document.getElementById('winPopup').style.display='none';
+upsellStep=1;showUpsellStep();
+}
+function showUpsellStep(){
+var w=pendingOrder.gender==='مرأة';
+var price=upsellStep===1?99:79;
+document.getElementById('upsellImg').src=(w?UPS_WOMEN:UPS_MEN)[upsellStep-1];
+var banner=document.getElementById('upsellBanner');
+banner.style.display='block';
+banner.textContent=upsellStep===1?'🎉 هادي هي الهدية ديالك، تخفيض -59% على المنتج الثاني، غادي يوصلك مع الطلب':'🎁 وزدنا ليك هدية ثانية حتى هي بتخفيض';
+document.getElementById('upsellBtn').textContent=(w?'نعم، زيديها بـ ':'نعم، زيدو بـ ')+price+' درهم ✅';
+document.getElementById('upsellPopup').style.display='flex';
+}
+function nextAfterUpsell(){
+if(upsellStep===1){upsellStep=2;showUpsellStep();}
+else{document.getElementById('upsellPopup').style.display='none';sendToSheet(pendingOrder);}
+}
+function acceptUpsell(){
+var add=upsellStep===1?99:79;
+pendingOrder.main_qty+=' + أبسيل '+upsellStep+' '+pendingOrder.upsell_type+' - '+add+' درهم';
+pendingOrder.price+=add;
+pendingOrder.sku_list.push((pendingOrder.gender==='مرأة'?UPS_SKU_WOMEN:UPS_SKU_MEN)[upsellStep-1]);
+pendingOrder.upsell_qte.push('1');
+nextAfterUpsell();
+}
+function declineUpsell(){nextAfterUpsell();}
+function sendToSheet(o){
+o.sku=o.sku_list.join('/');
+o.qte=o.qte_base+(o.upsell_qte.length?'/'+o.upsell_qte.join('/'):'');
+document.getElementById('thankYouPopup').style.display='flex';
+fireConfetti();
+document.getElementById('commande').reset();
+var fbp=(document.cookie.match(/_fbp=([^;]+)/)||[])[1]||'',fbc=(document.cookie.match(/_fbc=([^;]+)/)||[])[1]||'';
+if(window.fbq){fbq('track','Lead',{content_name:o.main_qty});fbq('track','Purchase',{value:o.price,currency:'MAD'});}
+fetch('/api/capi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'Lead',value:o.price,fbp:fbp,fbc:fbc})}).catch(()=>{});
+fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(o)}).catch(()=>{});
+}
+function closeThankYou(){document.getElementById('thankYouPopup').style.display='none';scrollTo({top:0,behavior:'smooth'});}
+
+document.getElementById('f-pack').addEventListener('change',function(){syncOfferButtons(this.value);});
+document.querySelectorAll('.offer-btn').forEach(b=>b.addEventListener('click',()=>{var s=document.getElementById('f-pack');[...s.options].forEach((o,i)=>{if(o.text===b.dataset.pack)s.selectedIndex=i});syncOfferButtons(b.dataset.pack);}));
+syncOfferButtons('باك شهرين - 450 درهم ⭐ الأكثر طلباً');
+
+function hidePreloader(){var p=document.getElementById('preloader');if(p){p.classList.add('hide');setTimeout(()=>p.style.display='none',600);}}
 document.addEventListener('DOMContentLoaded',function(){
-setTimeout(hidePreloader,2500);addEventListener('load',()=>setTimeout(hidePreloader,400));
-var imgIndex=0;
-document.querySelectorAll('section img').forEach(function(img){
-  if(img.closest('.cert-card')||img.closest('.advex-pack'))return;
-  if(img.classList.contains('reveal-left')||img.classList.contains('reveal-right')||img.classList.contains('reveal-up'))return;
-  if(img.closest('.offers-img-section')){
-    img.classList.add('reveal-zoom');
-    img.style.transitionDelay=(imgIndex%4)*0.12+'s';
-  }else{
-    img.classList.add(imgIndex%2===0?'reveal-right':'reveal-left');
-  }
-  imgIndex++;
-});
-document.querySelectorAll('.btn,.guarantee-btn').forEach(function(btn){
-  if(btn.closest('.sticky-cta'))return;
-  btn.innerHTML='<span class="btn-text reveal-zoom">'+btn.innerHTML+'</span>';
-});
-var obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal-left,.reveal-right,.reveal-up,.reveal-zoom').forEach(el=>obs.observe(el));
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.meet-right,.meet-left').forEach(c=>c.classList.add('active'));o.disconnect();}}),{threshold:.25}).observe(document.getElementById('tiktokSection'));
-var io=new IntersectionObserver(es=>es.forEach(e=>{var v=e.target.querySelector('video');e.isIntersecting?v.play().catch(()=>{}):v.pause();}),{threshold:.6});
-document.querySelectorAll('.tiktok-card').forEach(c=>io.observe(c));
-function autoScroll(id,cls,gap,delay){var box=document.getElementById(id),items=box.querySelectorAll(cls),idx=0,timer,visible=false,manual=false;function go(i){idx=i;box.scrollTo({left:-idx*(items[0].offsetWidth+gap),behavior:'smooth'});}function start(){clearInterval(timer);timer=setInterval(()=>{if(visible&&!manual&&!document.hidden)go(idx+1>=items.length?0:idx+1);},delay);}box.addEventListener('touchstart',()=>{manual=true;setTimeout(()=>{idx=Math.min(Math.round(Math.abs(box.scrollLeft)/(items[0].offsetWidth+gap)),items.length-1);manual=false;if(visible)start();},4000);},{passive:true});new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){visible=true;go(0);start();}else{visible=false;clearInterval(timer);idx=0;box.scrollTo({left:0});}}),{threshold:.4}).observe(box);}
-autoScroll('weeksScroll','.week-card',16,2000);
-var badge=document.getElementById('reviewsBadge'),done=false;
-var bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;var r=document.getElementById('ratingNum'),c=document.getElementById('clientsNum'),f=document.getElementById('starsFill'),start;function step(ts){start=start||ts;var p=Math.min((ts-start)/2000,1),ease=1-Math.pow(1-p,3);r.textContent=(4.8*ease).toFixed(1);c.textContent=Math.round(1200*ease).toLocaleString('en-US');f.style.width=96*ease+'%';p<1?requestAnimationFrame(step):(r.textContent='4.8',c.textContent='1,200',f.style.width='96%');}requestAnimationFrame(step);bo.disconnect();}}),{threshold:.6});
-bo.observe(badge);
+setTimeout(hidePreloader,2500);
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.reveal-left,.reveal-right,.reveal-up,.meet-right,.meet-left').forEach(function(el){obs.observe(el);});
 });
 </script>
 </body>
