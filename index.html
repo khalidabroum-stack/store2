@@ -311,7 +311,6 @@ footer{background:#1E7A86;color:#fff;text-align:center;padding:40px}
 <div class="sticky-cta"><div><b>راحة المفاصل</b><span>الدفع عند الاستلام</span></div><button class="btn" onclick="scrollToOrder('باك شهرين - 450 درهم ⭐ الأكثر طلباً')">اطلب الآن</button></div>
 <button id="helpBtn" onclick="openSurveyManual()">💬 عندك مشكل؟ صيفطو لينا</button>
 
-<!-- POPUP الهدية بلا اسم بلا نمرة -->
 <div id="leadPopup" class="popup-overlay">
 <div class="lead-box">
 <button class="lead-close" onclick="closeLead()">×</button>
@@ -445,8 +444,23 @@ var SURVEY_REPLIES={
 'خايف ما يوصلنيش':'حقك تخاف، بزاف ديال الناس كان عندهم نفس الشك.\nداكشي علاش ما كنطلبو حتى درهم قبل.\nكيوصلك الباك حتى لدارك في 2 حتى 3 أيام، كتشوفو بعينيك عاد كتخلص.\nالتوصيل فابور، وما كاين حتى خلاص مسبق.\nوإلا ما حسيت بالفرق في 30 يوم، نرجعو ليك فلوسك.',
 'مشكل آخر في الموقع':'سمح لينا، كتب لينا المشكل لتحت وغادي نصلحوه.\nوإلا كان المشكل هو الشك، راه عندك جوج كيخدمو مع بعضهم:\nزيت للدهن من برا + كبسولات للدعم من الداخل، شهر كامل بـ 299 بلاصة 498.\nما تخلص حتى يوصلك لدارك، والتوصيل فابور.\nوإلا ما حسيت بالفرق في 30 يوم، نرجعو ليك فلوسك.'
 };
-function pickReason(r){surveyReason=r;fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey - '+r,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyAskBox').style.display='none';document.getElementById('surveyDoneBox').style.display='block';document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';}
-function submitSurveyMsg(){var msg=document.getElementById('survey-msg').value.trim();fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey-msg - '+surveyReason+' - '+msg,sku:'lead-survey',qte:'0',price:0})}).catch(()=>{});document.getElementById('surveyTitle').textContent='✅ وصلنا رأيك، شكراً';setTimeout(closeSurvey,1600);}
+function pickReason(r){
+if(window._surveySent)return;
+window._surveySent=true;
+surveyReason=r;
+fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey - '+r,sku:'lead-survey',qte:'0',price:0,reason:r,message:''})}).catch(()=>{});
+document.getElementById('surveyAskBox').style.display='none';
+document.getElementById('surveyDoneBox').style.display='block';
+document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';
+}
+function submitSurveyMsg(){
+if(window._surveyMsgSent)return;
+window._surveyMsgSent=true;
+var msg=document.getElementById('survey-msg').value.trim();
+fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey-msg - '+surveyReason+' - '+msg,sku:'lead-survey',qte:'0',price:0,reason:surveyReason,message:msg})}).catch(()=>{});
+document.getElementById('surveyTitle').textContent='✅ وصلنا رأيك، شكراً';
+setTimeout(closeSurvey,1600);
+}
 function sendOrder(e){
 e.preventDefault();
 var name=document.getElementById('f-name').value.trim(),phone=document.getElementById('f-phone').value.trim(),pack=document.getElementById('f-pack').value;
