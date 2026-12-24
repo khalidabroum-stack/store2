@@ -435,7 +435,13 @@ leadObserver.observe(document.getElementById('problemsSection'));
 setTimeout(showLead,45000);
 function showSurvey(){if(orderStarted||surveyShown)return;surveyShown=true;document.getElementById('surveyPopup').style.display='flex';}
 function openSurveyManual(){if(orderStarted)return;document.getElementById('leadPopup').style.display='none';document.getElementById('surveyAskBox').style.display='block';document.getElementById('surveyDoneBox').style.display='none';document.getElementById('surveyPopup').style.display='flex';}
-function closeSurvey(){document.getElementById('surveyPopup').style.display='none';}
+function sendSurveyOnce(){
+if(!surveyReason||window._surveyFinalSent)return;
+window._surveyFinalSent=true;
+var msg=document.getElementById('survey-msg').value.trim();
+fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey - '+surveyReason+(msg?' - '+msg:''),sku:'lead-survey',qte:'0',price:0,reason:surveyReason,message:msg})}).catch(()=>{});
+}
+function closeSurvey(){sendSurveyOnce();document.getElementById('surveyPopup').style.display='none';}
 function surveyToOrder(){closeSurvey();scrollToOrder('باك شهر واحد - 299 درهم');}
 var SURVEY_REPLIES={
 'الثمن غالي عليا':'فهمتك، ولكن 299 فيها جوج كيخدمو مع بعضهم:\nزيت للدهن من برا + كبسولات للدعم من الداخل، شهر كامل.\nبوحدهم بـ 498، ربحت 199 درهم، يعني 10 دراهم في النهار.\nالهدف ترجع تطلع الدروج وتصلي بلا ما تفكر في الحريق.\nتوصيل فابور، ما تخلص حتى يوصلك، وإلا ما حسيت بالفرق في 30 يوم نرجعو ليك فلوسك.',
@@ -448,7 +454,6 @@ function pickReason(r){
 if(window._surveySent)return;
 window._surveySent=true;
 surveyReason=r;
-fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey - '+r,sku:'lead-survey',qte:'0',price:0,reason:r,message:''})}).catch(()=>{});
 document.getElementById('surveyAskBox').style.display='none';
 document.getElementById('surveyDoneBox').style.display='block';
 document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';
@@ -456,8 +461,7 @@ document.getElementById('surveyText').textContent=SURVEY_REPLIES[r]||'';
 function submitSurveyMsg(){
 if(window._surveyMsgSent)return;
 window._surveyMsgSent=true;
-var msg=document.getElementById('survey-msg').value.trim();
-fetch(ORDER_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({full_name:'زائر بلا اسم',phone:'',main_qty:'survey-msg - '+surveyReason+' - '+msg,sku:'lead-survey',qte:'0',price:0,reason:surveyReason,message:msg})}).catch(()=>{});
+sendSurveyOnce();
 document.getElementById('surveyTitle').textContent='✅ وصلنا رأيك، شكراً';
 setTimeout(closeSurvey,1600);
 }
